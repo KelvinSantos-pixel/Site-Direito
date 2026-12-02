@@ -10,3 +10,10 @@ Estado (02/12/2026, fim do dia):
 - Fatos só do texto (trecho conferido); conhecimento jurídico com selo "explicação geral".
 - Leis: `leis.json` (CF+ADCT, Lei 9.868, Lei 9.882; Planalto, sem revogados; extraído em 02/12/2026 por `ferramentas/extrai_leis.py`). Funções na página: `referencias()` (acha lei/art/inciso/§/alínea pela citação mais próxima), `trechoOficial()`, `blocoOficial()`, `normasParaIA()`. Função v6 recebe `normas` (textos oficiais) e `estilo` (tecnico|simples). Botão 'Tentar de novo' refaz só a parte que falhou (503 do Google).
 - Falta: repositório no GitHub + Pages; versão 2 (link/PDF, busca do processo na web).
+
+## JurIA (02/12/2026, tarde)
+- Nome: **JurIA — Entenda a Decisão**. Página usa a função `juria` (a `explicar` antiga continua no ar para o site publicado antes desta versão).
+- `juria`: 12 perguntas com `fonte` (documento|lei|interpretacao|nao_informado), `documento` (tipo/órgão/autoridade/natureza pedido×decisão), `caminho` (Fato → Atuação do órgão → Fundamento legal → Pedido → Decisão → Próximos passos), `precisa_entender`, modos simples|detalhado|investigacao, e **RAG**: embedding da fundamentação/pergunta → `buscar_leis` (híbrida vetor+palavras) → trechos oficiais no prompt; devolve `consultadas`.
+- Base RAG: tabela `public.leis_trechos` (RLS, só service_role) + função SQL `buscar_leis`; preenchida pela função `indexar-leis` (lê leis.json publicado; rodadas de 250; para quando completa). Embedding: gemini-embedding-001 (768 dim).
+- leis.json agora tem CPP (851 artigos). CPP só entra na base RAG depois do push (o indexador lê o site publicado).
+- Página: PDF via pdf.js (CDN jsdelivr 4.10.38) com marcas [Página N] → respostas mostram "pág. N"; quadro de fontes; exemplo fictício de busca e apreensão (PF) deferida em parte.

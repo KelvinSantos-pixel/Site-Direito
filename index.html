@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Entenda a Decisão — decisões do STF explicadas</title>
-<meta name="description" content="Cole uma decisão do STF e receba respostas simples: quem entrou, contra quem, por quê, o que foi decidido, com o trecho de onde saiu cada resposta.">
+<title>JurIA — Entenda a Decisão</title>
+<meta name="description" content="JurIA: cole uma decisão, despacho, sentença, mandado ou representação e entenda o que aconteceu, por que aconteceu e qual é o fundamento legal — com o trecho de origem de cada resposta.">
 <style>
 /* Entenda a Decisão — mesa de trabalho: autos à esquerda, ficha à direita.
    Tokens: tinta (azul), ouro-velho (só citação e foco), marca-texto (só destaque de trecho), papel frio. */
@@ -114,6 +114,28 @@ details.q summary .st{margin-left:auto;font:600 12.5px var(--sans);white-space:n
 .oficial details pre{margin:0;padding:0 12px 12px;white-space:pre-wrap;font:14px/1.55 var(--serif)}
 .estilo{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font:14px var(--sans);color:var(--suave)}
 .estilo label{display:inline-flex;gap:6px;align-items:center;color:var(--texto);cursor:pointer}
+.sub-marca{font:500 15px var(--sans);color:#c9d3e6;margin-left:10px;letter-spacing:0}
+.arquivo{position:relative;overflow:hidden;cursor:pointer}.arquivo input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.estilo{margin-top:12px}
+.doc-cab{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.tipo-doc{font:600 19px var(--serif)}
+.nat{font:700 12px var(--sans);letter-spacing:.04em;padding:3px 10px;border-radius:99px;border:1.5px solid}
+.nat-pedido{color:var(--ourot);border-color:var(--ouro)}.nat-decisão,.nat-ordem{color:var(--ok);border-color:var(--ok)}.nat-manifestação{color:var(--suave);border-color:var(--suave)}
+.entender{border-left:4px solid var(--ouro);background:var(--papel);padding:14px 16px;border-radius:0 var(--r2) var(--r2) 0}
+.entender h2{margin-bottom:6px}.entender p{margin:0;font:17.5px/1.6 var(--serif)}
+ol.caminho{list-style:none;margin:0;padding:0 0 0 18px;border-left:2px solid var(--linha)}
+ol.caminho li{position:relative;padding:0 0 16px 14px}
+ol.caminho li::before{content:"";position:absolute;left:-25px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--folha);border:2px solid var(--ouro)}
+ol.caminho .etapa{font:600 13px var(--sans);color:var(--ourot)}ol.caminho p{margin:2px 0 6px}
+.fonte{display:inline-block;font:600 11.5px var(--sans);padding:1px 8px;border-radius:99px;border:1px solid;white-space:nowrap}
+.f-documento{color:var(--tinta2);border-color:var(--tinta2)}.f-lei{color:var(--ourot);border-color:var(--ouro)}.f-interpretacao{color:var(--suave);border-color:var(--suave);font-style:italic}.f-nao_informado{color:var(--alerta);border-color:var(--alerta)}
+@media (prefers-color-scheme:dark){.f-documento{color:#a9c1ef;border-color:#a9c1ef}}
+.sugestoes{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.sugestoes button{background:var(--folha);border:1px solid var(--linha);border-radius:99px;padding:5px 11px;font:13px var(--sans);color:var(--texto);cursor:pointer}.sugestoes button:hover{border-color:var(--ouro)}
+.selos{margin:0 0 8px!important}
+table.quadro{width:100%;border-collapse:collapse;font:14px/1.45 var(--sans)}
+table.quadro th,table.quadro td{border-top:1px solid var(--linha);padding:7px 8px;text-align:left;vertical-align:top}
+table.quadro th{color:var(--suave);font-weight:600;background:var(--papel)}
+details.rag{margin-top:18px;border:1px solid var(--linha);border-radius:var(--r2);padding:8px 12px}details.rag summary{cursor:pointer;font:600 14px var(--sans)}details.rag ul{margin:8px 0;font:14px var(--serif)}
 footer{border-top:1px solid var(--linha);padding:22px 0;color:var(--suave);font:13px/1.6 var(--sans)}
 @media (prefers-reduced-motion:reduce){.gira{animation:none}}
 @media print{header,.selo,#entrada,.atalhos,.ver,footer{display:none}#mesa{display:block}#autosBox{display:none}.folha{border:0}}
@@ -122,24 +144,28 @@ footer{border-top:1px solid var(--linha);padding:22px 0;color:var(--suave);font:
 <body>
 <div class="selo">Projeto acadêmico independente, sem vínculo com o Supremo Tribunal Federal. Ferramenta de apoio ao estudo: confira sempre a decisão original.</div>
 <header><div class="wrap cab">
-  <h1 class="marca-nome"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="6" width="34" height="4" fill="#c9a352"/><path d="M6 12h28M9 12v18M16 12v18M24 12v18M31 12v18" stroke="#fff" stroke-width="3"/><rect x="3" y="31" width="34" height="4" fill="#c9a352"/></svg>Entenda a Decisão</h1>
-  <p>Cole o texto de uma decisão do STF. Você recebe a ficha do caso e as respostas às perguntas-chave, cada uma ligada ao trecho exato dos autos.</p>
+  <h1 class="marca-nome"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="6" width="34" height="4" fill="#c9a352"/><path d="M6 12h28M9 12v18M16 12v18M24 12v18M31 12v18" stroke="#fff" stroke-width="3"/><rect x="3" y="31" width="34" height="4" fill="#c9a352"/></svg>JurIA<span class="sub-marca">Entenda a Decisão</span></h1>
+  <p>Cole uma decisão, despacho, sentença, mandado ou representação e entenda o que aconteceu, por que aconteceu e qual é o fundamento legal. Cada resposta mostra de onde saiu.</p>
 </div></header>
 
 <main class="wrap">
   <section id="entrada" class="folha" aria-labelledby="t-entrada">
-    <h2 id="t-entrada">Texto da decisão</h2>
-    <p class="sub">Ementa, relatório, voto ou decisão monocrática. Não cole dados pessoais nem documentos sigilosos.</p>
-    <label for="txt" class="ui" style="position:absolute;left:-9999px">Texto da decisão</label>
-    <textarea id="txt" spellcheck="false" placeholder="Cole aqui o inteiro teor ou a decisão monocrática…"></textarea>
+    <h2 id="t-entrada">Documento</h2>
+    <p class="sub">Decisão, despacho, sentença, acórdão, mandado, representação da Polícia Federal, denúncia ou parecer. Cole o texto ou envie um PDF. Não envie documentos sob sigilo.</p>
+    <label for="txt" class="ui" style="position:absolute;left:-9999px">Texto do documento</label>
+    <textarea id="txt" spellcheck="false" placeholder="Cole aqui o texto do documento…"></textarea>
     <div class="acoes">
-      <button id="go" class="btn">Analisar a decisão</button>
+      <button id="go" class="btn">Analisar o documento</button>
+      <label class="btn sec arquivo">Enviar PDF<input type="file" id="pdf" accept="application/pdf,.pdf,.txt,text/plain"></label>
       <button id="ex" class="btn sec">Ver um exemplo</button>
       <button id="clr" class="btn sec">Limpar</button>
-      <span class="estilo" role="radiogroup" aria-label="Linguagem das respostas">Linguagem:
-        <label><input type="radio" name="estilo" value="tecnico" checked> técnica (advogados)</label>
-        <label><input type="radio" name="estilo" value="simples"> simples (estudantes)</label></span>
       <span id="cnt" class="conta">0 caracteres</span>
+    </div>
+    <div class="estilo" role="radiogroup" aria-label="Modo de análise">Modo:
+      <label><input type="radio" name="modo" value="simples"> simples</label>
+      <label><input type="radio" name="modo" value="detalhado" checked> detalhado</label>
+      <label><input type="radio" name="modo" value="investigacao"> investigação</label>
+      <span class="sub" id="modo-ajuda" style="margin:0">Linguagem técnica e objetiva, com dispositivos legais.</span>
     </div>
     <div id="msg" role="status" aria-live="polite"></div>
   </section>
@@ -151,49 +177,50 @@ footer{border-top:1px solid var(--linha);padding:22px 0;color:var(--suave);font:
       <div id="autos" tabindex="0" aria-label="Texto da decisão"></div>
     </section>
 
-    <section class="folha" aria-label="Ficha da decisão">
-      <div class="abas" role="tablist" aria-label="Partes da ficha">
+    <section class="folha" aria-label="Análise do documento">
+      <div class="abas" role="tablist" aria-label="Partes da análise">
         <button role="tab" id="tab-geral" aria-controls="p-geral" aria-selected="true">Visão geral</button>
-        <button role="tab" id="tab-perg" aria-controls="p-perg" aria-selected="false" tabindex="-1">Perguntas<span class="qt" id="qt-perg"></span></button>
+        <button role="tab" id="tab-perg" aria-controls="p-perg" aria-selected="false" tabindex="-1">12 perguntas<span class="qt" id="qt-perg"></span></button>
         <button role="tab" id="tab-fund" aria-controls="p-fund" aria-selected="false" tabindex="-1">Fundamentos legais<span class="qt" id="qt-fund"></span></button>
         <button role="tab" id="tab-termos" aria-controls="p-termos" aria-selected="false" tabindex="-1">Termos<span class="qt" id="qt-termos"></span></button>
       </div>
 
       <div class="painel" id="p-geral" role="tabpanel" aria-labelledby="tab-geral" tabindex="0">
-        <div class="bloco" id="b-resumo" hidden>
-          <h2>Síntese</h2>
-          <p class="resumo" id="resumo"></p>
-          <p class="modo" id="modo"></p>
-        </div>
-        <div class="bloco">
-          <h2>Identificação do caso</h2>
-          <p class="sub">Extraída do próprio texto por regras, sem inteligência artificial.</p>
-          <dl class="ident" id="ident"></dl>
-        </div>
+        <div class="bloco" id="b-doc" hidden><h2>Que documento é este?</h2><div id="doc"></div></div>
+        <div class="bloco" id="b-entender" hidden><div class="entender"><h2>O que você precisa entender</h2><p id="entender"></p></div></div>
+        <div class="bloco" id="b-resumo" hidden><h2>Resumo do caso</h2><p class="resumo" id="resumo"></p><p class="modo" id="modo"></p></div>
+        <div class="bloco" id="b-caminho" hidden><h2>O caminho do raciocínio</h2><p class="sub">Do acontecimento à decisão, etapa por etapa.</p><ol class="caminho" id="caminho"></ol></div>
         <div class="bloco" id="b-enq" hidden>
           <h2>Enquadramento jurídico<span class="geral">explicação geral</span></h2>
-          <p class="sub">Classificação processual e efeitos segundo o Direito brasileiro, aplicada a este caso. Não é transcrição da decisão.</p>
           <dl class="ident" id="enq"></dl>
+        </div>
+        <div class="bloco">
+          <h2>Identificação automática</h2>
+          <p class="sub">Encontrado no próprio texto por regras, sem inteligência artificial.</p>
+          <dl class="ident" id="ident"></dl>
         </div>
       </div>
 
       <div class="painel" id="p-perg" role="tabpanel" aria-labelledby="tab-perg" tabindex="0" hidden>
         <form class="pergunte" onsubmit="perguntar(event)">
-          <label for="perg">Pergunte sobre esta decisão</label>
-          <div class="linha-p"><input id="perg" maxlength="500" autocomplete="off" placeholder="Ex.: Quem entrou com essa ação? Onde isso está na Constituição?"><button class="btn" id="pbt">Perguntar</button></div>
-          <p class="sub" style="margin:6px 0 0">A resposta traz o trecho da decisão e, quando couber, onde o assunto está na lei.</p>
+          <label for="perg">Pergunte sobre este documento</label>
+          <div class="linha-p"><input id="perg" maxlength="500" autocomplete="off" placeholder="Ex.: Por que o juiz chegou a essa conclusão?"><button class="btn" id="pbt">Perguntar</button></div>
+          <div class="sugestoes" id="sugestoes"></div>
+          <p class="sub" style="margin:6px 0 0">A resposta usa o documento original como referência e consulta a base de leis.</p>
         </form>
         <div id="livres" aria-live="polite"></div>
-        <h2 style="margin-top:22px">Perguntas-chave</h2>
-        <p class="sub" id="sub-q">Respostas extraídas da decisão. Vá direto ao que você precisa saber.</p>
+        <h2 style="margin-top:22px">As 12 perguntas-chave</h2>
+        <p class="sub">Cada resposta indica a fonte: <span class="fonte f-documento">No documento</span> <span class="fonte f-lei">Na lei</span> <span class="fonte f-interpretacao">Interpretação</span> <span class="fonte f-nao_informado">Não informado</span></p>
         <div class="atalhos" id="qs" role="group" aria-label="Ir para a pergunta"></div>
         <div id="ans" aria-live="polite"></div>
-        <div class="acoes"><button class="btn sec" id="cp">Copiar respostas</button><button class="btn sec" id="pr" onclick="print()">Imprimir ficha</button></div>
+        <div id="quadro"></div>
+        <div class="acoes"><button class="btn sec" id="cp">Copiar relatório</button><button class="btn sec" id="pr" onclick="print()">Imprimir</button></div>
       </div>
 
       <div class="painel" id="p-fund" role="tabpanel" aria-labelledby="tab-fund" tabindex="0" hidden>
-        <p class="sub">Normas citadas na decisão. “O que diz” é explicação geral do Direito; “Como foi usada” vem do texto da decisão.</p>
+        <p class="sub">Normas aplicáveis ao caso, com o texto oficial do Planalto. “O que diz” é explicação; “Como se relaciona com o caso” vem da análise do documento.</p>
         <div id="fund"></div>
+        <div id="rag"></div>
       </div>
 
       <div class="painel" id="p-termos" role="tabpanel" aria-labelledby="tab-termos" tabindex="0" hidden>
@@ -202,12 +229,12 @@ footer{border-top:1px solid var(--linha);padding:22px 0;color:var(--suave);font:
     </section>
   </div>
 </main>
-<footer><div class="wrap">Entenda a Decisão (nome de trabalho) é um protótipo acadêmico. As respostas da inteligência artificial podem conter erros; por isso cada uma traz o trecho da decisão em que se apoia, e a página confere se esse trecho existe no texto colado. O texto não é guardado por nós: é enviado ao Google Gemini apenas para gerar a análise.</div></footer>
+<footer><div class="wrap">JurIA — Entenda a Decisão é um protótipo acadêmico, sem vínculo com o STF, a Polícia Federal ou qualquer órgão. É ferramenta de apoio ao estudo e não substitui a leitura do documento nem orientação jurídica. As respostas da inteligência artificial podem conter erros: por isso cada uma indica a fonte (documento, lei ou interpretação) e o trecho, que a página confere no texto. O documento não é guardado por nós; ele é enviado ao Google Gemini apenas para gerar a análise. Não envie documentos sob sigilo.</div></footer>
 
 <script>
 /* ===== Configuração: endereço da função no Supabase (vazio = só regras e exemplo) ===== */
 const CONFIG = {
-  api: "https://aubxvojtwumithlghqwb.supabase.co/functions/v1/explicar",
+  api: "https://aubxvojtwumithlghqwb.supabase.co/functions/v1/juria",
   apikey: "sb_publishable_gA2WHqUXv3VOby_2C-M2Wg_qi9CF4G2"   // chave PUBLICÁVEL do Supabase (pública por natureza), nunca a do Gemini
 };
 
@@ -216,10 +243,13 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 const norm = s => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[“”«»"']/g, "").replace(/\s+/g, " ").trim().toLowerCase();
 
 const PERGUNTAS = [
-  ["processo","Qual é o processo?"],["autor","Quem entrou?"],["contra","Contra quem ou o quê?"],["tema","Qual é o tema?"],
-  ["motivo","Por que entraram?"],["relator","Quem é o relator?"],["decisao","O que foi decidido?"],
-  ["natureza","Provisória ou definitiva?"],["placar","Teve votação? Placar?"],["efeitos","O que muda e próximos passos?"]
+  ["aconteceu","O que aconteceu?"],["orgao","Por que o órgão entrou no caso?"],["motivacao","O que motivou a investigação?"],
+  ["objetivo","Qual era o objetivo?"],["envolvidos","Quem está envolvido?"],["objeto","O que está sendo investigado ou julgado?"],
+  ["lei","Onde está previsto na lei?"],["porque","Por que a medida foi autorizada ou negada?"],["tema","Qual é o tema jurídico?"],
+  ["entendimento","Qual é o entendimento do juiz?"],["proximos","O que acontece agora?"],["conclusao","Qual é a conclusão?"]
 ];
+const FONTES = { documento: "No documento", lei: "Na lei", interpretacao: "Interpretação", nao_informado: "Não informado" };
+const SUGESTOES = ["Por que o juiz chegou a essa conclusão?", "Qual foi a participação da Polícia Federal?", "O que exatamente está sendo julgado?", "Isso significa que alguém foi condenado?"];
 
 /* ===== Regras sem IA ===== */
 function trechoAo(texto, i, len){ const a = Math.max(0, i - 60), b = Math.min(texto.length, i + len + 120); return (a ? "…" : "") + texto.slice(a, b).replace(/\s+/g, " ").trim() + (b < texto.length ? "…" : ""); }
@@ -253,57 +283,78 @@ function confere(texto, trecho){
 }
 
 /* ===== Exemplo pronto (fictício, para demonstração e pitch) ===== */
-const EXEMPLO = `[EXEMPLO FICTÍCIO PARA DEMONSTRAÇÃO — não é uma decisão real]
-AÇÃO DIRETA DE INCONSTITUCIONALIDADE 9.999 ESTADO EXEMPLO
-RELATORA : MIN. ANA EXEMPLAR
-REQTE.(S) : PARTIDO DEMOCRÁTICO EXEMPLAR - PDE
-REQDO.(A/S) : ASSEMBLEIA LEGISLATIVA DO ESTADO EXEMPLO
-REQDO.(A/S) : GOVERNADOR DO ESTADO EXEMPLO
+const EXEMPLO = `[EXEMPLO FICTÍCIO PARA DEMONSTRAÇÃO — não é um documento real]
+[Página 1]
+PODER JUDICIÁRIO
+JUSTIÇA FEDERAL — 9ª VARA FEDERAL CRIMINAL DA SEÇÃO JUDICIÁRIA DO ESTADO EXEMPLO
+Pedido de Busca e Apreensão Criminal nº 0000000-00.2026.4.99.0000
+Requerente: POLÍCIA FEDERAL
+Investigados: J. R. S. e EMPRESA EXEMPLO COMÉRCIO LTDA.
 
-DECISÃO: Trata-se de ação direta de inconstitucionalidade, com pedido de medida cautelar, proposta pelo Partido Democrático Exemplar contra a Lei estadual nº 1.234/2026 do Estado Exemplo, que criou uma taxa de R$ 50,00 cobrada de todo estudante que fizer o exame nacional de admissão em universidades localizadas no Estado.
-O requerente sustenta que a lei viola o art. 22, inciso XXIV, da Constituição Federal, que dá à União competência privativa para legislar sobre diretrizes e bases da educação nacional, e o art. 206, inciso IV, da Constituição Federal, que garante a gratuidade do ensino público em estabelecimentos oficiais.
-Afirma ainda que a cobrança impede estudantes de baixa renda de participar do exame, o que justificaria a urgência do pedido.
-Em análise preliminar, verifico a plausibilidade jurídica do pedido. A lei estadual parece invadir a competência privativa da União para tratar de diretrizes e bases da educação. Também há perigo na demora, pois o próximo exame está marcado para março de 2027 e a cobrança já começou.
-Ante o exposto, defiro a medida cautelar para suspender a eficácia da Lei estadual nº 1.234/2026 do Estado Exemplo até o julgamento final desta ação.
-Submeta-se esta decisão a referendo do Plenário.
-Solicitem-se informações à Assembleia Legislativa e ao Governador, no prazo de 10 dias.
-Brasília, 1º de dezembro de 2026.
-Ministra ANA EXEMPLAR
-Relatora`;
+DECISÃO
+Trata-se de representação formulada pela autoridade policial da Polícia Federal, no âmbito do Inquérito Policial nº 0001/2026, pela expedição de mandados de busca e apreensão nos endereços vinculados ao investigado J. R. S. e à empresa EMPRESA EXEMPLO COMÉRCIO LTDA.
+Segundo a representação, a investigação teve início a partir de comunicação da Controladoria-Geral da União, que identificou indícios de fraude em licitações de merenda escolar custeadas com recursos federais do Programa Nacional de Alimentação Escolar.
+[Página 2]
+A autoridade policial relata que a empresa investigada venceu três pregões com propostas de valores praticamente idênticos aos de outras duas empresas que teriam o mesmo sócio oculto, o que indicaria possível combinação de preços.
+O Ministério Público Federal manifestou-se favoravelmente ao pedido.
+É o relatório. Decido.
+A busca domiciliar exige fundadas razões, nos termos do art. 240, § 1º, do Código de Processo Penal, e ordem judicial fundamentada, em respeito à inviolabilidade do domicílio prevista no art. 5º, inciso XI, da Constituição Federal.
+No caso, os documentos apresentados indicam a possível prática de crimes em licitações envolvendo recursos federais, o que justifica a atuação da Polícia Federal e a competência da Justiça Federal (art. 109, inciso IV, da Constituição Federal).
+[Página 3]
+Há fundadas razões para supor que no endereço da empresa existam documentos, mídias e equipamentos relacionados aos fatos investigados.
+Ante o exposto, DEFIRO PARCIALMENTE o pedido para autorizar a busca e apreensão no endereço da empresa investigada, devendo o mandado observar os requisitos do art. 243 do Código de Processo Penal. INDEFIRO a busca na residência do investigado, por ausência de elementos específicos que a justifiquem neste momento.
+A medida não implica juízo de culpa, que somente poderá ser formado após o devido processo legal.
+Cumprida a diligência, os autos deverão retornar à autoridade policial para prosseguimento das investigações.
+Cidade Exemplo, 1º de dezembro de 2026.
+Juíza Federal MARIA EXEMPLO`;
 
 const EXEMPLO_IA = {
-  resumo: "A relatora suspendeu, de forma provisória, uma lei de um estado fictício que cobrava R$ 50 de quem fizesse o exame de admissão nas universidades. Para ela, só a União pode criar regras gerais sobre educação. A decisão ainda vai ser analisada pelos demais ministros.",
+  documento: { tipo: "Decisão interlocutória", orgao: "Justiça Federal — 9ª Vara Federal Criminal da Seção Judiciária do Estado Exemplo", autoridade: "Juíza Federal Maria Exemplo", natureza: "decisão", explicacao: "É uma decisão tomada durante a investigação, respondendo a um pedido (representação) da Polícia Federal. Não é sentença nem condenação: apenas autoriza parte das medidas pedidas." },
+  resumo: "A Polícia Federal pediu à Justiça autorização para fazer buscas na empresa e na casa de um investigado, suspeitos de fraudar licitações de merenda escolar pagas com dinheiro federal. A juíza autorizou a busca só na empresa e negou a busca na residência, por falta de elementos específicos. Ela deixou claro que a medida não significa que alguém seja culpado.",
+  precisa_entender: "A Polícia Federal investiga possível fraude em licitações de merenda escolar com dinheiro federal. Ela pediu buscas em dois lugares, e a juíza autorizou apenas uma, na empresa. Busca e apreensão é um meio de reunir provas, não uma condenação. A investigação continua, e só depois de um processo é que se pode falar em culpa.",
   respostas: [
-    {id:"processo",resposta:"É a Ação Direta de Inconstitucionalidade (ADI) 9.999, um tipo de ação que pede ao STF para dizer se uma lei contraria a Constituição.",trecho:"AÇÃO DIRETA DE INCONSTITUCIONALIDADE 9.999 ESTADO EXEMPLO",encontrado:true},
-    {id:"autor",resposta:"Quem entrou foi o Partido Democrático Exemplar (PDE).",trecho:"proposta pelo Partido Democrático Exemplar contra a Lei estadual nº 1.234/2026 do Estado Exemplo",encontrado:true},
-    {id:"contra",resposta:"Contra a Lei estadual nº 1.234/2026. No processo aparecem como requeridos a Assembleia Legislativa e o Governador do estado, que fizeram e sancionaram a lei.",trecho:"REQDO.(A/S) : ASSEMBLEIA LEGISLATIVA DO ESTADO EXEMPLO",encontrado:true},
-    {id:"tema",resposta:"Se um estado pode cobrar uma taxa de estudantes para fazer o exame de admissão nas universidades.",trecho:"criou uma taxa de R$ 50,00 cobrada de todo estudante que fizer o exame nacional de admissão em universidades localizadas no Estado",encontrado:true},
-    {id:"motivo",resposta:"O partido diz que a lei invade uma área que só a União pode regular (art. 22, XXIV, da Constituição) e que fere a gratuidade do ensino público (art. 206, IV). Também alega que a taxa afasta estudantes de baixa renda.",trecho:"viola o art. 22, inciso XXIV, da Constituição Federal, que dá à União competência privativa para legislar sobre diretrizes e bases da educação nacional",encontrado:true},
-    {id:"relator",resposta:"A relatora (ministra que conduz o caso) é a ministra Ana Exemplar.",trecho:"RELATORA : MIN. ANA EXEMPLAR",encontrado:true},
-    {id:"decisao",resposta:"A relatora suspendeu a lei até o julgamento final. Na prática, a taxa não pode ser cobrada por enquanto.",trecho:"defiro a medida cautelar para suspender a eficácia da Lei estadual nº 1.234/2026 do Estado Exemplo até o julgamento final desta ação",encontrado:true},
-    {id:"natureza",resposta:"É provisória (medida cautelar, uma espécie de liminar) e individual (monocrática, dada só pela relatora). Ainda precisa ser confirmada pelo Plenário.",trecho:"Submeta-se esta decisão a referendo do Plenário.",encontrado:true},
-    {id:"placar",resposta:"Não consta neste texto.",trecho:"",encontrado:false},
-    {id:"efeitos",resposta:"A cobrança fica suspensa. Os demais ministros vão analisar a decisão (referendo), e a Assembleia e o Governador têm 10 dias para enviar informações.",trecho:"Solicitem-se informações à Assembleia Legislativa e ao Governador, no prazo de 10 dias.",encontrado:true}
+    { id: "aconteceu", resposta: "A Polícia Federal pediu autorização judicial para buscar e apreender materiais em endereços ligados a um investigado e a uma empresa. A juíza autorizou a busca na empresa e negou a busca na residência.", trecho: "DEFIRO PARCIALMENTE o pedido para autorizar a busca e apreensão no endereço da empresa investigada", fonte: "documento" },
+    { id: "orgao", resposta: "Porque os fatos envolvem recursos federais do Programa Nacional de Alimentação Escolar, o que, segundo a decisão, justifica a atuação da Polícia Federal e a competência da Justiça Federal.", trecho: "o que justifica a atuação da Polícia Federal e a competência da Justiça Federal", fonte: "documento" },
+    { id: "motivacao", resposta: "Uma comunicação da Controladoria-Geral da União apontou indícios de fraude em licitações de merenda escolar.", trecho: "a investigação teve início a partir de comunicação da Controladoria-Geral da União", fonte: "documento" },
+    { id: "objetivo", resposta: "Localizar documentos, mídias e equipamentos relacionados aos fatos investigados.", trecho: "existam documentos, mídias e equipamentos relacionados aos fatos investigados", fonte: "documento" },
+    { id: "envolvidos", resposta: "Polícia Federal (requerente), o investigado J. R. S., a empresa Empresa Exemplo Comércio Ltda., o Ministério Público Federal (que concordou com o pedido) e a Controladoria-Geral da União (que comunicou os indícios).", trecho: "Investigados: J. R. S. e EMPRESA EXEMPLO COMÉRCIO LTDA.", fonte: "documento" },
+    { id: "objeto", resposta: "Possível fraude em licitações de merenda escolar, com indício de combinação de preços entre empresas que teriam o mesmo sócio oculto.", trecho: "o que indicaria possível combinação de preços", fonte: "documento" },
+    { id: "lei", resposta: "CPP, art. 240, § 1º (busca exige fundadas razões); CF, art. 5º, XI (inviolabilidade do domicílio); CF, art. 109, IV (competência da Justiça Federal); CPP, art. 243 (requisitos do mandado).", trecho: "nos termos do art. 240, § 1º, do Código de Processo Penal", fonte: "lei" },
+    { id: "porque", resposta: "A juíza entendeu que havia fundadas razões quanto à empresa, mas não havia elementos específicos que justificassem a busca na residência.", trecho: "INDEFIRO a busca na residência do investigado, por ausência de elementos específicos que a justifiquem neste momento", fonte: "documento" },
+    { id: "tema", resposta: "Requisitos da busca e apreensão como medida de investigação: fundadas razões, decisão fundamentada e proteção do domicílio.", trecho: "A busca domiciliar exige fundadas razões", fonte: "interpretacao" },
+    { id: "entendimento", resposta: "A busca é cabível apenas onde há fundadas razões; por isso o pedido foi deferido em parte. A medida não implica juízo de culpa.", trecho: "A medida não implica juízo de culpa, que somente poderá ser formado após o devido processo legal.", fonte: "documento" },
+    { id: "proximos", resposta: "Cumprida a busca na empresa, o inquérito volta à Polícia Federal para continuar a investigação.", trecho: "os autos deverão retornar à autoridade policial para prosseguimento das investigações", fonte: "documento" },
+    { id: "conclusao", resposta: "Há uma investigação em andamento sobre possível fraude com dinheiro federal. A Justiça autorizou só parte das buscas pedidas. Ninguém foi condenado.", trecho: "", fonte: "interpretacao" }
+  ],
+  caminho: [
+    { etapa: "Fato", descricao: "A CGU identificou indícios de fraude em licitações de merenda escolar pagas com recursos federais.", trecho: "identificou indícios de fraude em licitações de merenda escolar" },
+    { etapa: "Atuação do órgão", descricao: "A Polícia Federal instaurou inquérito e apontou possível combinação de preços entre empresas.", trecho: "venceu três pregões com propostas de valores praticamente idênticos" },
+    { etapa: "Pedido", descricao: "A Polícia Federal pediu buscas na empresa e na residência do investigado; o MPF concordou.", trecho: "O Ministério Público Federal manifestou-se favoravelmente ao pedido." },
+    { etapa: "Fundamento legal", descricao: "Busca exige fundadas razões (CPP, art. 240, § 1º) e respeito ao domicílio (CF, art. 5º, XI).", trecho: "A busca domiciliar exige fundadas razões" },
+    { etapa: "Decisão", descricao: "Deferida em parte: busca autorizada na empresa e negada na residência.", trecho: "DEFIRO PARCIALMENTE o pedido" },
+    { etapa: "Próximos passos", descricao: "Após a diligência, o inquérito retorna à Polícia Federal.", trecho: "Cumprida a diligência, os autos deverão retornar à autoridade policial" }
   ],
   enquadramento: {
-    classe: "Ação Direta de Inconstitucionalidade (ADI): ação usada para pedir ao STF que declare se uma lei ou ato normativo, federal ou estadual, contraria a Constituição.",
-    controle: "Controle concentrado de constitucionalidade: a lei é examinada em tese, diretamente pelo STF, e não a partir de um caso concreto entre partes.",
-    tipo_decisao: "Decisão monocrática (só da relatora), de natureza cautelar, tomada antes do julgamento de mérito e sujeita a referendo do Plenário.",
-    efeitos: "Em regra, a cautelar em ADI vale para todos (erga omnes) e a partir da decisão, suspendendo a aplicação da lei até o julgamento final (Lei 9.868/1999, art. 11, § 1º).",
-    competencia: "O STF julga originariamente a ADI contra lei federal ou estadual, conforme o art. 102, I, \"a\", da Constituição."
+    tema_juridico: "Busca e apreensão na fase de investigação e seus requisitos: fundadas razões, ordem judicial fundamentada e proteção constitucional do domicílio.",
+    natureza_decisao: "Decisão monocrática da juíza, tomada no curso do inquérito, sobre pedido da Polícia Federal; não é decisão de mérito.",
+    efeitos: "Autoriza a diligência apenas no endereço da empresa. Medida investigativa não é condenação nem prova definitiva de culpa.",
+    competencia: "Justiça Federal, por envolver recursos federais (CF, art. 109, IV), conforme a própria decisão."
   },
   dispositivos: [
-    {norma:"CF, art. 22, XXIV",tipo:"Constituição",o_que_diz:"Dá à União a competência exclusiva (privativa) para fazer leis sobre diretrizes e bases da educação nacional.",papel_no_caso:"Principal fundamento do pedido e da decisão: a lei estadual teria invadido essa competência da União.",trecho:"viola o art. 22, inciso XXIV, da Constituição Federal"},
-    {norma:"CF, art. 206, IV",tipo:"Constituição",o_que_diz:"Garante a gratuidade do ensino público nos estabelecimentos oficiais.",papel_no_caso:"Segundo fundamento do partido: a taxa feriria a gratuidade do ensino público.",trecho:"o art. 206, inciso IV, da Constituição Federal, que garante a gratuidade do ensino público em estabelecimentos oficiais"},
-    {norma:"Lei estadual nº 1.234/2026 (Estado Exemplo)",tipo:"Lei",o_que_diz:"Lei fictícia deste exemplo, que criou a taxa de R$ 50 para o exame de admissão.",papel_no_caso:"É a norma questionada na ação, cuja eficácia foi suspensa.",trecho:"suspender a eficácia da Lei estadual nº 1.234/2026 do Estado Exemplo"}
+    { norma: "CPP, art. 240, § 1º", tipo: "Código", o_que_diz: "A busca domiciliar será feita quando fundadas razões a autorizarem, para fins como apreender coisas obtidas por meios criminosos, instrumentos de crime e objetos necessários à prova.", papel_no_caso: "Fundamento central: a juíza só autorizou a busca onde viu fundadas razões.", trecho: "nos termos do art. 240, § 1º, do Código de Processo Penal", citada_no_documento: true },
+    { norma: "CF, art. 5º, XI", tipo: "Constituição", o_que_diz: "A casa é asilo inviolável; ninguém pode entrar sem consentimento, salvo em flagrante delito, desastre, para prestar socorro ou, durante o dia, por determinação judicial.", papel_no_caso: "Explica por que a busca depende de ordem judicial fundamentada.", trecho: "inviolabilidade do domicílio prevista no art. 5º, inciso XI, da Constituição Federal", citada_no_documento: true },
+    { norma: "CF, art. 109, IV", tipo: "Constituição", o_que_diz: "Compete aos juízes federais julgar crimes praticados em detrimento de bens, serviços ou interesse da União, de suas autarquias ou empresas públicas.", papel_no_caso: "Justifica a competência da Justiça Federal e a atuação da Polícia Federal.", trecho: "competência da Justiça Federal (art. 109, inciso IV, da Constituição Federal)", citada_no_documento: true },
+    { norma: "CPP, art. 243", tipo: "Código", o_que_diz: "O mandado de busca deve indicar o local e o morador, os motivos e fins da diligência e ser assinado pela autoridade que o expedir.", papel_no_caso: "Requisitos que o mandado da busca autorizada deve cumprir.", trecho: "devendo o mandado observar os requisitos do art. 243 do Código de Processo Penal", citada_no_documento: true }
   ],
   termos: [
-    {termo:"Medida cautelar",explicacao:"Decisão urgente e provisória, tomada antes do julgamento final, para evitar prejuízo."},
-    {termo:"Competência privativa",explicacao:"Assunto em que só um ente (aqui, a União) pode fazer leis."},
-    {termo:"Referendo do Plenário",explicacao:"Quando todos os ministros analisam se mantêm a decisão de um só ministro."},
-    {termo:"Plausibilidade jurídica",explicacao:"Quando o pedido parece ter fundamento, numa primeira análise."},
-    {termo:"Perigo na demora",explicacao:"Risco de dano se a Justiça esperar o fim do processo para agir."}
-  ]
+    { termo: "Representação policial", explicacao: "Pedido formal da autoridade policial ao juiz para autorizar uma medida, como busca e apreensão." },
+    { termo: "Inquérito policial", explicacao: "Investigação conduzida pela polícia para apurar fatos e reunir provas; não é processo nem condenação." },
+    { termo: "Busca e apreensão", explicacao: "Medida que autoriza procurar e recolher objetos e documentos úteis à investigação." },
+    { termo: "Fundadas razões", explicacao: "Elementos concretos que tornam razoável supor que a busca encontrará algo relevante." },
+    { termo: "Deferimento parcial", explicacao: "Quando o juiz concede apenas parte do que foi pedido." },
+    { termo: "Inviolabilidade do domicílio", explicacao: "Garantia constitucional de que ninguém entra na casa de alguém sem as hipóteses previstas na Constituição." }
+  ],
+  consultadas: []
 };
 
 /* ===== Tela ===== */
@@ -317,16 +368,16 @@ function msg(t, cls){ $("#msg").innerHTML = t ? `<div class="msg ${cls||"info"}"
 
 async function entender(){
   const t = txt.value.trim();
-  if (t.length < 300) return msg("Cole o texto completo da decisão, com pelo menos alguns parágrafos.", "erro");
-  if (t.length > 120000) return msg("O texto passa de 120 mil caracteres. Cole a ementa, o relatório e o dispositivo.", "erro");
-  if (t === EXEMPLO.trim()) return mostrar(EXEMPLO, EXEMPLO_IA, "Exemplo fictício, com respostas prontas.");
+  if (t.length < 300) return msg("Cole o texto completo do documento, com pelo menos alguns parágrafos.", "erro");
+  if (t.length > 150000) return msg("O documento passa de 150 mil caracteres. Envie as partes principais.", "erro");
+  if (t === EXEMPLO.trim()) return mostrar(EXEMPLO, EXEMPLO_IA, "Exemplo fictício com respostas prontas (mostra o formato da análise).");
   mostrar(t, null, "");
   if (!CONFIG.api){ msg("A inteligência artificial não está ligada neste site. A identificação do caso abaixo foi feita por regras. Use “Ver um exemplo” para ver a análise completa."); return; }
   const bt = $("#go"); bt.disabled = true; bt.textContent = "Analisando…";
   atual = {};
   await carregaLeis();
-  await analisarPartes(t, ["base", "juridico"]);
-  bt.disabled = false; bt.textContent = "Analisar a decisão";
+  await analisarPartes(t, ["analise", "juridico"]);
+  bt.disabled = false; bt.textContent = "Analisar o documento";
 }
 
 let pendentes = [];
@@ -337,13 +388,13 @@ async function analisarPartes(t, partes){
   pintar(atual, $("#modo").textContent, true);
   const erros = [], modelos = new Set(); pendentes = [];
   msg('<span class="gira" aria-hidden="true"></span>Lendo a decisão. As partes aparecem conforme ficam prontas (de 10 a 60 segundos).');
-  await Promise.all(partes.map(parte => chamarIA({ texto: t, parte, estilo: estilo(), normas }).then(d => {
+  await Promise.all(partes.map(parte => chamarIA({ texto: t, parte, modo: modo(), normas }).then(d => {
     if (textoAtual !== t) return;
     if (d.modelo) modelos.add(d.modelo); delete d.modelo;
-    Object.assign(atual, d); pintar(atual, "Análise gerada por inteligência artificial (Google Gemini, " + [...modelos].join(", ") + "). Confira cada resposta no trecho indicado.", true);
+    const antes = atual.consultadas || []; Object.assign(atual, d); atual.consultadas = juntaConsultadas(antes, d.consultadas); pintar(atual, "Análise gerada por inteligência artificial (Google Gemini, " + [...modelos].join(", ") + "). Confira cada resposta no trecho indicado.", true);
   }).catch(e => { erros.push(e.message); pendentes.push(parte); })));
   if (textoAtual === t) pintar(atual, $("#modo").textContent, false);
-  const qual = pendentes.map(p => p === "base" ? "síntese e perguntas" : "enquadramento, fundamentos e termos").join(" e ");
+  const qual = pendentes.map(p => p === "analise" ? "análise e 12 perguntas" : "fundamentos legais e termos").join(" e ");
   msg(erros.length ? esc([...new Set(erros)].join(" ")) + " Faltou: " + qual + '. <button class="btn sec" id="refaz" onclick="refazer()" style="margin-left:8px;padding:6px 12px">Tentar de novo</button>' : "", erros.length ? "erro" : "");
 }
 
@@ -376,12 +427,15 @@ function botaoVer(trecho){ return trecho ? `<button class="ver" data-t="${esc(li
 /* ===== Texto oficial das leis (Planalto, leis.json) ===== */
 let LEIS = null;
 async function carregaLeis(){ if (LEIS) return LEIS; try{ const r = await fetch("leis.json"); LEIS = (await r.json()).leis; }catch{ LEIS = {}; } return LEIS; }
-const estilo = () => (document.querySelector('input[name="estilo"]:checked') || {}).value || "tecnico";
+const modo = () => (document.querySelector('input[name="modo"]:checked') || {}).value || "detalhado";
+const AJUDA_MODO = { simples: "Explica como se ensinasse alguém sem formação jurídica.", detalhado: "Linguagem técnica e objetiva, com dispositivos legais.", investigacao: "Reconstrói a sequência: o que ocorreu, por que a autoridade entrou, o que pediu e o que foi autorizado." };
+document.querySelectorAll('input[name="modo"]').forEach(r => r.onchange = () => { $("#modo-ajuda").textContent = AJUDA_MODO[modo()]; });
 function qualLei(t){
   const n = norm(t);
   if (/\badct\b|disposicoes constitucionais transitorias/.test(n)) return "ADCT";
   if (/9\.?868/.test(n)) return "L9868";
   if (/9\.?882/.test(n)) return "L9882";
+  if (/c[oó]digo de processo penal|\bcpp\b/.test(n)) return "CPP";
   if (/constitui|\bcf\b|c\.f\.|carta magna|\bcrfb/.test(n)) return "CF";
   return null;
 }
@@ -410,7 +464,7 @@ function trechoOficial(ref){
   }
   else if (ref.par === "único") foco = linhas.findIndex(l => /^Par[aá]grafo [uú]nico/i.test(l));
   else if (ref.par) foco = linhas.findIndex(l => new RegExp("^§\\s*" + ref.par + "º?\\b").test(l));
-  const rotulo = (ref.lei === "CF" ? "CF" : ref.lei === "ADCT" ? "ADCT" : L.nome.split(" (")[0]) + ", art. " + ref.art + (ref.inc ? ", " + ref.inc : "") + (alinea ? ", alínea " + ref.alin : "") + (ref.par ? ", § " + ref.par : "");
+  const rotulo = ({ CF: "CF", ADCT: "ADCT", CPP: "CPP" }[ref.lei] || L.nome.split(" (")[0]) + ", art. " + ref.art + (ref.inc ? ", " + ref.inc : "") + (alinea ? ", alínea " + ref.alin : "") + (ref.par ? ", § " + ref.par : "");
   return { rotulo, url: L.url, caput: linhas[0], foco: foco > 0 ? linhas[foco] + (alinea ? "\n" + alinea : "") : null, completo: art };
 }
 function blocoOficial(ref){
@@ -434,54 +488,80 @@ document.querySelectorAll('.abas [role="tab"]').forEach((t, n, all) => {
   t.onkeydown = e => { const k = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!k) return; const nx = all[(n + k + all.length) % all.length]; nx.focus(); aba(nx.id.slice(4)); };
 });
 
-function mostrar(texto, ia, modo){
+function paginaDe(trecho){
+  if (!trecho || !/\[P[áa]gina \d+\]/i.test(textoAtual)) return "";
+  const re = regexDoTrecho(trecho), m = re && re.exec(textoAtual); if (!m) return "";
+  const antes = textoAtual.slice(0, m.index).match(/\[P[áa]gina (\d+)\]/gi); return antes ? "pág. " + antes[antes.length - 1].match(/\d+/)[0] : "";
+}
+function seloFonte(f){ const k = FONTES[f] ? f : "interpretacao"; return `<span class="fonte f-${k}">${FONTES[k]}</span>`; }
+function juntaConsultadas(a, b){ const v = new Set(), out = []; for (const x of [...(a || []), ...(b || [])]) if (x && !v.has(x.ref)){ v.add(x.ref); out.push(x); } return out; }
+const NATUREZA = { pedido: ["PEDIDO", "Este documento é um pedido: ainda não é uma autorização ou decisão."], "decisão": ["DECISÃO", "Este documento decide algo: concede, nega ou determina."], decisao: ["DECISÃO", "Este documento decide algo: concede, nega ou determina."], ordem: ["ORDEM", "Este documento formaliza uma ordem a ser cumprida."], "manifestação": ["MANIFESTAÇÃO", "Este documento expõe uma posição; não decide."], manifestacao: ["MANIFESTAÇÃO", "Este documento expõe uma posição; não decide."] };
+
+function mostrar(texto, ia, modoTxt){
   textoAtual = texto; atual = ia; $("#mesa").hidden = false; aba("geral");
   $("#autos").innerHTML = esc(texto);
   const rg = regras(texto);
   $("#ident").innerHTML = rg.length ? rg.map(([k, v, tr]) => `<dt>${esc(k)}</dt><dd>${esc(v)}${botaoVer(tr)}</dd>`).join("") : `<dt>Resultado</dt><dd>Nenhum padrão reconhecido neste texto.</dd>`;
-  $("#qs").innerHTML = PERGUNTAS.map(([id, p]) => `<button data-q="${id}">${esc(p)}</button>`).join("") + `<button data-q="todas">Abrir todas</button>`;
+  $("#qs").innerHTML = PERGUNTAS.map(([id, p], n) => `<button data-q="${id}">${n + 1}. ${esc(p)}</button>`).join("") + `<button data-q="todas">Abrir todas</button>`;
   $("#qs").querySelectorAll("button").forEach(b => b.onclick = () => abrir(b.dataset.q));
+  $("#sugestoes").innerHTML = SUGESTOES.map(q => `<button type="button">${esc(q)}</button>`).join("");
+  $("#sugestoes").querySelectorAll("button").forEach(b => b.onclick = () => { $("#perg").value = b.textContent; perguntar(new Event("submit")); });
   $("#livres").innerHTML = ""; $("#perg").value = "";
-  pintar(ia, modo, false);
+  pintar(ia, modoTxt, false);
   $("#mesa").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
 }
 
 const ESPERA = '<p class="sub"><span class="gira" aria-hidden="true"></span>Analisando…</p>';
 const SEM_IA = '<p class="sub">Disponível depois da análise por inteligência artificial.</p>';
-function pintar(ia, modo, carregando){
-  const texto = textoAtual, temBase = !!(ia && ia.respostas), temJur = !!(ia && ia.enquadramento);
-  const enq = temJur && ia.enquadramento, disp = (ia && ia.dispositivos) || [], termos = (ia && ia.termos) || [];
-  $("#qt-perg").textContent = temBase ? "(" + PERGUNTAS.length + ")" : "";
+function pintar(ia, modoTxt, carregando){
+  const texto = textoAtual, temA = !!(ia && ia.respostas), temJ = !!(ia && ia.enquadramento);
+  const disp = (ia && ia.dispositivos) || [], termos = (ia && ia.termos) || [], cons = (ia && ia.consultadas) || [];
+  $("#qt-perg").textContent = temA ? "(12)" : "";
   $("#qt-fund").textContent = disp.length ? "(" + disp.length + ")" : "";
   $("#qt-termos").textContent = termos.length ? "(" + termos.length + ")" : "";
-  $("#modo").textContent = modo || "";
-  // síntese e perguntas
-  $("#b-resumo").hidden = !(temBase && ia.resumo) && !carregando;
-  $("#resumo").innerHTML = temBase ? esc(ia.resumo || "") : (carregando ? ESPERA : "");
-  if (temBase){
+  $("#modo").textContent = modoTxt || "";
+  // documento
+  const d = temA && ia.documento;
+  $("#b-doc").hidden = !d && !carregando;
+  if (d){
+    const nat = NATUREZA[norm(d.natureza)] || NATUREZA[d.natureza] || null;
+    $("#doc").innerHTML = `<div class="doc-cab"><span class="tipo-doc">${esc(d.tipo)}</span>${nat ? `<span class="nat nat-${esc(nat[0].toLowerCase())}">${nat[0]}</span>` : ""}</div>
+      <dl class="ident"><dt>Órgão</dt><dd>${esc(d.orgao || "O documento não informa esse ponto.")}</dd><dt>Autoridade</dt><dd>${esc(d.autoridade || "O documento não informa esse ponto.")}</dd></dl>
+      <p class="sub" style="margin-top:10px">${esc(d.explicacao || "")}${nat ? " " + nat[1] : ""}</p>`;
+  } else $("#doc").innerHTML = carregando ? ESPERA : "";
+  $("#b-entender").hidden = !(temA && ia.precisa_entender); $("#entender").textContent = temA ? (ia.precisa_entender || "") : "";
+  $("#b-resumo").hidden = !(temA && ia.resumo) && !carregando; $("#resumo").innerHTML = temA ? esc(ia.resumo || "") : (carregando ? ESPERA : "");
+  const cam = (temA && ia.caminho) || [];
+  $("#b-caminho").hidden = !cam.length;
+  $("#caminho").innerHTML = cam.map(c => `<li><span class="etapa">${esc(c.etapa)}</span><p>${esc(c.descricao)}</p>${c.trecho && confere(texto, c.trecho) === "ok" ? `<blockquote class="cit">“${esc(c.trecho)}”${botaoVer(c.trecho)}</blockquote>` : ""}</li>`).join("");
+  // 12 perguntas
+  if (temA){
     const porId = Object.fromEntries((ia.respostas || []).map(r => [r.id, r]));
     $("#ans").innerHTML = PERGUNTAS.map(([id, p], n) => {
-      const r = porId[id] || { resposta: "Não consta neste texto.", trecho: "", encontrado: false };
-      const st = r.encontrado ? confere(texto, r.trecho) : "na";
-      const lab = { ok: "✔ trecho conferido", bad: "⚠ trecho não localizado", na: "não consta no texto" }[st];
-      return `<details class="q" id="q-${id}"><summary><span class="n">${n + 1}</span>${esc(p)}<span class="st ${st}">${lab}</span></summary><div class="corpo"><p>${esc(r.resposta)}</p>${r.trecho ? `<blockquote class="cit">“${esc(r.trecho)}”${st === "ok" ? botaoVer(r.trecho) : ""}</blockquote>` : ""}${st === "bad" ? '<p class="sub">Este trecho não foi encontrado no texto colado. Confira a resposta diretamente na decisão.</p>' : ""}</div></details>`;
+      const r = porId[id] || { resposta: "O documento não informa esse ponto.", trecho: "", fonte: "nao_informado" };
+      const st = r.trecho ? confere(texto, r.trecho) : "na", pg = st === "ok" ? paginaDe(r.trecho) : "";
+      const chk = { ok: "✔ trecho conferido", bad: "⚠ trecho não localizado", na: "" }[st];
+      return `<details class="q" id="q-${id}"><summary><span class="n">${n + 1}</span>${esc(p)}<span class="st ${st}">${seloFonte(r.fonte)} ${chk}${pg ? " · " + pg : ""}</span></summary><div class="corpo"><p>${esc(r.resposta)}</p>${r.trecho ? `<blockquote class="cit">“${esc(r.trecho)}”${st === "ok" ? botaoVer(r.trecho) : ""}</blockquote>` : ""}${st === "bad" ? '<p class="sub">Este trecho não foi encontrado no texto enviado. Confira diretamente no documento.</p>' : ""}${r.fonte === "lei" ? oficiaisDe(r.resposta, null) : ""}</div></details>`;
     }).join("");
-  } else $("#ans").innerHTML = carregando ? ESPERA : '<p class="sub">As respostas aparecem aqui depois da análise por inteligência artificial.</p>';
-  // enquadramento, fundamentos e termos
-  $("#b-enq").hidden = !temJur && !carregando;
-  $("#enq").innerHTML = temJur ? ROT_ENQ.filter(([k]) => enq[k]).map(([k, l]) => `<dt>${esc(l)}</dt><dd>${esc(enq[k])}</dd>`).join("") : (carregando ? `<dt>Situação</dt><dd>${ESPERA}</dd>` : "");
-  if (temJur){
-    $("#fund").innerHTML = disp.length ? disp.map(d => {
-      const st = d.trecho ? confere(texto, d.trecho) : "na";
-      const lab = { ok: "✔ citada no texto", bad: "⚠ trecho não localizado", na: "" }[st];
-      return `<article class="norma"><h3>${esc(d.norma)}<span class="tipo">${esc(d.tipo || "")}</span><span class="st ${st}">${lab}</span></h3>
-        ${oficiaisDe(d.norma, null)}
-        ${/n[aã]o verificado/i.test(d.o_que_diz || "") && oficiaisDe(d.norma, null) ? "" : `<p class="rot">O que diz<span class="geral">explicação geral</span></p><p>${esc(d.o_que_diz)}</p>`}
-        <p class="rot">Como foi usada no caso</p><p>${esc(d.papel_no_caso)}</p>
-        ${d.trecho ? `<blockquote class="cit" style="margin-top:8px">“${esc(d.trecho)}”${st === "ok" ? botaoVer(d.trecho) : ""}</blockquote>` : ""}</article>`;
-    }).join("") : '<p class="sub">Nenhuma norma identificada no texto.</p>';
+    $("#quadro").innerHTML = `<h2 style="margin-top:22px">Quadro de fontes</h2><table class="quadro"><thead><tr><th>Informação</th><th>Fonte</th><th>Onde</th></tr></thead><tbody>${PERGUNTAS.map(([id, p]) => { const r = porId[id] || { fonte: "nao_informado" }; const st = r.trecho ? confere(texto, r.trecho) : "na"; return `<tr><td>${esc(p)}</td><td>${seloFonte(r.fonte)}</td><td>${st === "ok" ? (paginaDe(r.trecho) || "trecho conferido") : r.fonte === "nao_informado" ? "não identificado" : "—"}</td></tr>`; }).join("")}</tbody></table>`;
+  } else { $("#ans").innerHTML = carregando ? ESPERA : '<p class="sub">As respostas aparecem aqui depois da análise por inteligência artificial.</p>'; $("#quadro").innerHTML = ""; }
+  // enquadramento, fundamentos, termos, base consultada
+  $("#b-enq").hidden = !temJ;
+  if (temJ){ const e = ia.enquadramento; $("#enq").innerHTML = [["tema_juridico","Tema jurídico"],["natureza_decisao","Natureza"],["efeitos","Efeitos"],["competencia","Competência"]].filter(([k]) => e[k]).map(([k, l]) => `<dt>${l}</dt><dd>${esc(e[k])}</dd>`).join(""); }
+  if (temJ){
+    $("#fund").innerHTML = disp.length ? disp.map(x => {
+      const st = x.trecho ? confere(texto, x.trecho) : "na";
+      const lab = x.citada_no_documento ? ({ ok: "✔ citada no documento", bad: "⚠ trecho não localizado", na: "citada no documento" }[st]) : "encontrada na base de leis";
+      const of = oficiaisDe(x.norma, null);
+      return `<article class="norma"><h3>${esc(x.norma)}<span class="tipo">${esc(x.tipo || "")}</span><span class="st ${x.citada_no_documento ? st : "na"}">${lab}</span></h3>
+        ${of}
+        ${/n[aã]o verificado/i.test(x.o_que_diz || "") && of ? "" : `<p class="rot">O que diz<span class="geral">explicação</span></p><p>${esc(x.o_que_diz)}</p>`}
+        <p class="rot">Como se relaciona com o caso</p><p>${esc(x.papel_no_caso)}</p>
+        ${x.trecho && st === "ok" ? `<blockquote class="cit" style="margin-top:8px">“${esc(x.trecho)}”${botaoVer(x.trecho)}</blockquote>` : ""}</article>`;
+    }).join("") : '<p class="sub">Nenhuma norma identificada.</p>';
     $("#termos").innerHTML = termos.length ? termos.map(x => `<div><dt>${esc(x.termo)}</dt><dd>${esc(x.explicacao)}</dd></div>`).join("") : '<p class="sub">Nenhum termo listado.</p>';
   } else { $("#fund").innerHTML = carregando ? ESPERA : SEM_IA; $("#termos").innerHTML = carregando ? ESPERA : SEM_IA; }
+  $("#rag").innerHTML = cons.length ? `<details class="rag"><summary>Consultado na base de leis (${cons.length} trechos)</summary><ul>${cons.map(c => `<li>${esc(c.ref)}</li>`).join("")}</ul><p class="sub">Trechos recuperados automaticamente da base oficial (Planalto) e entregues à IA antes de responder.</p></details>` : "";
 }
 
 // "Ver no texto" em qualquer lugar da mesa
@@ -494,7 +574,7 @@ async function perguntar(ev){
   if (!CONFIG.api) return addLivre(q, { resposta: "A inteligência artificial não está ligada neste site.", trecho: "", encontrado: false, base_legal: "" });
   const bt = $("#pbt"); bt.disabled = true; bt.textContent = "Respondendo…";
   const caixa = addLivre(q, null);
-  try{ await carregaLeis(); const d = await chamarIA({ texto: textoAtual, pergunta: q, estilo: estilo(), normas: normasParaIA(textoAtual + "\n" + q) }); preencheLivre(caixa, d); $("#perg").value = ""; }
+  try{ await carregaLeis(); const d = await chamarIA({ texto: textoAtual, pergunta: q, modo: modo(), normas: normasParaIA(textoAtual + "\n" + q) }); preencheLivre(caixa, d); $("#perg").value = ""; }
   catch(e){ preencheLivre(caixa, { resposta: e.message, trecho: "", encontrado: false, base_legal: "", erro: true }); }
   finally{ bt.disabled = false; bt.textContent = "Perguntar"; }
 }
@@ -504,13 +584,12 @@ function addLivre(q, d){
   $("#livres").prepend(el); if (d) preencheLivre(el, d); return el;
 }
 function preencheLivre(el, d){
-  const st = d.erro ? "bad" : (d.encontrado && d.trecho ? confere(textoAtual, d.trecho) : "na");
-  const lab = d.erro ? "erro" : { ok: "✔ trecho conferido", bad: "⚠ trecho não localizado", na: "sem trecho na decisão" }[st];
-  el.querySelector(".pr").innerHTML = `<p>${esc(d.resposta)} <span class="st ${st}">${lab}</span></p>`
+  const st = d.erro ? "bad" : (d.trecho ? confere(textoAtual, d.trecho) : "na"), pg = st === "ok" ? paginaDe(d.trecho) : "";
+  const chk = d.erro ? "erro" : { ok: "✔ trecho conferido", bad: "⚠ trecho não localizado", na: "" }[st];
+  el.querySelector(".pr").innerHTML = `<p>${esc(d.resposta)}</p><p class="selos">${d.erro ? "" : seloFonte(d.fonte)} <span class="st ${st}">${chk}${pg ? " · " + pg : ""}</span></p>`
     + (d.trecho ? `<blockquote class="cit">“${esc(d.trecho)}”${st === "ok" ? botaoVer(d.trecho) : ""}</blockquote>` : "")
-    + (d.base_legal ? `<p class="rot">Onde está na lei<span class="geral">explicação geral</span></p><p>${esc(d.base_legal)}</p>${oficiaisDe(d.base_legal, "CF")}` : "");
+    + (d.base_legal ? `<p class="rot">Onde está na lei</p><p>${esc(d.base_legal)}</p>${oficiaisDe(d.base_legal, "CF")}` : "");
 }
-
 function abrir(id){
   aba("perg");
   if (id === "todas"){ document.querySelectorAll("#ans details").forEach(d => d.open = true); return; }
@@ -519,10 +598,37 @@ function abrir(id){
 }
 
 $("#cp").onclick = async () => {
-  if (!atual) return;
-  const porId = Object.fromEntries((atual.respostas || []).map(r => [r.id, r]));
-  const s = (atual.resumo ? "Síntese: " + atual.resumo + "\n\n" : "") + PERGUNTAS.map(([id, p]) => p + "\n" + (porId[id]?.resposta || "Não consta neste texto.") + (porId[id]?.trecho ? "\nTrecho: “" + porId[id].trecho + "”" : "")).join("\n\n");
-  try{ await navigator.clipboard.writeText(s); $("#cp").textContent = "Respostas copiadas"; setTimeout(() => $("#cp").textContent = "Copiar respostas", 2000); }catch{ alert("Não foi possível copiar."); }
+  if (!atual || !atual.respostas) return;
+  const porId = Object.fromEntries((atual.respostas || []).map(r => [r.id, r])), d = atual.documento || {};
+  const linhas = ["ANÁLISE DO DOCUMENTO — JurIA", "", "Tipo: " + (d.tipo || "-") + " (" + (d.natureza || "-") + ")", "Órgão: " + (d.orgao || "-"), "Autoridade: " + (d.autoridade || "-"), "", "RESUMO DO CASO", atual.resumo || "", ""];
+  PERGUNTAS.forEach(([id, p], n) => { const r = porId[id] || {}; linhas.push((n + 1) + ". " + p, (r.resposta || "O documento não informa esse ponto.") + " [" + (FONTES[r.fonte] || "-") + (r.trecho && paginaDe(r.trecho) ? ", " + paginaDe(r.trecho) : "") + "]", ""); });
+  linhas.push("O QUE VOCÊ PRECISA ENTENDER", atual.precisa_entender || "");
+  try{ await navigator.clipboard.writeText(linhas.join("\n")); $("#cp").textContent = "Relatório copiado"; setTimeout(() => $("#cp").textContent = "Copiar relatório", 2000); }catch{ alert("Não foi possível copiar."); }
+};
+
+/* ===== PDF: extrai o texto de cada página com a marca [Página N] ===== */
+$("#pdf").onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  if (/\.txt$/i.test(f.name) || f.type === "text/plain"){ txt.value = await f.text(); txt.dispatchEvent(new Event("input")); return msg("Arquivo de texto carregado. Clique em “Analisar o documento”."); }
+  if (f.size > 25 * 1024 * 1024) return msg("PDF muito grande (máximo de 25 MB).", "erro");
+  msg('<span class="gira" aria-hidden="true"></span>Lendo o PDF…');
+  try{
+    const pdfjs = await import("https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs");
+    pdfjs.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs";
+    const doc = await pdfjs.getDocument({ data: await f.arrayBuffer() }).promise;
+    const partes = [];
+    for (let n = 1; n <= doc.numPages; n++){
+      const pg = await doc.getPage(n), c = await pg.getTextContent();
+      let linha = "", out = [];
+      for (const it of c.items){ linha += it.str; if (it.hasEOL){ out.push(linha.trim()); linha = ""; } else linha += " "; }
+      if (linha.trim()) out.push(linha.trim());
+      partes.push("[Página " + n + "]\n" + out.filter(Boolean).join("\n"));
+    }
+    const texto = partes.join("\n").replace(/[ \t]+/g, " ");
+    if (texto.replace(/\[Página \d+\]/g, "").trim().length < 200) return msg("Este PDF não tem texto selecionável (parece digitalizado). A leitura de imagem (OCR) ainda não está disponível: cole o texto manualmente.", "erro");
+    txt.value = texto; txt.dispatchEvent(new Event("input"));
+    msg("PDF lido: " + doc.numPages + " página(s). Clique em “Analisar o documento”. As respostas vão indicar a página.");
+  }catch(err){ msg("Não foi possível ler este PDF: " + esc(err.message || err), "erro"); }
 };
 </script>
 </body>

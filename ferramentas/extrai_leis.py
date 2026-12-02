@@ -7,6 +7,7 @@ FONTES = [
     ("constituicao.htm", "CF", "Constituição Federal de 1988", "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"),
     ("l9868.htm", "L9868", "Lei 9.868/1999 (ADI e ADC)", "https://www.planalto.gov.br/ccivil_03/leis/l9868.htm"),
     ("l9882.htm", "L9882", "Lei 9.882/1999 (ADPF)", "https://www.planalto.gov.br/ccivil_03/leis/l9882.htm"),
+    ("del3689.htm", "CPP", "Código de Processo Penal (Decreto-Lei 3.689/1941)", "https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689.htm"),
 ]
 
 def texto_vigente(raw: str) -> str:
