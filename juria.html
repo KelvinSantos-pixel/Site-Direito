@@ -224,6 +224,9 @@ footer{border-top:1px solid var(--linha);padding:22px 0;color:var(--suave);font:
 .titulo p{margin:0;color:var(--suave);font:15px/1.5 var(--sans);max-width:75ch}
 .titulo .sub-marca{color:var(--suave)}
 @media print{.titulo p,#do-portal{display:none}}
+.reais{margin-top:14px}.reais label{display:block;font:600 14px var(--sans);margin-bottom:6px}
+.reais select{flex:1;min-width:0;padding:10px 12px;border:1px solid var(--linha);border-radius:var(--r2);background:var(--folha);color:var(--texto);font:15px var(--sans)}
+@media (max-width:620px){.reais .linha-p{flex-direction:column}}
 </style>
 </head>
 <body>
@@ -245,10 +248,11 @@ footer{border-top:1px solid var(--linha);padding:22px 0;color:var(--suave);font:
     <div class="acoes">
       <button id="go" class="btn">Analisar o documento</button>
       <label class="btn sec arquivo" hidden>Enviar PDF<input type="file" id="pdf" accept="application/pdf,.pdf,.txt,text/plain"></label>
-      <button id="ex" class="btn sec">Analisar uma decisão real (ADI 8.050)</button>
       <button id="clr" class="btn sec">Limpar</button>
       <span id="cnt" class="conta">0 caracteres</span>
     </div>
+    <div class="reais"><label for="qual">Ou escolha uma decisão real do STF</label>
+      <div class="linha-p"><select id="qual"></select><button type="button" id="ex" class="btn sec">Analisar a escolhida</button></div></div>
     <div class="estilo" role="radiogroup" aria-label="Modo de análise">Modo:
       <label><input type="radio" name="modo" value="simples"> simples</label>
       <label><input type="radio" name="modo" value="detalhado" checked> detalhado</label>
@@ -371,7 +375,12 @@ function confere(texto, trecho){
 }
 
 /* ===== Exemplo pronto (fictício, para demonstração e pitch) ===== */
-const EXEMPLO_REAL = { arquivo: "exemplos/adi-8050-mc.txt", titulo: "ADI 8.050 MC/DF — Rel. Min. Cristiano Zanin — decisão de 30/11/2026", fonte: "https://portal.stf.jus.br/processos/detalhe.asp?incidente=7755427" };
+const EXEMPLOS = [
+  { arquivo: "exemplos/adi-8050-mc.txt", processo: "ADI 8050", nome: "ADI 8.050 · energia e baterias", titulo: "ADI 8.050 MC/DF — Rel. Min. Cristiano Zanin — decisão de 30/11/2026", fonte: "https://portal.stf.jus.br/processos/detalhe.asp?incidente=7755427" },
+  { arquivo: "exemplos/adi-7591-mc.txt", processo: "ADI 7591", nome: "ADI 7591 · trabalho nos portos", titulo: "ADI 7591 MC/DF — Min. Alexandre de Moraes — decisão de 30/11/2026", fonte: "https://portal.stf.jus.br/processos/detalhe.asp?incidente=6834067" },
+  { arquivo: "exemplos/adpf-743.txt", processo: "ADPF 743", nome: "ADPF 743 · incêndios na Amazônia e no Pantanal", titulo: "ADPF 743/DF — Min. Flávio Dino — decisão de 01/12/2026", fonte: "https://portal.stf.jus.br/processos/detalhe.asp?incidente=6007933" },
+  { arquivo: "exemplos/adpf-1212-mc.txt", processo: "ADPF 1212", nome: "ADPF 1212 · loterias municipais", titulo: "ADPF 1212 MC/SP — Rel. Min. Nunes Marques — decisão de 03/12/2025", fonte: "https://portal.stf.jus.br/processos/detalhe.asp?incidente=7191271" },
+];
 
 /* ===== Tela ===== */
 let atual = null, textoAtual = "", ORIGEM = "";
@@ -380,10 +389,14 @@ txt.addEventListener("input", e => { if (e.isTrusted) ORIGEM = ""; $("#cnt").tex
 $("#abre-doc").onclick = () => { $("#autos").innerHTML = esc(textoAtual); abreDoc(); $("#autos").scrollTop = 0; };
 $("#fecha-doc").onclick = fechaDoc;
 $("#clr").onclick = () => { ORIGEM = ""; fechaDoc(); txt.value = ""; txt.dispatchEvent(new Event("input")); $("#mesa").hidden = true; msg(""); txt.focus(); };
+$("#qual").innerHTML = EXEMPLOS.map((e, i) => `<option value="${i}">${e.nome}</option>`).join("");
+{ const q = new URLSearchParams(location.search), i = EXEMPLOS.findIndex(e => e.processo === `${(q.get("sigla") || "").toUpperCase()} ${q.get("num")}`); if (i >= 0) $("#qual").value = i; }
 $("#ex").onclick = async () => {
-  try{ const r = await fetch(EXEMPLO_REAL.arquivo); if (!r.ok) throw new Error("arquivo não encontrado"); txt.value = await r.text(); txt.dispatchEvent(new Event("input")); }
+  if ($("#go").disabled) return;
+  const escolhido = EXEMPLOS[$("#qual").value];
+  try{ const r = await fetch(escolhido.arquivo); if (!r.ok) throw new Error("arquivo não encontrado"); txt.value = await r.text(); txt.dispatchEvent(new Event("input")); }
   catch(e){ return msg("Não foi possível carregar a decisão de exemplo: " + esc(e.message), "erro"); }
-  ORIGEM = `Decisão real e pública do STF: ${EXEMPLO_REAL.titulo}. <a href="${EXEMPLO_REAL.fonte}" target="_blank" rel="noopener">Ver no portal do STF ↗</a>`;
+  ORIGEM = `Decisão real e pública do STF: ${escolhido.titulo}. <a href="${escolhido.fonte}" target="_blank" rel="noopener">Ver no portal do STF ↗</a>`;
   entender();
 };
 $("#go").onclick = entender;
