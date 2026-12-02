@@ -10,7 +10,7 @@ Projeto acadêmico independente, sem vínculo com o STF. Os documentos de planej
 
 ## Ligar a IA (passos do dono do projeto)
 1. Crie uma chave em https://aistudio.google.com/ (API keys). **Não ative faturamento**: assim, no nível grátis, o pior caso é atingir o limite de uso.
-2. No Supabase do projeto, em Edge Functions → Secrets, crie `GEMINI_API_KEY` com a chave. Opcionalmente, crie `GEMINI_MODEL`.
+2. No Supabase do projeto, em Edge Functions → Secrets, crie `GEMINI_API_KEY` com a chave. Opcionalmente, crie `GEMINI_MODEL`. Sem ele, a função tenta `gemini-3.5-flash` e depois `gemini-3.5-flash-lite`.
 3. Publique a função `explicar` **sem verificação de JWT**. A página manda a chave publicável, que não é um JWT. A proteção fica por conta da lista de origens (CORS) e dos limites de tamanho.
 4. Em `index.html`, preencha `CONFIG.api` com `https://<projeto>.supabase.co/functions/v1/explicar` e `CONFIG.apikey` com a chave **publicável** do Supabase. **Nunca** coloque a chave do Gemini aí.
 

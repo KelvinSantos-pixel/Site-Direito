@@ -4,10 +4,10 @@
 //
 // Segredos/variáveis:
 //   GEMINI_API_KEY   (obrigatório) chave do Google AI Studio — projeto SEM faturamento ativado
-//   GEMINI_MODEL     (opcional)  padrão abaixo; troque se o Google renomear o modelo
+//   GEMINI_MODEL     (opcional)  modelo preferido; se faltar ou não existir, usa a lista abaixo
 //   ALLOWED_ORIGINS  (opcional)  lista separada por vírgula; padrão: GitHub Pages do Kelvin + localhost
 
-const MODEL_PADRAO = "gemini-2.5-flash";
+const MODELOS_PADRAO = ["gemini-3.5-flash", "gemini-3.5-flash-lite"]; // tenta em ordem; o 1º disponível na conta é usado
 const MAX_CHARS = 120_000;
 const MIN_CHARS = 300;
 
@@ -107,21 +107,29 @@ Deno.serve(async (req) => {
   if (texto.length < MIN_CHARS) return json({ erro: "curto", mensagem: "Cole o texto completo da decisão." }, 400, h);
   if (texto.length > MAX_CHARS) return json({ erro: "longo", mensagem: "Texto muito longo. Cole a ementa, o relatório e a parte final (dispositivo)." }, 413, h);
 
-  const modelo = Deno.env.get("GEMINI_MODEL") || MODEL_PADRAO;
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelo)}:generateContent`;
+  const modelos = [Deno.env.get("GEMINI_MODEL"), ...MODELOS_PADRAO].filter((m): m is string => !!m);
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 60_000);
+  const corpoIA = JSON.stringify({
+    contents: [{ role: "user", parts: [{ text: instrucoes(texto) }] }],
+    generationConfig: { temperature: 0.1, responseMimeType: "application/json", responseSchema: SCHEMA },
+  });
   try {
-    const r = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "x-goog-api-key": chave },
-      body: JSON.stringify({
-        contents: [{ role: "user", parts: [{ text: instrucoes(texto) }] }],
-        generationConfig: { temperature: 0.1, responseMimeType: "application/json", responseSchema: SCHEMA },
-      }),
-      signal: ctrl.signal,
-    });
+    let r!: Response, modelo = "";
+    for (const m of modelos) {
+      modelo = m;
+      r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-goog-api-key": chave },
+        body: corpoIA,
+        signal: ctrl.signal,
+      });
+      if (r.status !== 404 && r.status !== 503) break; // 404 = modelo inexistente; 503 = sobrecarregado: tenta o próximo
+      console.error("modelo indisponível:", m, r.status);
+      await r.body?.cancel();
+    }
     if (r.status === 429) return json({ erro: "limite", mensagem: "Limite do serviço gratuito atingido. Tente mais tarde." }, 429, h);
+    if (r.status === 503) return json({ erro: "ocupado", mensagem: "A IA do Google está sobrecarregada neste momento. Tente de novo em 1 minuto." }, 503, h);
     if (!r.ok) {
       console.error("gemini", r.status, (await r.text()).slice(0, 500));
       return json({ erro: "ia", mensagem: "A IA não respondeu agora. Tente de novo em instantes." }, 502, h);

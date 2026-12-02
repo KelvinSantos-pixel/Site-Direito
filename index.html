@@ -6,82 +6,147 @@
 <title>Entenda a Decisão — decisões do STF explicadas</title>
 <meta name="description" content="Cole uma decisão do STF e receba respostas simples: quem entrou, contra quem, por quê, o que foi decidido, com o trecho de onde saiu cada resposta.">
 <style>
-:root{--navy:#12233f;--navy2:#1d3560;--gold:#b8923a;--goldt:#7d5f17;--bg:#f4f5f7;--card:#fff;--tx:#1c2433;--mut:#5b6577;--bd:#dde1e8;--ok:#1e7d43;--bad:#b3261e;--warn:#fff7e0;--warnt:#5c4500}
-@media (prefers-color-scheme:dark){:root{--navy:#0c1729;--navy2:#274577;--gold:#d4b05a;--goldt:#d4b05a;--bg:#0e1522;--card:#17202f;--tx:#e8ecf3;--mut:#9aa6bb;--bd:#2a3649;--ok:#4cc27a;--bad:#f08a80;--warn:#3a2f10;--warnt:#f2dc9a}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 Georgia,"Times New Roman",serif}
-h1,h2,h3,button,label,.tag,textarea,.ui{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-a{color:inherit}.wrap{max-width:980px;margin:0 auto;padding:0 16px}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.aviso{background:var(--warn);color:var(--warnt);font:13px/1.4 system-ui,sans-serif;padding:8px 16px;text-align:center}
-header{background:linear-gradient(135deg in oklch,var(--navy),var(--navy2));color:#fff;border-bottom:3px solid var(--gold)}
-.top{display:flex;align-items:center;gap:12px;padding:14px 0}
-.logo{display:flex;align-items:center;gap:10px;font:700 20px system-ui;text-decoration:none}.logo b{color:var(--gold)}.logo svg{width:34px;height:34px}
-.hero{padding:22px 0 26px}.hero h1{margin:0 0 6px;font-size:28px}.hero p{margin:0;max-width:62ch;color:#dfe6f3}
-main{padding:22px 0 48px}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:16px}
-textarea{width:100%;min-height:220px;padding:12px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:14px/1.5 ui-monospace,Consolas,monospace;resize:vertical}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-button{background:var(--navy2);color:#fff;border:0;border-radius:8px;padding:10px 18px;cursor:pointer;font-size:15px}
-button.ghost{background:transparent;color:var(--tx);border:1px solid var(--bd)}button:disabled{opacity:.55;cursor:wait}
-.mut{color:var(--mut);font:14px/1.5 system-ui,sans-serif}
-h2{font-size:20px;margin:6px 0 12px;color:var(--navy2)}@media (prefers-color-scheme:dark){h2{color:#cfdcf5}}
-.tag{display:inline-block;font-size:12px;border:1px solid var(--bd);border-radius:99px;padding:2px 10px;color:var(--mut);background:var(--bg)}
-.tag.g{border-color:var(--gold);color:var(--goldt)}
-.qs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
-.qs button{background:var(--card);color:var(--tx);border:1px solid var(--gold);border-radius:99px;padding:6px 12px;font-size:13px}
-.qs button:hover{background:var(--bg)}
-details{border:1px solid var(--bd);border-radius:10px;margin:8px 0;background:var(--card)}
-summary{cursor:pointer;padding:12px 14px;font:600 15px system-ui,sans-serif;list-style:none;display:flex;gap:8px;align-items:center}
-summary::-webkit-details-marker{display:none}summary::before{content:"▸";color:var(--gold)}details[open] summary::before{content:"▾"}
-.ans{padding:0 14px 14px}.ans p{margin:6px 0}
-blockquote{margin:8px 0;padding:8px 12px;border-left:4px solid var(--gold);background:var(--bg);border-radius:0 8px 8px 0;font-size:14px}
-.chk{font:600 12px system-ui,sans-serif;margin-left:auto;white-space:nowrap}.chk.ok{color:var(--ok)}.chk.bad{color:var(--bad)}.chk.na{color:var(--mut)}
-.note{background:var(--warn);color:var(--warnt);border-radius:10px;padding:10px 14px;font:14px/1.5 system-ui,sans-serif;margin:12px 0}
-.err{background:color-mix(in oklch,var(--bad) 12%,var(--card));border:1px solid var(--bad);border-radius:10px;padding:10px 14px;font:14px system-ui,sans-serif;margin:12px 0}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
-.fact{border:1px solid var(--bd);border-radius:10px;padding:10px 12px;background:var(--bg)}.fact b{font:600 13px system-ui;display:block;color:var(--mut)}
-.load{display:inline-block;width:14px;height:14px;border:2px solid var(--bd);border-top-color:var(--gold);border-radius:50%;animation:g 1s linear infinite;vertical-align:-2px}@keyframes g{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.load{animation:none}}
-footer{border-top:1px solid var(--bd);padding:20px 0;color:var(--mut);font:13px/1.5 system-ui,sans-serif}
+/* Entenda a Decisão — mesa de trabalho: autos à esquerda, ficha à direita.
+   Tokens: tinta (azul), ouro-velho (só citação e foco), marca-texto (só destaque de trecho), papel frio. */
+:root{
+  --tinta:#14213d;--tinta2:#22345c;--ouro:#a8823a;--ourot:#7a5c14;
+  --papel:#f3f5f8;--folha:#ffffff;--texto:#1b2333;--suave:#5a6478;--linha:#d9dee7;
+  --marca:#ffe98a;--ok:#1e7d43;--alerta:#b3261e;--aviso:#fff6dc;--avisot:#5c4500;
+  --serif:"Iowan Old Style","Charter","Bitstream Charter","Sitka Text",Cambria,Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  --r1:10px;--r2:6px;
+}
+@media (prefers-color-scheme:dark){:root{--tinta:#0d1628;--tinta2:#2b4374;--ouro:#d2b06a;--ourot:#d2b06a;--papel:#0f1521;--folha:#161e2c;--texto:#e7ebf2;--suave:#9aa5b8;--linha:#2b3546;--marca:#6b5a12;--ok:#5cc489;--alerta:#f0948b;--aviso:#3a2f10;--avisot:#f2dc9a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papel);color:var(--texto);font:17px/1.65 var(--serif);-webkit-font-smoothing:antialiased}
+button,input,textarea,select,.ui{font-family:var(--sans)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.selo{background:var(--aviso);color:var(--avisot);font:13px/1.4 var(--sans);padding:7px 20px;text-align:center}
+header{background:var(--tinta);color:#fff}
+.cab{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;padding-top:18px;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.12)}
+.marca-nome{font:600 26px/1.1 var(--serif);letter-spacing:-.01em;margin:0;display:flex;align-items:center;gap:10px}
+.marca-nome svg{width:26px;height:26px;flex:none;align-self:center}
+.cab p{margin:0;color:#c9d3e6;font:15px/1.4 var(--sans);max-width:60ch}
+main{padding:24px 0 56px}
+h2{font:600 21px/1.25 var(--serif);margin:0 0 4px;color:var(--tinta2)}
+@media (prefers-color-scheme:dark){h2{color:#d6e0f5}}
+.sub{color:var(--suave);font:14px/1.5 var(--sans);margin:0 0 12px}
+.folha{background:var(--folha);border:1px solid var(--linha);border-radius:var(--r1);padding:20px 22px}
+/* entrada */
+#entrada textarea{width:100%;min-height:260px;padding:14px 16px;border:1px solid var(--linha);border-radius:var(--r2);background:var(--papel);color:var(--texto);font:16px/1.6 var(--serif);resize:vertical}
+.acoes{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.btn{border:0;border-radius:var(--r2);padding:11px 20px;font:600 15px var(--sans);cursor:pointer;background:var(--tinta2);color:#fff}
+.btn:hover{background:var(--tinta)}
+.btn.sec{background:transparent;color:var(--texto);border:1px solid var(--linha);font-weight:500}
+.btn.sec:hover{border-color:var(--suave)}
+.btn:disabled{opacity:.55;cursor:progress}
+.conta{margin-left:auto;color:var(--suave);font:13px var(--sans)}
+.msg{margin-top:12px;border-radius:var(--r2);padding:10px 14px;font:14px/1.5 var(--sans)}
+.msg.info{background:var(--aviso);color:var(--avisot)}
+.msg.erro{border:1px solid var(--alerta);color:var(--alerta);background:var(--folha)}
+.gira{display:inline-block;width:13px;height:13px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:g .9s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes g{to{transform:rotate(360deg)}}
+/* mesa: autos + ficha */
+#mesa{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:22px;margin-top:22px;align-items:start}
+[hidden]{display:none!important}
+@media (max-width:900px){#mesa{grid-template-columns:1fr}}
+#autosBox{position:sticky;top:14px;max-height:calc(100dvh - 28px);display:flex;flex-direction:column}
+@media (max-width:900px){#autosBox{position:static;max-height:none}}
+#autos{overflow:auto;white-space:pre-wrap;font:15.5px/1.7 var(--serif);padding-right:6px;max-height:70dvh;border-top:1px solid var(--linha);padding-top:12px}
+#autos mark{background:var(--marca);color:inherit;border-radius:2px;padding:1px 0;box-shadow:0 0 0 2px var(--marca)}
+/* ficha */
+.bloco+.bloco{margin-top:26px;padding-top:22px;border-top:1px solid var(--linha)}
+.resumo{font:18px/1.6 var(--serif);margin:0;max-width:68ch}
+dl.ident{display:grid;grid-template-columns:minmax(130px,34%) 1fr;margin:0;border:1px solid var(--linha);border-radius:var(--r2);overflow:hidden}
+dl.ident dt{font:600 13.5px/1.4 var(--sans);color:var(--suave);padding:10px 12px;background:var(--papel);border-top:1px solid var(--linha)}
+dl.ident dd{margin:0;padding:10px 12px;border-top:1px solid var(--linha);font:16px/1.5 var(--serif)}
+dl.ident dt:first-of-type,dl.ident dd:first-of-type{border-top:0}
+.ver{background:none;border:0;padding:0;margin-left:8px;color:var(--ourot);font:600 13px var(--sans);cursor:pointer;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.ver:hover{color:var(--texto)}
+.atalhos{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 14px}
+.atalhos button{background:var(--folha);color:var(--texto);border:1px solid var(--linha);border-radius:99px;padding:6px 13px;font:14px var(--sans);cursor:pointer}
+.atalhos button:hover{border-color:var(--ouro)}
+details.q{border-top:1px solid var(--linha)}
+details.q:last-of-type{border-bottom:1px solid var(--linha)}
+details.q summary{list-style:none;cursor:pointer;display:flex;gap:12px;align-items:baseline;padding:13px 2px;font:600 16.5px/1.35 var(--serif)}
+details.q summary::-webkit-details-marker{display:none}
+details.q summary .n{font:600 13px var(--sans);color:var(--ouro);min-width:1.6em}
+details.q summary .st{margin-left:auto;font:600 12.5px var(--sans);white-space:nowrap}
+.st.ok{color:var(--ok)}.st.bad{color:var(--alerta)}.st.na{color:var(--suave)}
+.q .corpo{padding:0 2px 16px 2.6em}
+.q .corpo p{margin:0 0 10px;max-width:66ch}
+.cit{margin:0;padding:8px 12px;border-left:3px solid var(--ouro);background:var(--papel);font:italic 15px/1.55 var(--serif);border-radius:0 var(--r2) var(--r2) 0}
+.termos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:4px 22px;margin:0}
+.termos dt{font:600 15.5px var(--serif);margin-top:10px}.termos dd{margin:0;color:var(--suave);font:15px/1.5 var(--serif)}
+.modo{font:13px/1.5 var(--sans);color:var(--suave);margin:8px 0 0}
+footer{border-top:1px solid var(--linha);padding:22px 0;color:var(--suave);font:13px/1.6 var(--sans)}
+@media (prefers-reduced-motion:reduce){.gira{animation:none}}
+@media print{header,.selo,#entrada,.atalhos,.ver,footer{display:none}#mesa{display:block}#autosBox{display:none}.folha{border:0}}
 </style>
 </head>
 <body>
-<div class="aviso">Projeto acadêmico independente, sem vínculo com o Supremo Tribunal Federal. Ferramenta de apoio ao estudo: confira sempre a decisão original.</div>
-<header><div class="wrap">
-  <div class="top"><span class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="6" width="34" height="4" fill="#b8923a"/><path d="M6 12h28M9 12v18M16 12v18M24 12v18M31 12v18" stroke="#fff" stroke-width="3"/><rect x="3" y="31" width="34" height="4" fill="#b8923a"/></svg><span>Entenda a <b>Decisão</b></span></span></div>
-  <div class="hero"><h1>Cole a decisão. Entenda em minutos.</h1><p>Respostas simples para as perguntas que importam: quem entrou, contra quem, por quê, o que foi decidido. Cada resposta mostra o trecho da decisão de onde saiu.</p></div>
+<div class="selo">Projeto acadêmico independente, sem vínculo com o Supremo Tribunal Federal. Ferramenta de apoio ao estudo: confira sempre a decisão original.</div>
+<header><div class="wrap cab">
+  <h1 class="marca-nome"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="6" width="34" height="4" fill="#c9a352"/><path d="M6 12h28M9 12v18M16 12v18M24 12v18M31 12v18" stroke="#fff" stroke-width="3"/><rect x="3" y="31" width="34" height="4" fill="#c9a352"/></svg>Entenda a Decisão</h1>
+  <p>Cole o texto de uma decisão do STF. Você recebe a ficha do caso e as respostas às perguntas-chave, cada uma ligada ao trecho exato dos autos.</p>
 </div></header>
 
 <main class="wrap">
-  <section class="card" aria-labelledby="t1">
-    <h2 id="t1">1. Cole o texto da decisão do STF</h2>
-    <label for="txt" class="mut">Ementa, relatório, voto ou decisão monocrática. Não cole dados pessoais ou sigilosos.</label>
-    <textarea id="txt" spellcheck="false" placeholder="Cole aqui o texto da decisão…"></textarea>
-    <div class="row" style="margin-top:10px">
-      <button id="go">Entender a decisão</button>
-      <button id="ex" class="ghost">Ver exemplo</button>
-      <button id="clr" class="ghost">Limpar</button>
-      <span id="cnt" class="mut" style="margin-left:auto">0 caracteres</span>
+  <section id="entrada" class="folha" aria-labelledby="t-entrada">
+    <h2 id="t-entrada">Texto da decisão</h2>
+    <p class="sub">Ementa, relatório, voto ou decisão monocrática. Não cole dados pessoais nem documentos sigilosos.</p>
+    <label for="txt" class="ui" style="position:absolute;left:-9999px">Texto da decisão</label>
+    <textarea id="txt" spellcheck="false" placeholder="Cole aqui o inteiro teor ou a decisão monocrática…"></textarea>
+    <div class="acoes">
+      <button id="go" class="btn">Analisar a decisão</button>
+      <button id="ex" class="btn sec">Ver um exemplo</button>
+      <button id="clr" class="btn sec">Limpar</button>
+      <span id="cnt" class="conta">0 caracteres</span>
     </div>
     <div id="msg" role="status" aria-live="polite"></div>
   </section>
 
-  <section id="out" hidden>
-    <div class="card"><h2>2. Escolha o que você quer saber</h2><div class="qs" id="qs"></div><p class="mut" id="modo"></p></div>
-    <div class="card" id="resumoBox" hidden><h2>Em poucas palavras</h2><p id="resumo"></p></div>
-    <div class="card"><h2>Respostas</h2><div id="ans" aria-live="polite"></div>
-      <div class="row" style="margin-top:8px"><button class="ghost" id="cp">Copiar respostas</button></div></div>
-    <div class="card" id="termosBox" hidden><h2>Termos explicados</h2><div id="termos" class="grid2"></div></div>
-    <div class="card"><h2>Achado no texto (sem IA)</h2><p class="mut">Encontrado por padrões no próprio texto, na hora, sem inteligência artificial.</p><div id="regras" class="grid2"></div></div>
-  </section>
+  <div id="mesa" hidden>
+    <section id="autosBox" class="folha" aria-labelledby="t-autos">
+      <h2 id="t-autos">Autos</h2>
+      <p class="sub">O texto que você colou. “Ver no texto” marca aqui o trecho que fundamenta cada resposta.</p>
+      <div id="autos" tabindex="0" aria-label="Texto da decisão"></div>
+    </section>
+
+    <section class="folha" aria-labelledby="t-ficha">
+      <div class="bloco" id="b-resumo" hidden>
+        <h2 id="t-ficha">Síntese</h2>
+        <p class="resumo" id="resumo"></p>
+        <p class="modo" id="modo"></p>
+      </div>
+      <div class="bloco">
+        <h2>Identificação do caso</h2>
+        <p class="sub">Extraída do próprio texto por regras, sem inteligência artificial.</p>
+        <dl class="ident" id="ident"></dl>
+      </div>
+      <div class="bloco">
+        <h2>Perguntas-chave</h2>
+        <p class="sub" id="sub-q">Vá direto ao que você precisa saber.</p>
+        <div class="atalhos" id="qs" role="group" aria-label="Ir para a pergunta"></div>
+        <div id="ans" aria-live="polite"></div>
+        <div class="acoes"><button class="btn sec" id="cp">Copiar respostas</button><button class="btn sec" id="pr" onclick="print()">Imprimir ficha</button></div>
+      </div>
+      <div class="bloco" id="b-termos" hidden>
+        <h2>Termos jurídicos</h2>
+        <dl class="termos" id="termos"></dl>
+      </div>
+    </section>
+  </div>
 </main>
-<footer><div class="wrap">Entenda a Decisão (nome de trabalho) · protótipo acadêmico. As respostas da IA podem conter erros: por isso cada uma traz o trecho da decisão, e a página confere se esse trecho existe no texto colado. O texto colado não é guardado por nós; ele é enviado ao Google Gemini apenas para gerar a explicação.</div></footer>
+<footer><div class="wrap">Entenda a Decisão (nome de trabalho) é um protótipo acadêmico. As respostas da inteligência artificial podem conter erros; por isso cada uma traz o trecho da decisão em que se apoia, e a página confere se esse trecho existe no texto colado. O texto não é guardado por nós: é enviado ao Google Gemini apenas para gerar a análise.</div></footer>
 
 <script>
 /* ===== Configuração: endereço da função no Supabase (vazio = só regras e exemplo) ===== */
 const CONFIG = {
-  api: "",      // ex.: "https://SEU-PROJETO.supabase.co/functions/v1/explicar"
-  apikey: ""    // chave PUBLICÁVEL do Supabase (sb_publishable_...), nunca a do Gemini
+  api: "https://aubxvojtwumithlghqwb.supabase.co/functions/v1/explicar",
+  apikey: "sb_publishable_gA2WHqUXv3VOby_2C-M2Wg_qi9CF4G2"   // chave PUBLICÁVEL do Supabase (pública por natureza), nunca a do Gemini
 };
 
 const $ = s => document.querySelector(s);
@@ -171,62 +236,87 @@ const EXEMPLO_IA = {
 let atual = null, textoAtual = "";
 const txt = $("#txt");
 txt.addEventListener("input", () => { $("#cnt").textContent = txt.value.length.toLocaleString("pt-BR") + " caracteres"; });
-$("#clr").onclick = () => { txt.value = ""; txt.dispatchEvent(new Event("input")); $("#out").hidden = true; $("#msg").innerHTML = ""; txt.focus(); };
-$("#ex").onclick = () => { txt.value = EXEMPLO; txt.dispatchEvent(new Event("input")); mostrar(EXEMPLO, EXEMPLO_IA, "Exemplo fictício com respostas prontas (mostra como a IA responde)."); };
+$("#clr").onclick = () => { txt.value = ""; txt.dispatchEvent(new Event("input")); $("#mesa").hidden = true; msg(""); txt.focus(); };
+$("#ex").onclick = () => { txt.value = EXEMPLO; txt.dispatchEvent(new Event("input")); mostrar(EXEMPLO, EXEMPLO_IA, "Exemplo fictício, com respostas prontas, para mostrar como a análise fica."); };
 $("#go").onclick = entender;
-
-function msg(html, cls){ $("#msg").innerHTML = html ? `<div class="${cls||"note"}">${html}</div>` : ""; }
+function msg(t, cls){ $("#msg").innerHTML = t ? `<div class="msg ${cls||"info"}">${t}</div>` : ""; }
 
 async function entender(){
   const t = txt.value.trim();
-  if (t.length < 300) return msg("Cole o texto completo da decisão (pelo menos alguns parágrafos).", "err");
-  if (t.length > 120000) return msg("Texto muito longo. Cole a ementa, o relatório e a parte final (dispositivo).", "err");
-  if (t === EXEMPLO.trim()) return mostrar(EXEMPLO, EXEMPLO_IA, "Exemplo fictício com respostas prontas.");
+  if (t.length < 300) return msg("Cole o texto completo da decisão, com pelo menos alguns parágrafos.", "erro");
+  if (t.length > 120000) return msg("O texto passa de 120 mil caracteres. Cole a ementa, o relatório e o dispositivo.", "erro");
+  if (t === EXEMPLO.trim()) return mostrar(EXEMPLO, EXEMPLO_IA, "Exemplo fictício, com respostas prontas.");
   mostrar(t, null, "");
-  if (!CONFIG.api){ $("#modo").textContent = "Modo sem IA: a inteligência artificial ainda não está ligada neste site. Abaixo, o que as regras acharam no texto."; return msg("A IA ainda não está configurada. Use “Ver exemplo” para ver como as respostas ficam.", "note"); }
-  const bt = $("#go"); bt.disabled = true; msg('<span class="load" aria-hidden="true"></span> Lendo a decisão… isso leva alguns segundos.', "note");
+  if (!CONFIG.api){ msg("A inteligência artificial não está ligada neste site. A identificação do caso abaixo foi feita por regras. Use “Ver um exemplo” para ver a análise completa."); return; }
+  const bt = $("#go"); bt.disabled = true; bt.textContent = "Analisando…";
+  msg('<span class="gira" aria-hidden="true"></span>Lendo a decisão. Isso costuma levar de 10 a 30 segundos.');
   try{
     const r = await fetch(CONFIG.api, { method:"POST", headers:{ "Content-Type":"application/json", ...(CONFIG.apikey ? { apikey: CONFIG.apikey, Authorization: "Bearer " + CONFIG.apikey } : {}) }, body: JSON.stringify({ texto: t }) });
     const d = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error(d.mensagem || ("Erro " + r.status));
-    msg(""); mostrar(t, d, "Respostas geradas por IA (Gemini" + (d.modelo ? ", " + esc(d.modelo) : "") + "). Confira os trechos.");
-  }catch(e){ msg("Não foi possível falar com a IA agora: " + esc(e.message) + " As respostas das regras (sem IA) continuam abaixo.", "err"); }
-  finally{ bt.disabled = false; }
+    if (!r.ok) throw new Error(d.mensagem || ("Erro " + r.status + "."));
+    msg(""); mostrar(t, d, "Análise gerada por inteligência artificial (Google Gemini" + (d.modelo ? ", " + d.modelo : "") + "). Confira cada resposta no trecho indicado.");
+  }catch(e){ msg(esc(e.message) + " A identificação feita por regras continua abaixo.", "erro"); }
+  finally{ bt.disabled = false; bt.textContent = "Analisar a decisão"; }
 }
 
+function limpaTrecho(t){ return String(t || "").replace(/^…|…$/g, "").trim(); }
+function regexDoTrecho(tr){
+  const palavras = norm(limpaTrecho(tr)).split(" ").filter(Boolean).slice(0, 14);
+  if (palavras.length < 2) return null;
+  const AM = {a:"aáàâãä",e:"eéèêë",i:"iíìîï",o:"oóòôõö",u:"uúùûü",c:"cç"};
+  const pal = w => [...w].map(ch => AM[ch] ? "[" + AM[ch] + "]" : ch.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("");
+  return new RegExp(palavras.map(pal).join("[\\s\"'“”«».,;:()\\-–—]+"), "i");
+}
+function marcar(trecho){
+  const box = $("#autos"); const t = textoAtual; const re = regexDoTrecho(trecho);
+  const m = re && re.exec(t);
+  if (!m){ box.innerHTML = esc(t); return false; }
+  box.innerHTML = esc(t.slice(0, m.index)) + '<mark id="hl">' + esc(m[0]) + "</mark>" + esc(t.slice(m.index + m[0].length));
+  const hl = $("#hl"); box.scrollTop = Math.max(0, hl.offsetTop - box.offsetTop - box.clientHeight / 3);
+  if (matchMedia("(max-width:900px)").matches) hl.scrollIntoView({ block: "center" });
+  return true;
+}
+function botaoVer(trecho){ return trecho ? `<button class="ver" data-t="${esc(limpaTrecho(trecho))}">Ver no texto</button>` : ""; }
+
 function mostrar(texto, ia, modo){
-  textoAtual = texto; atual = ia; $("#out").hidden = false; $("#modo").textContent = modo;
-  // regras
+  textoAtual = texto; atual = ia; $("#mesa").hidden = false;
+  $("#autos").innerHTML = esc(texto);
+  // identificação (regras)
   const rg = regras(texto);
-  $("#regras").innerHTML = rg.length ? rg.map(([k, v, tr]) => `<div class="fact"><b>${esc(k)}</b>${esc(v)}<blockquote>${esc(tr)}</blockquote></div>`).join("") : '<p class="mut">Nenhum padrão reconhecido neste texto.</p>';
-  // perguntas
+  $("#ident").innerHTML = rg.length ? rg.map(([k, v, tr]) => `<dt>${esc(k)}</dt><dd>${esc(v)}${botaoVer(tr)}</dd>`).join("") : `<dt>Resultado</dt><dd>Nenhum padrão reconhecido neste texto.</dd>`;
+  // atalhos
   $("#qs").innerHTML = PERGUNTAS.map(([id, p]) => `<button data-q="${id}">${esc(p)}</button>`).join("") + `<button data-q="todas">Abrir todas</button>`;
   $("#qs").querySelectorAll("button").forEach(b => b.onclick = () => abrir(b.dataset.q));
-  // respostas
-  if (!ia){ $("#ans").innerHTML = '<p class="mut">As respostas da IA aparecem aqui quando a IA estiver ligada. Veja “Achado no texto (sem IA)” logo abaixo.</p>'; $("#resumoBox").hidden = true; $("#termosBox").hidden = true; return; }
-  $("#resumoBox").hidden = !ia.resumo; $("#resumo").textContent = ia.resumo || "";
-  const porId = Object.fromEntries((ia.respostas || []).map(r => [r.id, r]));
-  $("#ans").innerHTML = PERGUNTAS.map(([id, p]) => {
-    const r = porId[id] || { resposta: "Não consta neste texto.", trecho: "", encontrado: false };
-    const st = r.encontrado ? confere(texto, r.trecho) : "na";
-    const lab = { ok: "✔ trecho conferido", bad: "⚠ trecho não encontrado: confira", na: "— não consta no texto" }[st];
-    return `<details id="q-${id}"><summary>${esc(p)}<span class="chk ${st}">${lab}</span></summary><div class="ans"><p>${esc(r.resposta)}</p>${r.trecho ? `<blockquote>“${esc(r.trecho)}”</blockquote>` : ""}</div></details>`;
-  }).join("");
-  $("#termosBox").hidden = !(ia.termos || []).length;
-  $("#termos").innerHTML = (ia.termos || []).map(x => `<div class="fact"><b>${esc(x.termo)}</b>${esc(x.explicacao)}</div>`).join("");
-  $("#out").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  if (!ia){
+    $("#b-resumo").hidden = true; $("#b-termos").hidden = true;
+    $("#ans").innerHTML = '<p class="sub">As respostas aparecem aqui depois da análise por inteligência artificial.</p>';
+  } else {
+    $("#b-resumo").hidden = !ia.resumo; $("#resumo").textContent = ia.resumo || ""; $("#modo").textContent = modo || "";
+    const porId = Object.fromEntries((ia.respostas || []).map(r => [r.id, r]));
+    $("#ans").innerHTML = PERGUNTAS.map(([id, p], n) => {
+      const r = porId[id] || { resposta: "Não consta neste texto.", trecho: "", encontrado: false };
+      const st = r.encontrado ? confere(texto, r.trecho) : "na";
+      const lab = { ok: "✔ trecho conferido", bad: "⚠ trecho não localizado", na: "não consta no texto" }[st];
+      return `<details class="q" id="q-${id}"><summary><span class="n">${n + 1}</span>${esc(p)}<span class="st ${st}">${lab}</span></summary><div class="corpo"><p>${esc(r.resposta)}</p>${r.trecho ? `<blockquote class="cit">“${esc(r.trecho)}”${st === "ok" ? botaoVer(r.trecho) : ""}</blockquote>` : ""}${st === "bad" ? '<p class="sub">Este trecho não foi encontrado no texto colado. Confira a resposta diretamente na decisão.</p>' : ""}</div></details>`;
+    }).join("");
+    $("#b-termos").hidden = !(ia.termos || []).length;
+    $("#termos").innerHTML = (ia.termos || []).map(x => `<div><dt>${esc(x.termo)}</dt><dd>${esc(x.explicacao)}</dd></div>`).join("");
+  }
+  document.querySelectorAll("#mesa .ver").forEach(b => b.onclick = e => { e.preventDefault(); if (!marcar(b.dataset.t)) b.textContent = "Trecho não localizado"; });
+  $("#mesa").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
 }
 
 function abrir(id){
   if (id === "todas"){ document.querySelectorAll("#ans details").forEach(d => d.open = true); return; }
   const d = $("#q-" + id); if (!d) return; d.open = true; d.scrollIntoView({ behavior: "smooth", block: "center" }); d.querySelector("summary").focus();
+  const v = d.querySelector(".ver"); if (v) marcar(v.dataset.t);
 }
 
 $("#cp").onclick = async () => {
   if (!atual) return;
   const porId = Object.fromEntries((atual.respostas || []).map(r => [r.id, r]));
-  const s = (atual.resumo ? "Em poucas palavras: " + atual.resumo + "\n\n" : "") + PERGUNTAS.map(([id, p]) => p + "\n" + (porId[id]?.resposta || "Não consta neste texto.")).join("\n\n");
-  try{ await navigator.clipboard.writeText(s); $("#cp").textContent = "Copiado ✔"; setTimeout(() => $("#cp").textContent = "Copiar respostas", 2000); }catch{ alert("Não foi possível copiar."); }
+  const s = (atual.resumo ? "Síntese: " + atual.resumo + "\n\n" : "") + PERGUNTAS.map(([id, p]) => p + "\n" + (porId[id]?.resposta || "Não consta neste texto.") + (porId[id]?.trecho ? "\nTrecho: “" + porId[id].trecho + "”" : "")).join("\n\n");
+  try{ await navigator.clipboard.writeText(s); $("#cp").textContent = "Respostas copiadas"; setTimeout(() => $("#cp").textContent = "Copiar respostas", 2000); }catch{ alert("Não foi possível copiar."); }
 };
 </script>
 </body>
