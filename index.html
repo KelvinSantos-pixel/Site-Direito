@@ -81,6 +81,30 @@ details.q summary .st{margin-left:auto;font:600 12.5px var(--sans);white-space:n
 .termos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:4px 22px;margin:0}
 .termos dt{font:600 15.5px var(--serif);margin-top:10px}.termos dd{margin:0;color:var(--suave);font:15px/1.5 var(--serif)}
 .modo{font:13px/1.5 var(--sans);color:var(--suave);margin:8px 0 0}
+
+/* abas da ficha */
+.abas{display:flex;flex-wrap:wrap;gap:2px;border-bottom:1px solid var(--linha);margin:-4px -4px 18px}
+.abas button{background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px 9px;font:600 15px var(--sans);color:var(--suave);cursor:pointer;white-space:nowrap}
+.abas button[aria-selected="true"]{color:var(--texto);border-bottom-color:var(--ouro)}
+.abas button:hover{color:var(--texto)}
+.abas .qt{font-weight:500;color:var(--suave);margin-left:4px}
+.painel>.bloco:first-child{margin-top:0;padding-top:0;border-top:0}
+.geral{display:inline-block;font:600 12px var(--sans);color:var(--ourot);border:1px solid var(--ouro);border-radius:99px;padding:1px 8px;margin-left:8px;vertical-align:2px}
+.norma{border-top:1px solid var(--linha);padding:14px 0}
+.norma:last-child{border-bottom:1px solid var(--linha)}
+.norma h3{font:600 17px var(--serif);margin:0 0 6px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.norma h3 .tipo{font:500 12.5px var(--sans);color:var(--suave)}
+.norma h3 .st{margin-left:auto;font:600 12.5px var(--sans)}
+.norma .rot{font:600 13px var(--sans);color:var(--suave);margin:8px 0 2px}
+.norma p{margin:0;max-width:66ch}
+@media print{.abas{display:none}.painel[hidden]{display:block!important}}
+
+.pergunte{background:var(--papel);border:1px solid var(--linha);border-radius:var(--r2);padding:14px 14px 12px;margin-bottom:12px}
+.pergunte label{display:block;font:600 16px var(--serif);margin-bottom:8px}
+.linha-p{display:flex;gap:8px}.linha-p input{flex:1;min-width:0;padding:10px 12px;border:1px solid var(--linha);border-radius:var(--r2);background:var(--folha);color:var(--texto);font:16px var(--serif)}
+.livre{border-left:3px solid var(--tinta2);padding:4px 0 4px 14px;margin:14px 0}
+.livre .pq{font:600 16px var(--serif);margin:0 0 6px}.livre .pr p{margin:0 0 8px;max-width:66ch}.livre .st{font:600 12.5px var(--sans);margin-left:6px;white-space:nowrap}
+.livre .rot{font:600 13px var(--sans);color:var(--suave);margin:10px 0 2px}
 footer{border-top:1px solid var(--linha);padding:22px 0;color:var(--suave);font:13px/1.6 var(--sans)}
 @media (prefers-reduced-motion:reduce){.gira{animation:none}}
 @media print{header,.selo,#entrada,.atalhos,.ver,footer{display:none}#mesa{display:block}#autosBox{display:none}.folha{border:0}}
@@ -115,26 +139,52 @@ footer{border-top:1px solid var(--linha);padding:22px 0;color:var(--suave);font:
       <div id="autos" tabindex="0" aria-label="Texto da decisão"></div>
     </section>
 
-    <section class="folha" aria-labelledby="t-ficha">
-      <div class="bloco" id="b-resumo" hidden>
-        <h2 id="t-ficha">Síntese</h2>
-        <p class="resumo" id="resumo"></p>
-        <p class="modo" id="modo"></p>
+    <section class="folha" aria-label="Ficha da decisão">
+      <div class="abas" role="tablist" aria-label="Partes da ficha">
+        <button role="tab" id="tab-geral" aria-controls="p-geral" aria-selected="true">Visão geral</button>
+        <button role="tab" id="tab-perg" aria-controls="p-perg" aria-selected="false" tabindex="-1">Perguntas<span class="qt" id="qt-perg"></span></button>
+        <button role="tab" id="tab-fund" aria-controls="p-fund" aria-selected="false" tabindex="-1">Fundamentos legais<span class="qt" id="qt-fund"></span></button>
+        <button role="tab" id="tab-termos" aria-controls="p-termos" aria-selected="false" tabindex="-1">Termos<span class="qt" id="qt-termos"></span></button>
       </div>
-      <div class="bloco">
-        <h2>Identificação do caso</h2>
-        <p class="sub">Extraída do próprio texto por regras, sem inteligência artificial.</p>
-        <dl class="ident" id="ident"></dl>
+
+      <div class="painel" id="p-geral" role="tabpanel" aria-labelledby="tab-geral" tabindex="0">
+        <div class="bloco" id="b-resumo" hidden>
+          <h2>Síntese</h2>
+          <p class="resumo" id="resumo"></p>
+          <p class="modo" id="modo"></p>
+        </div>
+        <div class="bloco">
+          <h2>Identificação do caso</h2>
+          <p class="sub">Extraída do próprio texto por regras, sem inteligência artificial.</p>
+          <dl class="ident" id="ident"></dl>
+        </div>
+        <div class="bloco" id="b-enq" hidden>
+          <h2>Enquadramento jurídico<span class="geral">explicação geral</span></h2>
+          <p class="sub">Classificação processual e efeitos segundo o Direito brasileiro, aplicada a este caso. Não é transcrição da decisão.</p>
+          <dl class="ident" id="enq"></dl>
+        </div>
       </div>
-      <div class="bloco">
-        <h2>Perguntas-chave</h2>
-        <p class="sub" id="sub-q">Vá direto ao que você precisa saber.</p>
+
+      <div class="painel" id="p-perg" role="tabpanel" aria-labelledby="tab-perg" tabindex="0" hidden>
+        <form class="pergunte" onsubmit="perguntar(event)">
+          <label for="perg">Pergunte sobre esta decisão</label>
+          <div class="linha-p"><input id="perg" maxlength="500" autocomplete="off" placeholder="Ex.: Quem entrou com essa ação? Onde isso está na Constituição?"><button class="btn" id="pbt">Perguntar</button></div>
+          <p class="sub" style="margin:6px 0 0">A resposta traz o trecho da decisão e, quando couber, onde o assunto está na lei.</p>
+        </form>
+        <div id="livres" aria-live="polite"></div>
+        <h2 style="margin-top:22px">Perguntas-chave</h2>
+        <p class="sub" id="sub-q">Respostas extraídas da decisão. Vá direto ao que você precisa saber.</p>
         <div class="atalhos" id="qs" role="group" aria-label="Ir para a pergunta"></div>
         <div id="ans" aria-live="polite"></div>
         <div class="acoes"><button class="btn sec" id="cp">Copiar respostas</button><button class="btn sec" id="pr" onclick="print()">Imprimir ficha</button></div>
       </div>
-      <div class="bloco" id="b-termos" hidden>
-        <h2>Termos jurídicos</h2>
+
+      <div class="painel" id="p-fund" role="tabpanel" aria-labelledby="tab-fund" tabindex="0" hidden>
+        <p class="sub">Normas citadas na decisão. “O que diz” é explicação geral do Direito; “Como foi usada” vem do texto da decisão.</p>
+        <div id="fund"></div>
+      </div>
+
+      <div class="painel" id="p-termos" role="tabpanel" aria-labelledby="tab-termos" tabindex="0" hidden>
         <dl class="termos" id="termos"></dl>
       </div>
     </section>
@@ -223,6 +273,18 @@ const EXEMPLO_IA = {
     {id:"placar",resposta:"Não consta neste texto.",trecho:"",encontrado:false},
     {id:"efeitos",resposta:"A cobrança fica suspensa. Os demais ministros vão analisar a decisão (referendo), e a Assembleia e o Governador têm 10 dias para enviar informações.",trecho:"Solicitem-se informações à Assembleia Legislativa e ao Governador, no prazo de 10 dias.",encontrado:true}
   ],
+  enquadramento: {
+    classe: "Ação Direta de Inconstitucionalidade (ADI): ação usada para pedir ao STF que declare se uma lei ou ato normativo, federal ou estadual, contraria a Constituição.",
+    controle: "Controle concentrado de constitucionalidade: a lei é examinada em tese, diretamente pelo STF, e não a partir de um caso concreto entre partes.",
+    tipo_decisao: "Decisão monocrática (só da relatora), de natureza cautelar, tomada antes do julgamento de mérito e sujeita a referendo do Plenário.",
+    efeitos: "Em regra, a cautelar em ADI vale para todos (erga omnes) e a partir da decisão, suspendendo a aplicação da lei até o julgamento final (Lei 9.868/1999, art. 11, § 1º).",
+    competencia: "O STF julga originariamente a ADI contra lei federal ou estadual, conforme o art. 102, I, \"a\", da Constituição."
+  },
+  dispositivos: [
+    {norma:"CF, art. 22, XXIV",tipo:"Constituição",o_que_diz:"Dá à União a competência exclusiva (privativa) para fazer leis sobre diretrizes e bases da educação nacional.",papel_no_caso:"Principal fundamento do pedido e da decisão: a lei estadual teria invadido essa competência da União.",trecho:"viola o art. 22, inciso XXIV, da Constituição Federal"},
+    {norma:"CF, art. 206, IV",tipo:"Constituição",o_que_diz:"Garante a gratuidade do ensino público nos estabelecimentos oficiais.",papel_no_caso:"Segundo fundamento do partido: a taxa feriria a gratuidade do ensino público.",trecho:"o art. 206, inciso IV, da Constituição Federal, que garante a gratuidade do ensino público em estabelecimentos oficiais"},
+    {norma:"Lei estadual nº 1.234/2026 (Estado Exemplo)",tipo:"Lei",o_que_diz:"Lei fictícia deste exemplo, que criou a taxa de R$ 50 para o exame de admissão.",papel_no_caso:"É a norma questionada na ação, cuja eficácia foi suspensa.",trecho:"suspender a eficácia da Lei estadual nº 1.234/2026 do Estado Exemplo"}
+  ],
   termos: [
     {termo:"Medida cautelar",explicacao:"Decisão urgente e provisória, tomada antes do julgamento final, para evitar prejuízo."},
     {termo:"Competência privativa",explicacao:"Assunto em que só um ente (aqui, a União) pode fazer leis."},
@@ -249,14 +311,24 @@ async function entender(){
   mostrar(t, null, "");
   if (!CONFIG.api){ msg("A inteligência artificial não está ligada neste site. A identificação do caso abaixo foi feita por regras. Use “Ver um exemplo” para ver a análise completa."); return; }
   const bt = $("#go"); bt.disabled = true; bt.textContent = "Analisando…";
-  msg('<span class="gira" aria-hidden="true"></span>Lendo a decisão. Isso costuma levar de 10 a 30 segundos.');
-  try{
-    const r = await fetch(CONFIG.api, { method:"POST", headers:{ "Content-Type":"application/json", ...(CONFIG.apikey ? { apikey: CONFIG.apikey, Authorization: "Bearer " + CONFIG.apikey } : {}) }, body: JSON.stringify({ texto: t }) });
-    const d = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error(d.mensagem || ("Erro " + r.status + "."));
-    msg(""); mostrar(t, d, "Análise gerada por inteligência artificial (Google Gemini" + (d.modelo ? ", " + d.modelo : "") + "). Confira cada resposta no trecho indicado.");
-  }catch(e){ msg(esc(e.message) + " A identificação feita por regras continua abaixo.", "erro"); }
-  finally{ bt.disabled = false; bt.textContent = "Analisar a decisão"; }
+  msg('<span class="gira" aria-hidden="true"></span>Lendo a decisão. As partes aparecem conforme ficam prontas (de 10 a 60 segundos).');
+  atual = {}; pintar(atual, "", true);
+  const erros = [], modelos = new Set();
+  await Promise.all(["base", "juridico"].map(parte => chamarIA({ texto: t, parte }).then(d => {
+    if (textoAtual !== t) return;
+    if (d.modelo) modelos.add(d.modelo); delete d.modelo;
+    Object.assign(atual, d); pintar(atual, "Análise gerada por inteligência artificial (Google Gemini, " + [...modelos].join(", ") + "). Confira cada resposta no trecho indicado.", true);
+  }).catch(e => erros.push(e.message))));
+  if (textoAtual === t) pintar(atual, $("#modo").textContent, false);
+  msg(erros.length ? esc([...new Set(erros)].join(" ")) + " O que já foi analisado continua abaixo." : "", erros.length ? "erro" : "");
+  bt.disabled = false; bt.textContent = "Analisar a decisão";
+}
+
+async function chamarIA(corpo){
+  const r = await fetch(CONFIG.api, { method:"POST", headers:{ "Content-Type":"application/json", ...(CONFIG.apikey ? { apikey: CONFIG.apikey, Authorization: "Bearer " + CONFIG.apikey } : {}) }, body: JSON.stringify(corpo) });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.mensagem || ("Erro " + r.status + "."));
+  return d;
 }
 
 function limpaTrecho(t){ return String(t || "").replace(/^…|…$/g, "").trim(); }
@@ -278,20 +350,41 @@ function marcar(trecho){
 }
 function botaoVer(trecho){ return trecho ? `<button class="ver" data-t="${esc(limpaTrecho(trecho))}">Ver no texto</button>` : ""; }
 
+const ROT_ENQ = [["classe","Classe processual"],["controle","Tipo de controle"],["tipo_decisao","Natureza da decisão"],["efeitos","Efeitos"],["competencia","Competência do STF"]];
+function aba(id){
+  document.querySelectorAll('.abas [role="tab"]').forEach(t => { const on = t.id === "tab-" + id; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; });
+  document.querySelectorAll(".painel").forEach(pn => pn.hidden = pn.id !== "p-" + id);
+}
+document.querySelectorAll('.abas [role="tab"]').forEach((t, n, all) => {
+  t.onclick = () => aba(t.id.slice(4));
+  t.onkeydown = e => { const k = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!k) return; const nx = all[(n + k + all.length) % all.length]; nx.focus(); aba(nx.id.slice(4)); };
+});
+
 function mostrar(texto, ia, modo){
-  textoAtual = texto; atual = ia; $("#mesa").hidden = false;
+  textoAtual = texto; atual = ia; $("#mesa").hidden = false; aba("geral");
   $("#autos").innerHTML = esc(texto);
-  // identificação (regras)
   const rg = regras(texto);
   $("#ident").innerHTML = rg.length ? rg.map(([k, v, tr]) => `<dt>${esc(k)}</dt><dd>${esc(v)}${botaoVer(tr)}</dd>`).join("") : `<dt>Resultado</dt><dd>Nenhum padrão reconhecido neste texto.</dd>`;
-  // atalhos
   $("#qs").innerHTML = PERGUNTAS.map(([id, p]) => `<button data-q="${id}">${esc(p)}</button>`).join("") + `<button data-q="todas">Abrir todas</button>`;
   $("#qs").querySelectorAll("button").forEach(b => b.onclick = () => abrir(b.dataset.q));
-  if (!ia){
-    $("#b-resumo").hidden = true; $("#b-termos").hidden = true;
-    $("#ans").innerHTML = '<p class="sub">As respostas aparecem aqui depois da análise por inteligência artificial.</p>';
-  } else {
-    $("#b-resumo").hidden = !ia.resumo; $("#resumo").textContent = ia.resumo || ""; $("#modo").textContent = modo || "";
+  $("#livres").innerHTML = ""; $("#perg").value = "";
+  pintar(ia, modo, false);
+  $("#mesa").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+}
+
+const ESPERA = '<p class="sub"><span class="gira" aria-hidden="true"></span>Analisando…</p>';
+const SEM_IA = '<p class="sub">Disponível depois da análise por inteligência artificial.</p>';
+function pintar(ia, modo, carregando){
+  const texto = textoAtual, temBase = !!(ia && ia.respostas), temJur = !!(ia && ia.enquadramento);
+  const enq = temJur && ia.enquadramento, disp = (ia && ia.dispositivos) || [], termos = (ia && ia.termos) || [];
+  $("#qt-perg").textContent = temBase ? "(" + PERGUNTAS.length + ")" : "";
+  $("#qt-fund").textContent = disp.length ? "(" + disp.length + ")" : "";
+  $("#qt-termos").textContent = termos.length ? "(" + termos.length + ")" : "";
+  $("#modo").textContent = modo || "";
+  // síntese e perguntas
+  $("#b-resumo").hidden = !(temBase && ia.resumo) && !carregando;
+  $("#resumo").innerHTML = temBase ? esc(ia.resumo || "") : (carregando ? ESPERA : "");
+  if (temBase){
     const porId = Object.fromEntries((ia.respostas || []).map(r => [r.id, r]));
     $("#ans").innerHTML = PERGUNTAS.map(([id, p], n) => {
       const r = porId[id] || { resposta: "Não consta neste texto.", trecho: "", encontrado: false };
@@ -299,14 +392,52 @@ function mostrar(texto, ia, modo){
       const lab = { ok: "✔ trecho conferido", bad: "⚠ trecho não localizado", na: "não consta no texto" }[st];
       return `<details class="q" id="q-${id}"><summary><span class="n">${n + 1}</span>${esc(p)}<span class="st ${st}">${lab}</span></summary><div class="corpo"><p>${esc(r.resposta)}</p>${r.trecho ? `<blockquote class="cit">“${esc(r.trecho)}”${st === "ok" ? botaoVer(r.trecho) : ""}</blockquote>` : ""}${st === "bad" ? '<p class="sub">Este trecho não foi encontrado no texto colado. Confira a resposta diretamente na decisão.</p>' : ""}</div></details>`;
     }).join("");
-    $("#b-termos").hidden = !(ia.termos || []).length;
-    $("#termos").innerHTML = (ia.termos || []).map(x => `<div><dt>${esc(x.termo)}</dt><dd>${esc(x.explicacao)}</dd></div>`).join("");
-  }
-  document.querySelectorAll("#mesa .ver").forEach(b => b.onclick = e => { e.preventDefault(); if (!marcar(b.dataset.t)) b.textContent = "Trecho não localizado"; });
-  $("#mesa").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  } else $("#ans").innerHTML = carregando ? ESPERA : '<p class="sub">As respostas aparecem aqui depois da análise por inteligência artificial.</p>';
+  // enquadramento, fundamentos e termos
+  $("#b-enq").hidden = !temJur && !carregando;
+  $("#enq").innerHTML = temJur ? ROT_ENQ.filter(([k]) => enq[k]).map(([k, l]) => `<dt>${esc(l)}</dt><dd>${esc(enq[k])}</dd>`).join("") : (carregando ? `<dt>Situação</dt><dd>${ESPERA}</dd>` : "");
+  if (temJur){
+    $("#fund").innerHTML = disp.length ? disp.map(d => {
+      const st = d.trecho ? confere(texto, d.trecho) : "na";
+      const lab = { ok: "✔ citada no texto", bad: "⚠ trecho não localizado", na: "" }[st];
+      return `<article class="norma"><h3>${esc(d.norma)}<span class="tipo">${esc(d.tipo || "")}</span><span class="st ${st}">${lab}</span></h3>
+        <p class="rot">O que diz<span class="geral">explicação geral</span></p><p>${esc(d.o_que_diz)}</p>
+        <p class="rot">Como foi usada no caso</p><p>${esc(d.papel_no_caso)}</p>
+        ${d.trecho ? `<blockquote class="cit" style="margin-top:8px">“${esc(d.trecho)}”${st === "ok" ? botaoVer(d.trecho) : ""}</blockquote>` : ""}</article>`;
+    }).join("") : '<p class="sub">Nenhuma norma identificada no texto.</p>';
+    $("#termos").innerHTML = termos.length ? termos.map(x => `<div><dt>${esc(x.termo)}</dt><dd>${esc(x.explicacao)}</dd></div>`).join("") : '<p class="sub">Nenhum termo listado.</p>';
+  } else { $("#fund").innerHTML = carregando ? ESPERA : SEM_IA; $("#termos").innerHTML = carregando ? ESPERA : SEM_IA; }
+}
+
+// "Ver no texto" em qualquer lugar da mesa
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("#mesa .ver"); if (!b) return; e.preventDefault(); if (!marcar(b.dataset.t)) b.textContent = "Trecho não localizado"; });
+
+// Pergunta livre
+async function perguntar(ev){
+  ev.preventDefault();
+  const q = $("#perg").value.trim(); if (!q) return $("#perg").focus();
+  if (!CONFIG.api) return addLivre(q, { resposta: "A inteligência artificial não está ligada neste site.", trecho: "", encontrado: false, base_legal: "" });
+  const bt = $("#pbt"); bt.disabled = true; bt.textContent = "Respondendo…";
+  const caixa = addLivre(q, null);
+  try{ const d = await chamarIA({ texto: textoAtual, pergunta: q }); preencheLivre(caixa, d); $("#perg").value = ""; }
+  catch(e){ preencheLivre(caixa, { resposta: e.message, trecho: "", encontrado: false, base_legal: "", erro: true }); }
+  finally{ bt.disabled = false; bt.textContent = "Perguntar"; }
+}
+function addLivre(q, d){
+  const el = document.createElement("article"); el.className = "livre";
+  el.innerHTML = `<p class="pq">${esc(q)}</p><div class="pr">${ESPERA}</div>`;
+  $("#livres").prepend(el); if (d) preencheLivre(el, d); return el;
+}
+function preencheLivre(el, d){
+  const st = d.erro ? "bad" : (d.encontrado && d.trecho ? confere(textoAtual, d.trecho) : "na");
+  const lab = d.erro ? "erro" : { ok: "✔ trecho conferido", bad: "⚠ trecho não localizado", na: "sem trecho na decisão" }[st];
+  el.querySelector(".pr").innerHTML = `<p>${esc(d.resposta)} <span class="st ${st}">${lab}</span></p>`
+    + (d.trecho ? `<blockquote class="cit">“${esc(d.trecho)}”${st === "ok" ? botaoVer(d.trecho) : ""}</blockquote>` : "")
+    + (d.base_legal ? `<p class="rot">Onde está na lei<span class="geral">explicação geral</span></p><p>${esc(d.base_legal)}</p>` : "");
 }
 
 function abrir(id){
+  aba("perg");
   if (id === "todas"){ document.querySelectorAll("#ans details").forEach(d => d.open = true); return; }
   const d = $("#q-" + id); if (!d) return; d.open = true; d.scrollIntoView({ behavior: "smooth", block: "center" }); d.querySelector("summary").focus();
   const v = d.querySelector(".ver"); if (v) marcar(v.dataset.t);
