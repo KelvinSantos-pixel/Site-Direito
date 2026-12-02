@@ -8,4 +8,5 @@ Estado (02/12/2026, fim do dia):
 - Função `explicar` v5 publicada (Supabase aubxvojtwumithlghqwb, sem verify_jwt). Modos: parte=base (síntese + 10 perguntas), parte=juridico (enquadramento + normas + termos), pergunta=livre (resposta + trecho + base legal). Modelos: gemini-3.5-flash-lite → gemini-3.5-flash.
 - Página: mesa "autos + ficha" com abas (Visão geral, Perguntas, Fundamentos legais, Termos), chamadas em paralelo (~20 s), pergunta livre (~6 s), "Ver no texto" com marca-texto.
 - Fatos só do texto (trecho conferido); conhecimento jurídico com selo "explicação geral".
+- Leis: `leis.json` (CF+ADCT, Lei 9.868, Lei 9.882; Planalto, sem revogados; extraído em 02/12/2026 por `ferramentas/extrai_leis.py`). Funções na página: `referencias()` (acha lei/art/inciso/§/alínea pela citação mais próxima), `trechoOficial()`, `blocoOficial()`, `normasParaIA()`. Função v6 recebe `normas` (textos oficiais) e `estilo` (tecnico|simples). Botão 'Tentar de novo' refaz só a parte que falhou (503 do Google).
 - Falta: repositório no GitHub + Pages; versão 2 (link/PDF, busca do processo na web).

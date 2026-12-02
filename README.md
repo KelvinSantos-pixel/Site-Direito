@@ -14,6 +14,12 @@ Projeto acadêmico independente, sem vínculo com o STF. Os documentos de planej
 3. Publique a função `explicar` **sem verificação de JWT**. A página manda a chave publicável, que não é um JWT. A proteção fica por conta da lista de origens (CORS) e dos limites de tamanho.
 4. Em `index.html`, preencha `CONFIG.api` com `https://<projeto>.supabase.co/functions/v1/explicar` e `CONFIG.apikey` com a chave **publicável** do Supabase. **Nunca** coloque a chave do Gemini aí.
 
+## Texto oficial das leis
+`leis.json` traz a Constituição (com o ADCT), a Lei 9.868/1999 e a Lei 9.882/1999, extraídas do Planalto sem os trechos riscados (revogados). A página mostra o texto oficial de cada artigo citado, com link para o Planalto, e envia esses textos à IA para que a explicação siga o texto da lei.
+Para atualizar:
+1. Baixe de novo as páginas do Planalto.
+2. Rode `python ferramentas/extrai_leis.py <pasta-com-os-htm> leis.json`.
+
 ## Limites conhecidos
 - A IA pode errar. Por isso, cada resposta tem o trecho conferido automaticamente.
 - No nível grátis do Gemini, o Google pode usar o conteúdo enviado para melhorar os produtos dele. Não cole dados pessoais.

@@ -105,6 +105,15 @@ details.q summary .st{margin-left:auto;font:600 12.5px var(--sans);white-space:n
 .livre{border-left:3px solid var(--tinta2);padding:4px 0 4px 14px;margin:14px 0}
 .livre .pq{font:600 16px var(--serif);margin:0 0 6px}.livre .pr p{margin:0 0 8px;max-width:66ch}.livre .st{font:600 12.5px var(--sans);margin-left:6px;white-space:nowrap}
 .livre .rot{font:600 13px var(--sans);color:var(--suave);margin:10px 0 2px}
+.oficial{margin:8px 0 4px;border:1px solid var(--linha);border-radius:var(--r2);background:var(--folha)}
+.oficial .of-cab{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;padding:7px 12px;border-bottom:1px solid var(--linha);background:var(--papel);font:600 13px var(--sans);color:var(--suave)}
+.oficial .of-cab a{margin-left:auto;color:var(--ourot);font-weight:600}
+.oficial .of-txt{padding:9px 12px;white-space:pre-wrap;font:15px/1.6 var(--serif)}
+.oficial .of-txt b{background:var(--marca);font-weight:600;box-shadow:0 0 0 2px var(--marca);border-radius:2px}
+.oficial details summary{cursor:pointer;padding:0 12px 9px;font:600 13px var(--sans);color:var(--ourot)}
+.oficial details pre{margin:0;padding:0 12px 12px;white-space:pre-wrap;font:14px/1.55 var(--serif)}
+.estilo{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font:14px var(--sans);color:var(--suave)}
+.estilo label{display:inline-flex;gap:6px;align-items:center;color:var(--texto);cursor:pointer}
 footer{border-top:1px solid var(--linha);padding:22px 0;color:var(--suave);font:13px/1.6 var(--sans)}
 @media (prefers-reduced-motion:reduce){.gira{animation:none}}
 @media print{header,.selo,#entrada,.atalhos,.ver,footer{display:none}#mesa{display:block}#autosBox{display:none}.folha{border:0}}
@@ -127,6 +136,9 @@ footer{border-top:1px solid var(--linha);padding:22px 0;color:var(--suave);font:
       <button id="go" class="btn">Analisar a decisão</button>
       <button id="ex" class="btn sec">Ver um exemplo</button>
       <button id="clr" class="btn sec">Limpar</button>
+      <span class="estilo" role="radiogroup" aria-label="Linguagem das respostas">Linguagem:
+        <label><input type="radio" name="estilo" value="tecnico" checked> técnica (advogados)</label>
+        <label><input type="radio" name="estilo" value="simples"> simples (estudantes)</label></span>
       <span id="cnt" class="conta">0 caracteres</span>
     </div>
     <div id="msg" role="status" aria-live="polite"></div>
@@ -299,7 +311,7 @@ let atual = null, textoAtual = "";
 const txt = $("#txt");
 txt.addEventListener("input", () => { $("#cnt").textContent = txt.value.length.toLocaleString("pt-BR") + " caracteres"; });
 $("#clr").onclick = () => { txt.value = ""; txt.dispatchEvent(new Event("input")); $("#mesa").hidden = true; msg(""); txt.focus(); };
-$("#ex").onclick = () => { txt.value = EXEMPLO; txt.dispatchEvent(new Event("input")); mostrar(EXEMPLO, EXEMPLO_IA, "Exemplo fictício, com respostas prontas, para mostrar como a análise fica."); };
+$("#ex").onclick = async () => { await carregaLeis(); txt.value = EXEMPLO; txt.dispatchEvent(new Event("input")); mostrar(EXEMPLO, EXEMPLO_IA, "Exemplo fictício, com respostas prontas, para mostrar como a análise fica."); };
 $("#go").onclick = entender;
 function msg(t, cls){ $("#msg").innerHTML = t ? `<div class="msg ${cls||"info"}">${t}</div>` : ""; }
 
@@ -311,17 +323,28 @@ async function entender(){
   mostrar(t, null, "");
   if (!CONFIG.api){ msg("A inteligência artificial não está ligada neste site. A identificação do caso abaixo foi feita por regras. Use “Ver um exemplo” para ver a análise completa."); return; }
   const bt = $("#go"); bt.disabled = true; bt.textContent = "Analisando…";
+  atual = {};
+  await carregaLeis();
+  await analisarPartes(t, ["base", "juridico"]);
+  bt.disabled = false; bt.textContent = "Analisar a decisão";
+}
+
+let pendentes = [];
+async function refazer(){ const b = $("#refaz"); if (b){ b.disabled = true; b.textContent = "Tentando…"; } await analisarPartes(textoAtual, pendentes); }
+async function analisarPartes(t, partes){
+  const normas = normasParaIA(t);
+  if (atual === null || typeof atual !== "object") atual = {};
+  pintar(atual, $("#modo").textContent, true);
+  const erros = [], modelos = new Set(); pendentes = [];
   msg('<span class="gira" aria-hidden="true"></span>Lendo a decisão. As partes aparecem conforme ficam prontas (de 10 a 60 segundos).');
-  atual = {}; pintar(atual, "", true);
-  const erros = [], modelos = new Set();
-  await Promise.all(["base", "juridico"].map(parte => chamarIA({ texto: t, parte }).then(d => {
+  await Promise.all(partes.map(parte => chamarIA({ texto: t, parte, estilo: estilo(), normas }).then(d => {
     if (textoAtual !== t) return;
     if (d.modelo) modelos.add(d.modelo); delete d.modelo;
     Object.assign(atual, d); pintar(atual, "Análise gerada por inteligência artificial (Google Gemini, " + [...modelos].join(", ") + "). Confira cada resposta no trecho indicado.", true);
-  }).catch(e => erros.push(e.message))));
+  }).catch(e => { erros.push(e.message); pendentes.push(parte); })));
   if (textoAtual === t) pintar(atual, $("#modo").textContent, false);
-  msg(erros.length ? esc([...new Set(erros)].join(" ")) + " O que já foi analisado continua abaixo." : "", erros.length ? "erro" : "");
-  bt.disabled = false; bt.textContent = "Analisar a decisão";
+  const qual = pendentes.map(p => p === "base" ? "síntese e perguntas" : "enquadramento, fundamentos e termos").join(" e ");
+  msg(erros.length ? esc([...new Set(erros)].join(" ")) + " Faltou: " + qual + '. <button class="btn sec" id="refaz" onclick="refazer()" style="margin-left:8px;padding:6px 12px">Tentar de novo</button>' : "", erros.length ? "erro" : "");
 }
 
 async function chamarIA(corpo){
@@ -349,6 +372,57 @@ function marcar(trecho){
   return true;
 }
 function botaoVer(trecho){ return trecho ? `<button class="ver" data-t="${esc(limpaTrecho(trecho))}">Ver no texto</button>` : ""; }
+
+/* ===== Texto oficial das leis (Planalto, leis.json) ===== */
+let LEIS = null;
+async function carregaLeis(){ if (LEIS) return LEIS; try{ const r = await fetch("leis.json"); LEIS = (await r.json()).leis; }catch{ LEIS = {}; } return LEIS; }
+const estilo = () => (document.querySelector('input[name="estilo"]:checked') || {}).value || "tecnico";
+function qualLei(t){
+  const n = norm(t);
+  if (/\badct\b|disposicoes constitucionais transitorias/.test(n)) return "ADCT";
+  if (/9\.?868/.test(n)) return "L9868";
+  if (/9\.?882/.test(n)) return "L9882";
+  if (/constitui|\bcf\b|c\.f\.|carta magna|\bcrfb/.test(n)) return "CF";
+  return null;
+}
+// separa um texto em referências: "CF, art. 22, XXIV" / "art. 103, inciso VIII, da Constituição" / "Lei 9.868/1999, art. 10, § 1º"
+function referencias(t, padrao){
+  const out = [], re = /art(?:igo)?s?\.?\s*(\d+)(?:\s*[º°o](?![a-z]))?(?:\s*-\s*([A-Z]))?((?:[,\s]*(?:inciso|inc\.)?\s*[IVXLC]+\b(?![a-z]))?(?:[,\s]*(?:§|par[aá]grafo)\s*(?:\d+|[uú]nico)[º°o]?)?(?:[,\s]*(?:al[ií]nea\s*)?["“]?[a-z]["”]?(?=[\s,.;)]|$))?)/gi;
+  let m; while ((m = re.exec(t))){
+    // a lei é a mais próxima: o que vem logo depois na mesma citação ("art. 22 da CF") ou logo antes ("CF, art. 22")
+    const depois = t.slice(m.index + m[0].length, m.index + m[0].length + 80).split(/[;\n]|\bart(?:igo)?s?\.?\s*\d/i)[0];
+    const antes = t.slice(Math.max(0, m.index - 40), m.index).split(/[;\n]/).pop();
+    const lei = qualLei(depois) || qualLei(antes) || padrao;
+    if (!lei) continue;
+    const resto = m[3] || "", inc = (/(?:^|[,\s])(?:inciso\s*|inc\.\s*)?([IVXLC]+)\b/i.exec(resto) || [])[1], par = (/(?:§|par[aá]grafo)\s*(\d+|[uú]nico)/i.exec(resto) || [])[1];
+    const alin = (/al[ií]nea\s*["“]?([a-z])\b/i.exec(resto) || /["“]([a-z])["”]/.exec(resto) || /,\s*([a-z])(?=[\s,.;)]|$)/.exec(resto) || [])[1];
+    out.push({ lei, art: m[1] + (m[2] ? "-" + m[2].toUpperCase() : ""), inc: inc && inc.toUpperCase(), par: par && (/^\d/.test(par) ? par : "único"), alin: alin && alin.toLowerCase() });
+  }
+  const vistos = new Set(); return out.filter(r => { const k = r.lei + r.art + r.inc + r.par; if (vistos.has(k)) return false; vistos.add(k); return true; });
+}
+function trechoOficial(ref){
+  const L = LEIS && LEIS[ref.lei], art = L && L.artigos[ref.art]; if (!art) return null;
+  const linhas = art.split("\n"); let foco = -1;
+  let alinea = null;
+  if (ref.inc){
+    foco = linhas.findIndex(l => new RegExp("^" + ref.inc + "\\s*[-–—]").test(l));
+    if (foco > 0 && ref.alin){ for (let k = foco + 1; k < linhas.length && !/^[IVXLC]+\s*[-–—]/.test(linhas[k]); k++) if (new RegExp("^" + ref.alin + "\\)").test(linhas[k])){ alinea = linhas[k]; break; } }
+  }
+  else if (ref.par === "único") foco = linhas.findIndex(l => /^Par[aá]grafo [uú]nico/i.test(l));
+  else if (ref.par) foco = linhas.findIndex(l => new RegExp("^§\\s*" + ref.par + "º?\\b").test(l));
+  const rotulo = (ref.lei === "CF" ? "CF" : ref.lei === "ADCT" ? "ADCT" : L.nome.split(" (")[0]) + ", art. " + ref.art + (ref.inc ? ", " + ref.inc : "") + (alinea ? ", alínea " + ref.alin : "") + (ref.par ? ", § " + ref.par : "");
+  return { rotulo, url: L.url, caput: linhas[0], foco: foco > 0 ? linhas[foco] + (alinea ? "\n" + alinea : "") : null, completo: art };
+}
+function blocoOficial(ref){
+  const o = trechoOficial(ref); if (!o) return "";
+  const corpo = o.foco ? esc(o.caput) + "\n…\n<b>" + esc(o.foco) + "</b>" : esc(o.completo.length > 900 ? o.completo.slice(0, 900) + "…" : o.completo);
+  return `<div class="oficial"><div class="of-cab">Texto oficial · ${esc(o.rotulo)}<a href="${esc(o.url)}" target="_blank" rel="noopener">Planalto ↗</a></div><div class="of-txt">${corpo}</div>${o.foco || o.completo.length > 900 ? `<details><summary>Ver artigo completo</summary><pre>${esc(o.completo)}</pre></details>` : ""}</div>`;
+}
+function oficiaisDe(t, padrao){ return referencias(t, padrao).map(blocoOficial).filter(Boolean).slice(0, 4).join(""); }
+// textos oficiais enviados à IA (base para "o que diz")
+function normasParaIA(texto){
+  return referencias(texto, null).map(r => { const o = trechoOficial(r); return o && { ref: o.rotulo, texto: (o.foco ? o.caput + "\n" + o.foco : o.completo).slice(0, 2500) }; }).filter(Boolean).slice(0, 12);
+}
 
 const ROT_ENQ = [["classe","Classe processual"],["controle","Tipo de controle"],["tipo_decisao","Natureza da decisão"],["efeitos","Efeitos"],["competencia","Competência do STF"]];
 function aba(id){
@@ -401,7 +475,8 @@ function pintar(ia, modo, carregando){
       const st = d.trecho ? confere(texto, d.trecho) : "na";
       const lab = { ok: "✔ citada no texto", bad: "⚠ trecho não localizado", na: "" }[st];
       return `<article class="norma"><h3>${esc(d.norma)}<span class="tipo">${esc(d.tipo || "")}</span><span class="st ${st}">${lab}</span></h3>
-        <p class="rot">O que diz<span class="geral">explicação geral</span></p><p>${esc(d.o_que_diz)}</p>
+        ${oficiaisDe(d.norma, null)}
+        ${/n[aã]o verificado/i.test(d.o_que_diz || "") && oficiaisDe(d.norma, null) ? "" : `<p class="rot">O que diz<span class="geral">explicação geral</span></p><p>${esc(d.o_que_diz)}</p>`}
         <p class="rot">Como foi usada no caso</p><p>${esc(d.papel_no_caso)}</p>
         ${d.trecho ? `<blockquote class="cit" style="margin-top:8px">“${esc(d.trecho)}”${st === "ok" ? botaoVer(d.trecho) : ""}</blockquote>` : ""}</article>`;
     }).join("") : '<p class="sub">Nenhuma norma identificada no texto.</p>';
@@ -419,7 +494,7 @@ async function perguntar(ev){
   if (!CONFIG.api) return addLivre(q, { resposta: "A inteligência artificial não está ligada neste site.", trecho: "", encontrado: false, base_legal: "" });
   const bt = $("#pbt"); bt.disabled = true; bt.textContent = "Respondendo…";
   const caixa = addLivre(q, null);
-  try{ const d = await chamarIA({ texto: textoAtual, pergunta: q }); preencheLivre(caixa, d); $("#perg").value = ""; }
+  try{ await carregaLeis(); const d = await chamarIA({ texto: textoAtual, pergunta: q, estilo: estilo(), normas: normasParaIA(textoAtual + "\n" + q) }); preencheLivre(caixa, d); $("#perg").value = ""; }
   catch(e){ preencheLivre(caixa, { resposta: e.message, trecho: "", encontrado: false, base_legal: "", erro: true }); }
   finally{ bt.disabled = false; bt.textContent = "Perguntar"; }
 }
@@ -433,7 +508,7 @@ function preencheLivre(el, d){
   const lab = d.erro ? "erro" : { ok: "✔ trecho conferido", bad: "⚠ trecho não localizado", na: "sem trecho na decisão" }[st];
   el.querySelector(".pr").innerHTML = `<p>${esc(d.resposta)} <span class="st ${st}">${lab}</span></p>`
     + (d.trecho ? `<blockquote class="cit">“${esc(d.trecho)}”${st === "ok" ? botaoVer(d.trecho) : ""}</blockquote>` : "")
-    + (d.base_legal ? `<p class="rot">Onde está na lei<span class="geral">explicação geral</span></p><p>${esc(d.base_legal)}</p>` : "");
+    + (d.base_legal ? `<p class="rot">Onde está na lei<span class="geral">explicação geral</span></p><p>${esc(d.base_legal)}</p>${oficiaisDe(d.base_legal, "CF")}` : "");
 }
 
 function abrir(id){
