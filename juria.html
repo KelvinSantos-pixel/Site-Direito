@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JurIA — Entenda a Decisão</title>
+<title>Entenda a decisão — STF em Foco</title>
 <meta name="description" content="JurIA: cole uma decisão, despacho, sentença, mandado ou representação e entenda o que aconteceu, por que aconteceu e qual é o fundamento legal — com o trecho de origem de cada resposta.">
 <style>
 /* Entenda a Decisão — mesa de trabalho: autos à esquerda, ficha à direita.
@@ -212,14 +212,29 @@ details.rag summary::after{content:" — clique para abrir";font-weight:400;colo
 footer{border-top:1px solid var(--linha);padding:22px 0;color:var(--suave);font:13px/1.6 var(--sans)}
 @media (prefers-reduced-motion:reduce){.gira{animation:none}}
 @media print{header,.selo,#entrada,.atalhos,.ver,footer{display:none}#mesa{display:block}#autosBox{display:none}.folha{border:0}}
+/* ===== cabeçalho do STF em Foco ===== */
+.logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:700 20px var(--sans);padding:12px 0}
+.logo svg{width:34px;height:34px}.logo b{color:var(--ouro)}
+.menu{display:flex;gap:2px;overflow-x:auto;padding-bottom:6px}
+.menu a{color:#dfe6f3;text-decoration:none;padding:8px 12px;border-radius:8px;white-space:nowrap;font:14px var(--sans)}
+.menu a:hover,.menu a.on{background:var(--tinta2);color:#fff}
+.busca{float:right;margin-top:12px;max-width:50%}.busca input{width:260px;max-width:100%;padding:8px 12px;border-radius:8px;border:0;font:14px var(--sans)}
+.menu{clear:both}
+.titulo{padding-top:22px}.titulo h1{font:600 28px/1.2 var(--serif);color:var(--tinta);margin:0 0 6px}
+.titulo p{margin:0;color:var(--suave);font:15px/1.5 var(--sans);max-width:75ch}
+.titulo .sub-marca{color:var(--suave)}
+@media print{.titulo p,#do-portal{display:none}}
 </style>
 </head>
 <body>
 <div class="selo">Projeto acadêmico independente, sem vínculo com o Supremo Tribunal Federal. Ferramenta de apoio ao estudo: confira sempre a decisão original.</div>
-<header><div class="wrap cab">
-  <h1 class="marca-nome"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="6" width="34" height="4" fill="#c9a352"/><path d="M6 12h28M9 12v18M16 12v18M24 12v18M31 12v18" stroke="#fff" stroke-width="3"/><rect x="3" y="31" width="34" height="4" fill="#c9a352"/></svg>JurIA<span class="sub-marca">Entenda a Decisão</span></h1>
-  <p>Cole uma decisão, despacho, sentença, mandado ou representação e entenda o que aconteceu, por que aconteceu e qual é o fundamento legal. Cada resposta mostra de onde saiu.</p>
-</div></header>
+<header><div class="wrap"><a class="logo" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="6" width="34" height="4" fill="#b08a3e"/><path d="M6 12h28M9 12v18M16 12v18M24 12v18M31 12v18" stroke="#fff" stroke-width="3"/><rect x="3" y="31" width="34" height="4" fill="#b08a3e"/></svg><span>STF em <b>Foco</b></span></a>
+<form class="busca" action="index.html" role="search" onsubmit="location.href='index.html#/busca?q='+encodeURIComponent(this.q.value);return false"><input type="search" name="q" placeholder="Pesquisar no site" aria-label="Pesquisar no site"></form>
+<nav class="menu" aria-label="Menu principal"><a href="index.html#/">Início</a><a href="juria.html" class="on" aria-current="page">Entenda a decisão</a><a href="index.html#/ministros">Ministros</a><a href="index.html#/processos">Processos</a><a href="index.html#/decisoes">Decisões</a><a href="index.html#/noticias">Notícias</a><a href="index.html#/indicacoes">Indicações</a><a href="index.html#/consultas">Votação</a><a href="index.html#/glossario">Glossário</a><a href="index.html#/busca">Pesquisa avançada</a><a href="index.html#/sobre">Sobre</a></nav></div></header>
+
+<div class="wrap titulo"><h1>Entenda a decisão <span class="sub-marca">com a JurIA</span></h1>
+<p>Cole uma decisão, despacho, sentença, mandado ou representação e entenda o que aconteceu, por que aconteceu e qual é o fundamento legal. Cada resposta mostra de onde saiu.</p>
+<div id="do-portal"></div></div>
 
 <main class="wrap">
   <section id="entrada" class="folha" aria-labelledby="t-entrada">
@@ -678,6 +693,34 @@ $("#pdf").onchange = async e => {
     msg("PDF lido: " + doc.numPages + " página(s). Clique em “Analisar o documento”. As respostas vão indicar a página.");
   }catch(err){ msg("Não foi possível ler este PDF: " + esc(err.message || err), "erro"); }
 };
+</script>
+<script>
+/* ===== Ligação com as fichas de processo do portal (index.html) ===== */
+(async () => {
+  let fichas;
+  const chave = (s, n) => s.toUpperCase() + " " + Number(String(n).replace(/\./g, ""));
+  try{
+    const h = await (await fetch("index.html")).text();
+    const d = new DOMParser().parseFromString(h, "text/html").getElementById("data");
+    fichas = new Set(JSON.parse(d.textContent).processos.filter(p => p.status !== "rascunho")
+      .map(p => { const m = String(p.numero).match(/^\s*([A-Za-z]+)\s*([\d.]+)/); return m ? chave(m[1], m[2]) : ""; }));
+  }catch{ return; }
+  const link = k => { const [s, n] = k.split(" "); return `<a target="_blank" rel="noopener" href="index.html#/processos?sigla=${encodeURIComponent(s)}&num=${n}">${s} ${n} ↗</a>`; };
+  const caixa = document.getElementById("do-portal");
+  const q = new URLSearchParams(location.search);
+  const pedido = /^[a-z]+$/i.test(q.get("sigla") || "") && /^\d+$/.test(q.get("num") || "") ? chave(q.get("sigla"), q.get("num")) : "";
+  const mostra = texto => {
+    // o primeiro processo citado no documento que tenha ficha no portal
+    const re = /\b(ADPF|ADI|ADC|ADO|ARE|RE|Pet|HC|RHC|Rcl|MS|Inq|AP|MI|ACO)\s+(\d{1,3}(?:\.\d{3})+|\d+)\b/gi;
+    const achado = [...texto.matchAll(re)].map(m => chave(m[1], m[2])).find(k => fichas.has(k));
+    caixa.innerHTML = achado ? `<div class="msg info">Este processo tem ficha no STF em Foco: ${link(achado)}</div>`
+      : pedido ? `<div class="msg info">Cole abaixo uma decisão do processo ${pedido}.${fichas.has(pedido) ? " Ficha: " + link(pedido) : ""}</div>` : "";
+  };
+  mostra("");
+  document.getElementById("clr").addEventListener("click", () => mostra(""));
+  new MutationObserver(() => mostra(document.getElementById("autos").textContent))
+    .observe(document.getElementById("autos"), { childList: true });
+})();
 </script>
 </body>
 </html>

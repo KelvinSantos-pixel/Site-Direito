@@ -1,6 +1,14 @@
-# CONTEXTO — Entenda a Decisão
+# CONTEXTO — STF em Foco (portal + JurIA)
 
-Ferramenta separada do STF em Foco: cola-se a decisão do STF → respostas simples com trecho conferido.
+## Produto unificado (02/12/2026)
+- Um produto, um repositório (`Site-Direito`). `entenda-a-decisao` só redireciona para `juria.html`.
+- `index.html`: portal; dados em `<script id="data">`; menu em `NAV`; o painel Administrar regrava só este arquivo.
+- `juria.html`: ferramenta. Menu copiado do `NAV` (mudou um, mudar o outro). Lê os processos do `index.html` para ligar às fichas.
+- Visual único: creme + azul-marinho, sem modo escuro.
+- Abaixo, o histórico da JurIA: onde está `index.html`, hoje é `juria.html`.
+
+
+Parte do STF em Foco: cola-se a decisão do STF → respostas simples com trecho conferido.
 - `index.html`: página única. `CONFIG` (api/apikey) vazio = só regras + exemplo. Funções: `regras()` (sem IA), `confere()` (trecho existe no texto), `mostrar()`, `EXEMPLO`/`EXEMPLO_IA` (fictício, para o pitch).
 - `supabase/functions/explicar/index.ts`: Edge Function → Gemini (`GEMINI_API_KEY` em segredo; `GEMINI_MODEL` opcional; JSON com schema).
 - `docs/`: 6 documentos do planejamento + `pitch.md`.

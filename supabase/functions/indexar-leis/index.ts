@@ -3,7 +3,7 @@
 // Só trabalha enquanto a base estiver incompleta; depois disso responde "já indexado" (evita gasto de cota).
 // Retoma de onde parou: chame de novo até "faltam: 0".
 
-const FONTE = Deno.env.get("LEIS_URL") ?? "https://kelvinsantos-pixel.github.io/entenda-a-decisao/leis.json";
+const FONTE = Deno.env.get("LEIS_URL") ?? "https://kelvinsantos-pixel.github.io/Site-Direito/leis.json";
 const MODELOS_EMB = ["gemini-embedding-001", "text-embedding-004"];
 const DIM = 768;
 const LOTE = 50;

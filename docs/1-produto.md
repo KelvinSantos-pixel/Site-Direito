@@ -1,4 +1,8 @@
-# 1. Produto — Entenda a Decisão (nome de trabalho)
+# 1. Produto — STF em Foco
+
+Um produto com duas partes: o **portal** (notícias, processos, ministros, indicações, glossário, votação) e a ferramenta **Entenda a decisão (JurIA)**, descrita abaixo. A ficha de cada processo leva à ferramenta, e a análise leva de volta à ficha.
+
+## Entenda a decisão
 
 **Para quem:** estudantes de Direito e de outras áreas, jornalistas e qualquer pessoa que precise entender uma decisão do STF com pressa.
 

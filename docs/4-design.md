@@ -1,5 +1,7 @@
 # 4. Design (revisado para público jurídico, 02/12/2026)
 
+**Vale para o produto inteiro:** portal e ferramenta usam o mesmo tema creme com azul-marinho e o mesmo menu.
+
 **Ideia central:** uma mesa de trabalho. Na esquerda ficam os **autos** (o texto colado). Na direita fica a **ficha da decisão**: síntese, identificação do caso, perguntas-chave e termos jurídicos. Cada resposta tem o botão **"Ver no texto"**, que marca o trecho nos autos com marca-texto amarelo. O advogado confere a fonte com um clique.
 
 - **Cores:**
