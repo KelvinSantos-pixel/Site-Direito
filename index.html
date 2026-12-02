@@ -136,6 +136,21 @@ table.quadro{width:100%;border-collapse:collapse;font:14px/1.45 var(--sans)}
 table.quadro th,table.quadro td{border-top:1px solid var(--linha);padding:7px 8px;text-align:left;vertical-align:top}
 table.quadro th{color:var(--suave);font-weight:600;background:var(--papel)}
 details.rag{margin-top:18px;border:1px solid var(--linha);border-radius:var(--r2);padding:8px 12px}details.rag summary{cursor:pointer;font:600 14px var(--sans)}details.rag ul{margin:8px 0;font:14px var(--serif)}
+.painel-caso{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:620px){.painel-caso{grid-template-columns:1fr}}
+.cartao{border:1px solid var(--linha);border-radius:var(--r1);padding:12px 14px;background:var(--papel);display:flex;flex-direction:column;gap:4px;min-width:0}
+.cartao.largo{grid-column:1/-1;background:var(--folha)}
+.cartao strong{font:600 16.5px/1.35 var(--serif)}.cartao .nat{align-self:flex-start;margin-top:2px}
+.rot-c{font:600 12.5px var(--sans);color:var(--suave)}
+ul.medidas{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+ul.medidas li{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font:16px/1.4 var(--serif)}ul.medidas li .ver{margin-left:auto}
+ul.normas-c{margin:2px 0 0;padding-left:18px;font:15.5px/1.5 var(--serif)}
+.st-m{font:700 11.5px var(--sans);letter-spacing:.03em;padding:2px 9px;border-radius:99px;border:1.5px solid;white-space:nowrap;min-width:92px;text-align:center}
+.st-pedida{color:var(--ourot);border-color:var(--ouro)}.st-autorizada,.st-determinada{color:var(--ok);border-color:var(--ok)}.st-negada{color:var(--alerta);border-color:var(--alerta)}.st-parcial{color:var(--ourot);border-color:var(--ok)}
+details.mais{border-top:1px solid var(--linha)}details.mais:last-child{border-bottom:1px solid var(--linha)}
+details.mais summary{cursor:pointer;padding:11px 2px;font:600 15px var(--sans);color:var(--texto);list-style:none}
+details.mais summary::-webkit-details-marker{display:none}details.mais summary::before{content:"▸ ";color:var(--ouro)}details.mais[open] summary::before{content:"▾ "}
+details.mais>*:not(summary){margin-bottom:12px}
 footer{border-top:1px solid var(--linha);padding:22px 0;color:var(--suave);font:13px/1.6 var(--sans)}
 @media (prefers-reduced-motion:reduce){.gira{animation:none}}
 @media print{header,.selo,#entrada,.atalhos,.ver,footer{display:none}#mesa{display:block}#autosBox{display:none}.folha{border:0}}
@@ -186,18 +201,14 @@ footer{border-top:1px solid var(--linha);padding:22px 0;color:var(--suave);font:
       </div>
 
       <div class="painel" id="p-geral" role="tabpanel" aria-labelledby="tab-geral" tabindex="0">
-        <div class="bloco" id="b-doc" hidden><h2>Que documento é este?</h2><div id="doc"></div></div>
+        <div class="bloco" id="b-painel" hidden><h2>Painel do caso</h2><div class="painel-caso" id="painel"></div></div>
         <div class="bloco" id="b-entender" hidden><div class="entender"><h2>O que você precisa entender</h2><p id="entender"></p></div></div>
-        <div class="bloco" id="b-resumo" hidden><h2>Resumo do caso</h2><p class="resumo" id="resumo"></p><p class="modo" id="modo"></p></div>
         <div class="bloco" id="b-caminho" hidden><h2>O caminho do raciocínio</h2><p class="sub">Do acontecimento à decisão, etapa por etapa.</p><ol class="caminho" id="caminho"></ol></div>
-        <div class="bloco" id="b-enq" hidden>
-          <h2>Enquadramento jurídico<span class="geral">explicação geral</span></h2>
-          <dl class="ident" id="enq"></dl>
-        </div>
-        <div class="bloco">
-          <h2>Identificação automática</h2>
-          <p class="sub">Encontrado no próprio texto por regras, sem inteligência artificial.</p>
-          <dl class="ident" id="ident"></dl>
+        <div class="bloco" id="b-mais">
+          <details class="mais"><summary>Resumo completo do caso</summary><p class="resumo" id="resumo"></p><p class="modo" id="modo"></p></details>
+          <details class="mais"><summary>Sobre este tipo de documento</summary><div id="doc"></div></details>
+          <details class="mais" id="b-enq"><summary>Enquadramento jurídico <span class="geral">explicação</span></summary><dl class="ident" id="enq"></dl></details>
+          <details class="mais"><summary>Identificação automática (sem IA)</summary><p class="sub">Encontrado no próprio texto por regras.</p><dl class="ident" id="ident"></dl></details>
         </div>
       </div>
 
@@ -354,6 +365,10 @@ const EXEMPLO_IA = {
     { termo: "Deferimento parcial", explicacao: "Quando o juiz concede apenas parte do que foi pedido." },
     { termo: "Inviolabilidade do domicílio", explicacao: "Garantia constitucional de que ninguém entra na casa de alguém sem as hipóteses previstas na Constituição." }
   ],
+  medidas: [
+    { medida: "Busca e apreensão na empresa investigada", status: "autorizada", trecho: "autorizar a busca e apreensão no endereço da empresa investigada" },
+    { medida: "Busca e apreensão na residência do investigado", status: "negada", trecho: "INDEFIRO a busca na residência do investigado" }
+  ],
   consultadas: []
 };
 
@@ -469,8 +484,9 @@ function trechoOficial(ref){
 }
 function blocoOficial(ref){
   const o = trechoOficial(ref); if (!o) return "";
-  const corpo = o.foco ? esc(o.caput) + "\n…\n<b>" + esc(o.foco) + "</b>" : esc(o.completo.length > 900 ? o.completo.slice(0, 900) + "…" : o.completo);
-  return `<div class="oficial"><div class="of-cab">Texto oficial · ${esc(o.rotulo)}<a href="${esc(o.url)}" target="_blank" rel="noopener">Planalto ↗</a></div><div class="of-txt">${corpo}</div>${o.foco || o.completo.length > 900 ? `<details><summary>Ver artigo completo</summary><pre>${esc(o.completo)}</pre></details>` : ""}</div>`;
+  const corpo = o.foco ? esc(o.caput) + "\n…\n<b>" + esc(o.foco) + "</b>" : esc(o.caput.length > 600 ? o.caput.slice(0, 600) + "…" : o.caput);
+  const temMais = o.foco || o.completo.length > o.caput.length + 5;
+  return `<div class="oficial"><div class="of-cab">Texto oficial · ${esc(o.rotulo)}<a href="${esc(o.url)}" target="_blank" rel="noopener">Planalto ↗</a></div><div class="of-txt">${corpo}</div>${temMais ? `<details><summary>Ver artigo completo</summary><pre>${esc(o.completo)}</pre></details>` : ""}</div>`;
 }
 function oficiaisDe(t, padrao){ return referencias(t, padrao).map(blocoOficial).filter(Boolean).slice(0, 4).join(""); }
 // textos oficiais enviados à IA (base para "o que diz")
@@ -520,9 +536,25 @@ function pintar(ia, modoTxt, carregando){
   $("#qt-fund").textContent = disp.length ? "(" + disp.length + ")" : "";
   $("#qt-termos").textContent = termos.length ? "(" + termos.length + ")" : "";
   $("#modo").textContent = modoTxt || "";
-  // documento
+  // painel do caso
   const d = temA && ia.documento;
-  $("#b-doc").hidden = !d && !carregando;
+  const porIdP = temA ? Object.fromEntries((ia.respostas || []).map(r => [r.id, r])) : {};
+  $("#b-painel").hidden = !temA && !carregando;
+  if (temA){
+    const nat = d && (NATUREZA[norm(d.natureza)] || NATUREZA[d.natureza]);
+    const meds = (ia.medidas || []).filter(m => m && m.medida);
+    // primeira frase, sem cortar em abreviações jurídicas (art., inc., nº, fls.…)
+    const resumoCurto = t => { t = String(t || ""); const m = /^(.{20,240}?(?<!\b(?:art|arts|inc|al|n|nº|fl|fls|p|pág|ss|min|dr|dra|sr|sra))[.;])(\s|$)/i.exec(t); return m ? m[1] : (t.length > 240 ? t.slice(0, 237) + "…" : t); };
+    const normas = (ia.dispositivos || []).slice().sort((a, b) => (b.citada_no_documento ? 1 : 0) - (a.citada_no_documento ? 1 : 0)).map(x => x.norma).filter((n, i, a) => a.findIndex(m => norm(m) === norm(n)) === i).slice(0, 4);
+    const leiTxt = normas.length ? "" : (porIdP.lei && porIdP.lei.fonte !== "nao_informado" ? porIdP.lei.resposta : "");
+    $("#painel").innerHTML = `
+      <div class="cartao"><span class="rot-c">Documento</span><strong>${esc(d ? d.tipo : "—")}</strong>${nat ? `<span class="nat nat-${esc(nat[0].toLowerCase())}">${nat[0]}</span>` : ""}</div>
+      <div class="cartao"><span class="rot-c">Quem produziu</span><strong>${esc(d && d.orgao || "Não informado")}</strong><span class="sub" style="margin:0">${esc(d && d.autoridade || "")}</span></div>
+      <div class="cartao largo"><span class="rot-c">Medidas e situação</span>${meds.length ? `<ul class="medidas">${meds.map(m => { const st = norm(m.status).replace(/[^a-z]/g, ""); const lab = { pedida: "Pedida", autorizada: "Autorizada", negada: "Negada", determinada: "Determinada", parcial: "Concedida em parte" }[st] || m.status; return `<li><span class="st-m st-${esc(st)}">${esc(lab)}</span><span>${esc(m.medida)}</span>${m.trecho && confere(texto, m.trecho) === "ok" ? botaoVer(m.trecho) : ""}</li>`; }).join("")}</ul>` : '<p class="sub" style="margin:0">Nenhuma medida identificada.</p>'}</div>
+      <div class="cartao"><span class="rot-c">Base legal principal</span>${normas.length ? `<ul class="normas-c">${normas.map(n => `<li>${esc(n)}</li>`).join("")}</ul>` : `<span>${esc(resumoCurto(leiTxt) || (temJ ? "O documento não informa esse ponto." : "Aguardando os fundamentos…"))}</span>`}</div>
+      <div class="cartao"><span class="rot-c">Próximo passo</span><span>${esc(resumoCurto(porIdP.proximos && porIdP.proximos.resposta) || "O documento não informa esse ponto.")}</span></div>`;
+  } else $("#painel").innerHTML = carregando ? ESPERA : "";
+  // documento (detalhe)
   if (d){
     const nat = NATUREZA[norm(d.natureza)] || NATUREZA[d.natureza] || null;
     $("#doc").innerHTML = `<div class="doc-cab"><span class="tipo-doc">${esc(d.tipo)}</span>${nat ? `<span class="nat nat-${esc(nat[0].toLowerCase())}">${nat[0]}</span>` : ""}</div>
@@ -530,7 +562,7 @@ function pintar(ia, modoTxt, carregando){
       <p class="sub" style="margin-top:10px">${esc(d.explicacao || "")}${nat ? " " + nat[1] : ""}</p>`;
   } else $("#doc").innerHTML = carregando ? ESPERA : "";
   $("#b-entender").hidden = !(temA && ia.precisa_entender); $("#entender").textContent = temA ? (ia.precisa_entender || "") : "";
-  $("#b-resumo").hidden = !(temA && ia.resumo) && !carregando; $("#resumo").innerHTML = temA ? esc(ia.resumo || "") : (carregando ? ESPERA : "");
+  $("#resumo").innerHTML = temA ? esc(ia.resumo || "") : (carregando ? ESPERA : "");
   const cam = (temA && ia.caminho) || [];
   $("#b-caminho").hidden = !cam.length;
   $("#caminho").innerHTML = cam.map(c => `<li><span class="etapa">${esc(c.etapa)}</span><p>${esc(c.descricao)}</p>${c.trecho && confere(texto, c.trecho) === "ok" ? `<blockquote class="cit">“${esc(c.trecho)}”${botaoVer(c.trecho)}</blockquote>` : ""}</li>`).join("");

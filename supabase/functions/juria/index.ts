@@ -42,6 +42,7 @@ const ESQ_ANALISE = {
   precisa_entender: S,
   respostas: arr(obj({ id: S, resposta: S, trecho: S, fonte: S })),
   caminho: arr(obj({ etapa: S, descricao: S, trecho: S })),
+  medidas: arr(obj({ medida: S, status: S, trecho: S })),
 };
 const ESQ_JUR = {
   enquadramento: obj({ tema_juridico: S, natureza_decisao: S, efeitos: S, competencia: S }),
@@ -81,6 +82,7 @@ const INSTR_ANALISE = `TAREFA (análise do documento):
 - "resumo": 3 a 5 frases.
 - "respostas": as 12 perguntas abaixo, cada uma com id, resposta (1 a 4 frases), trecho e fonte.
 - "caminho": o raciocínio jurídico em etapas, na ordem em que aparecem no caso, usando só as etapas que existirem: "Fato", "Atuação do órgão", "Fundamento legal", "Pedido", "Decisão", "Próximos passos". Cada etapa com descricao (1 a 2 frases) e trecho.
+- "medidas": cada medida, providência ou pedido mencionado (ex.: busca e apreensão, prisão preventiva, quebra de sigilo, condenação, absolvição), até 8, com medida (nome curto), status ("pedida" = solicitada e ainda não decidida neste documento; "autorizada"; "negada"; "determinada" = ordenada de ofício; "parcial" = concedida em parte) e trecho literal. Não marque como autorizada o que foi apenas pedido.
 - "precisa_entender": "O que você precisa entender" — a explicação mais importante do documento em até 5 frases, em linguagem simples.
 Perguntas (use exatamente estes ids):
 ${PERGUNTAS.map(([id, p]) => `  - ${id}: ${p}`).join("\n")}`;
