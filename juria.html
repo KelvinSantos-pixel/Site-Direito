@@ -227,6 +227,10 @@ footer{border-top:1px solid var(--linha);padding:22px 0;color:var(--suave);font:
 .reais{margin-top:14px}.reais label{display:block;font:600 14px var(--sans);margin-bottom:6px}
 .reais select{flex:1;min-width:0;padding:10px 12px;border:1px solid var(--linha);border-radius:var(--r2);background:var(--folha);color:var(--texto);font:15px var(--sans)}
 @media (max-width:620px){.reais .linha-p{flex-direction:column}}
+#b-classe{flex:0 0 110px}#b-lista ul{list-style:none;margin:10px 0 0;padding:0;max-height:320px;overflow:auto}
+#b-lista li{display:flex;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid var(--linha);padding:8px 2px;font:14px/1.4 var(--sans)}
+#b-lista li .btn{padding:6px 14px;font-size:13px;white-space:nowrap}
+@media (max-width:620px){#b-classe{flex:none}}
 </style>
 </head>
 <body>
@@ -253,6 +257,9 @@ footer{border-top:1px solid var(--linha);padding:22px 0;color:var(--suave);font:
     </div>
     <div class="reais"><label for="qual">Ou escolha uma decisão real do STF</label>
       <div class="linha-p"><select id="qual"></select><button type="button" id="ex" class="btn sec">Analisar a escolhida</button></div></div>
+    <form class="reais" id="busca-stf"><label for="b-num">Ou busque um processo no portal do STF</label>
+      <div class="linha-p"><select id="b-classe" aria-label="Classe do processo">ADI ADPF ADC ADO RE ARE HC RHC MS Rcl Pet Inq AP MI ACO</select><input id="b-num" inputmode="numeric" placeholder="Número. Ex.: 743" required><button class="btn sec" id="b-ir">Buscar decisões</button></div></form>
+    <div id="b-lista" aria-live="polite"></div>
     <div class="estilo" role="radiogroup" aria-label="Modo de análise">Modo:
       <label><input type="radio" name="modo" value="simples"> simples</label>
       <label><input type="radio" name="modo" value="detalhado" checked> detalhado</label>
@@ -705,6 +712,54 @@ $("#pdf").onchange = async e => {
     txt.value = texto; txt.dispatchEvent(new Event("input"));
     msg("PDF lido: " + doc.numPages + " página(s). Clique em “Analisar o documento”. As respostas vão indicar a página.");
   }catch(err){ msg("Não foi possível ler este PDF: " + esc(err.message || err), "erro"); }
+};
+
+/* ===== Busca no portal do STF (função buscar-stf, sem IA) ===== */
+$("#b-classe").innerHTML = $("#b-classe").textContent.trim().split(" ").map(c => `<option>${c}</option>`).join("");
+{ const q = new URLSearchParams(location.search), c = [...$("#b-classe").options].find(o => o.value.toUpperCase() === (q.get("sigla") || "").toUpperCase());
+  if (c && /^\d+$/.test(q.get("num") || "")){ c.selected = true; $("#b-num").value = q.get("num"); } }
+async function pedeSTF(corpo){
+  const r = await fetch(CONFIG.api.replace(/juria$/, "buscar-stf"), { method:"POST", headers:{ "Content-Type":"application/json", apikey: CONFIG.apikey }, body: JSON.stringify(corpo) });
+  if (!r.ok) throw new Error((await r.json().catch(() => ({}))).mensagem || "Erro " + r.status);
+  return r;
+}
+async function textoDoPDF(dados){
+  const pdfjs = await import("https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs");
+  pdfjs.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs";
+  const doc = await pdfjs.getDocument({ data: dados }).promise, partes = [];
+  for (let n = 1; n <= doc.numPages; n++){
+    const c = await (await doc.getPage(n)).getTextContent();
+    const linhas = c.items.map(i => i.str + (i.hasEOL ? "\n" : "")).join("").split("\n").map(l => l.replace(/\s+/g, " ").trim())
+      // tira o rodapé de autenticação e o número da página
+      .filter(l => l && !/^\d{1,3}$/.test(l) && !/Documento assinado digitalmente conforme|autenticarDocumento|sob o código|^http:\/\/www\.stf/.test(l));
+    partes.push("[Página " + n + "]\n" + linhas.join("\n"));
+  }
+  return partes.join("\n").replace(/(?<=\p{L})-\n(?=\p{L})/gu, "-");
+}
+$("#busca-stf").onsubmit = async ev => {
+  ev.preventDefault();
+  const caixa = $("#b-lista"), bt = $("#b-ir"); bt.disabled = true;
+  caixa.innerHTML = '<p class="sub"><span class="gira" aria-hidden="true"></span>Consultando o portal do STF…</p>';
+  try{
+    const d = await (await pedeSTF({ classe: $("#b-classe").value, numero: $("#b-num").value.trim() })).json();
+    const link = `<a href="${esc(d.link)}" target="_blank" rel="noopener">Ver no portal ↗</a>`;
+    caixa.innerHTML = d.pecas.length
+      ? `<p class="sub" style="margin:10px 0 0">${esc(d.processo)}: ${d.pecas.length} decisões e despachos, do mais recente ao mais antigo. ${link}</p><ul>${d.pecas.map((x, i) => `<li><span><b>${esc(x.data)}</b> · ${esc(x.tipo)}${x.descricao ? " · " + esc(x.descricao) : ""}</span><button type="button" class="btn sec" data-i="${i}">Analisar</button></li>`).join("")}</ul>`
+      : `<p class="sub">Não achei decisão publicada em ${esc(d.processo)}. ${link}</p>`;
+    caixa.querySelectorAll("button").forEach(b => b.onclick = async () => {
+      if ($("#go").disabled) return;
+      const x = d.pecas[b.dataset.i]; b.disabled = true; b.textContent = "Abrindo…";
+      try{
+        const texto = await textoDoPDF(await (await pedeSTF({ peca: x.id })).arrayBuffer());
+        if (texto.replace(/\[Página \d+\]/g, "").trim().length < 300) throw new Error("Este PDF não tem texto selecionável (parece digitalizado) ou é curto demais.");
+        txt.value = texto; txt.dispatchEvent(new Event("input"));
+        ORIGEM = `${esc(x.tipo)} de ${esc(x.data)}, ${esc(d.processo)}, obtida no portal do STF. ${link}`;
+        entender();
+      }catch(e){ msg(esc(e.message), "erro"); $("#msg").scrollIntoView({ block: "center" }); }
+      b.disabled = false; b.textContent = "Analisar";
+    });
+  }catch(e){ caixa.innerHTML = `<div class="msg erro">${esc(e.message)}</div>`; }
+  bt.disabled = false;
 };
 </script>
 <script>
