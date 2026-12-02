@@ -192,6 +192,23 @@ table.quadro th{background:var(--creme2)}
 #gaveta{background:#fffcf6;border-left-color:var(--linha)}
 .gaveta-cab{background:var(--creme2)}
 .limites{border-left-color:var(--ouro)}
+/* ===== perguntas e blocos claramente clicáveis ===== */
+.dica-clique{margin:4px 0 10px;font:600 14px var(--sans);color:var(--tinta)}
+details.q{border:1px solid var(--linha);border-radius:12px;background:#fffdf9;margin:8px 0;transition:border-color .15s,box-shadow .15s}
+details.q:last-of-type{border-bottom:1px solid var(--linha)}
+details.q:hover{border-color:var(--ouro);box-shadow:0 2px 10px rgba(20,33,61,.08)}
+details.q[open]{border-color:var(--tinta2);box-shadow:0 2px 12px rgba(20,33,61,.10)}
+details.q summary{padding:14px 14px;flex-wrap:wrap;row-gap:6px}
+details.q summary:hover{background:var(--creme2);border-radius:12px}
+details.q summary::after{content:"Ver resposta ▾";font:600 13px var(--sans);color:#fff;background:var(--tinta);border-radius:99px;padding:5px 12px;margin-left:10px;white-space:nowrap}
+details.q[open] summary::after{content:"Fechar ▴";background:var(--folha);color:var(--tinta);border:1px solid var(--tinta)}
+details.q .corpo{padding:0 16px 16px 2.8em}
+details.mais summary{display:flex;align-items:center;gap:8px;border-radius:10px;padding:12px 8px}
+details.mais summary:hover{background:var(--creme2)}
+details.mais summary::after{content:"Abrir ▾";margin-left:auto;font:600 12.5px var(--sans);color:var(--tinta);border:1px solid #cfc3aa;border-radius:99px;padding:3px 11px;background:#fffdf9}
+details.mais[open] summary::after{content:"Fechar ▴"}
+details.rag summary::after{content:" — clique para abrir";font-weight:400;color:var(--suave)}
+@media (max-width:620px){details.q summary::after{margin-left:auto}}
 footer{border-top:1px solid var(--linha);padding:22px 0;color:var(--suave);font:13px/1.6 var(--sans)}
 @media (prefers-reduced-motion:reduce){.gira{animation:none}}
 @media print{header,.selo,#entrada,.atalhos,.ver,footer{display:none}#mesa{display:block}#autosBox{display:none}.folha{border:0}}
@@ -262,6 +279,7 @@ footer{border-top:1px solid var(--linha);padding:22px 0;color:var(--suave);font:
         <h2 style="margin-top:22px">As 12 perguntas-chave</h2>
         <p class="sub">Cada resposta indica a fonte: <span class="fonte f-documento">No documento</span> <span class="fonte f-lei">Na lei</span> <span class="fonte f-interpretacao">Interpretação</span> <span class="fonte f-nao_informado">Não informado</span></p>
         <div class="atalhos" id="qs" role="group" aria-label="Ir para a pergunta"></div>
+        <p class="dica-clique">👆 Clique em uma pergunta para ver a resposta.</p>
         <div id="ans" aria-live="polite"></div>
         <div id="quadro"></div>
         <div class="acoes"><button class="btn sec" id="cp">Copiar relatório</button><button class="btn sec" id="pr" onclick="print()">Imprimir</button></div>
