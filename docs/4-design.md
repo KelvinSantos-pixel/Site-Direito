@@ -8,7 +8,7 @@
   - papel frio `#f3f5f8`, folha branca;
   - marca-texto `#ffe98a`, só para destacar trecho;
   - verde `#1e7d43` (conferido) e vermelho `#b3261e` (alerta).
-- **Modo escuro:** acompanha o aparelho.
+- **Tema:** claro fixo, creme (`#f6f0e4`, folhas `#fffcf6`) com azul-marinho (`#14213d`) e filete dourado; sem modo escuro automático (pedido do Kelvin, 02/12/2026).
 - **Tipografia:**
   - serifa de texto do próprio sistema (Iowan, Charter, Sitka, Cambria e Georgia) para autos, títulos e respostas, em 17px com entrelinha de 1,65;
   - fonte do sistema para botões e rótulos;
