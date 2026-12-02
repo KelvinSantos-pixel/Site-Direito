@@ -5,6 +5,7 @@
 - `index.html`: portal; dados em `<script id="data">`; menu em `NAV`; o painel Administrar regrava só este arquivo.
 - `juria.html`: ferramenta. Menu copiado do `NAV` (mudou um, mudar o outro). Lê os processos do `index.html` para ligar às fichas.
 - Visual único: creme + azul-marinho, sem modo escuro.
+- Enviar PDF desativado em 02/12/2026 a pedido do Kelvin (`hidden` no botão; o código continua).
 - Abaixo, o histórico da JurIA: onde está `index.html`, hoje é `juria.html`.
 
 

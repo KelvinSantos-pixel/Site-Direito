@@ -180,7 +180,7 @@ function home(){
   return `<div class="hero"><h1>${esc(D.site.hero)}</h1><p>${esc(D.site.sub)}</p><form class="hq" onsubmit="return hsub(this)"><b>O que você procura?</b>
 <select name="t" aria-label="Tipo de pesquisa" onchange="hsT(this)">${HT.map(([v,l])=>`<option value="${v}">${l}</option>`).join("")}</select>
 <div class="hs"><span class="cn" style="display:none;flex:1;gap:8px"><select name="sig" aria-label="Classe">${CLS.map(c=>`<option ${c==="ADPF"?"selected":""}>${c}</option>`).join("")}</select><input name="n" inputmode="numeric" placeholder="Número. Ex.: 1212" aria-label="Número do processo"></span><input class="tx" name="v" type="search" placeholder="Digite o que procura…" aria-label="Termos da pesquisa"><button style="background:var(--gold)">Pesquisar</button></div></form>${f?`<a href="#/noticias/${f.id}"><button>Ler destaque: ${esc(title("noticias",f)).slice(0,60)}</button></a>`:""}</div>
-<div class="card destaque"><div><h2>Entenda a decisão</h2><p class="mut">Cole o texto de uma decisão ou envie o PDF. A JurIA explica em linguagem simples e mostra o trecho de onde saiu cada resposta.</p></div><a class="botao" href="juria.html">Analisar uma decisão</a></div>
+<div class="card destaque"><div><h2>Entenda a decisão</h2><p class="mut">Cole o texto de uma decisão. A JurIA explica em linguagem simples e mostra o trecho de onde saiu cada resposta.</p></div><a class="botao" href="juria.html">Analisar uma decisão</a></div>
 <h2>Atalhos</h2><div class="short">${NAV.slice(1).map(([h,l])=>`<a href="${href(h)}">${l}</a>`).join("")}</div>
 ${section("noticias",6)}${section("processos",3)}${section("ministros",3)}${section("consultas",2)}${section("decisoes",3)}`;
 }
@@ -379,7 +379,7 @@ async function tog(k,id){const x=D[k].find(y=>y.id===id);x.status=x.status==="pu
 async function del(k,id){if(confirm("Excluir definitivamente? Esta ação não pode ser desfeita.")){D[k]=D[k].filter(x=>x.id!==id);await save()}}
 
 function acharJuria(q){
-  if(!/juria|entend|analis|explica|pdf/.test(norm(q))||$("#achou-juria"))return;
+  if(!/juria|entend|analis|explica/.test(norm(q))||$("#achou-juria"))return;
   $("main").insertAdjacentHTML("afterbegin",'<div class="card destaque" id="achou-juria"><div><b>Entenda a decisão (JurIA)</b><div class="mut">Ferramenta que explica o texto de uma decisão.</div></div><a class="botao" href="juria.html">Abrir a ferramenta</a></div>');
 }
 function render(){

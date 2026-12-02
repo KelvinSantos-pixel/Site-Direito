@@ -25,4 +25,4 @@ Para atualizar:
 ## Limites conhecidos
 - A IA pode errar. Por isso, cada resposta tem o trecho conferido automaticamente.
 - No nível grátis do Gemini, o Google pode usar o conteúdo enviado para melhorar os produtos dele. Não cole dados pessoais.
-- Lê PDF com texto; não lê PDF escaneado nem link.
+- Envio de PDF desativado (botão escondido em `juria.html`); não lê link.

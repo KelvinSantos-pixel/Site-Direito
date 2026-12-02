@@ -239,12 +239,12 @@ footer{border-top:1px solid var(--linha);padding:22px 0;color:var(--suave);font:
 <main class="wrap">
   <section id="entrada" class="folha" aria-labelledby="t-entrada">
     <h2 id="t-entrada">Documento</h2>
-    <p class="sub">Decisão, despacho, sentença, acórdão, mandado, representação da Polícia Federal, denúncia ou parecer. Cole o texto ou envie um PDF. Não envie documentos sob sigilo.</p>
+    <p class="sub">Decisão, despacho, sentença, acórdão, mandado, representação da Polícia Federal, denúncia ou parecer. Cole o texto. Não envie documentos sob sigilo.</p>
     <label for="txt" class="ui" style="position:absolute;left:-9999px">Texto do documento</label>
     <textarea id="txt" spellcheck="false" placeholder="Cole aqui o texto do documento…"></textarea>
     <div class="acoes">
       <button id="go" class="btn">Analisar o documento</button>
-      <label class="btn sec arquivo">Enviar PDF<input type="file" id="pdf" accept="application/pdf,.pdf,.txt,text/plain"></label>
+      <label class="btn sec arquivo" hidden>Enviar PDF<input type="file" id="pdf" accept="application/pdf,.pdf,.txt,text/plain"></label>
       <button id="ex" class="btn sec">Analisar uma decisão real (ADI 8.050)</button>
       <button id="clr" class="btn sec">Limpar</button>
       <span id="cnt" class="conta">0 caracteres</span>
@@ -255,7 +255,7 @@ footer{border-top:1px solid var(--linha);padding:22px 0;color:var(--suave);font:
       <label><input type="radio" name="modo" value="investigacao"> investigação</label>
       <span class="sub" id="modo-ajuda" style="margin:0">Linguagem técnica e objetiva, com dispositivos legais.</span>
     </div>
-    <p class="limites"><strong>O que a JurIA ainda não faz:</strong> ler PDF escaneado (imagem), abrir links de processos, pesquisar jurisprudência do STF/STJ. Base de leis oficial: Constituição (com ADCT), CPP, Lei 9.868/1999 e Lei 9.882/1999 — normas fora dela aparecem marcadas.</p>
+    <p class="limites"><strong>O que a JurIA ainda não faz:</strong> ler arquivos PDF, abrir links de processos, pesquisar jurisprudência do STF/STJ. Base de leis oficial: Constituição (com ADCT), CPP, Lei 9.868/1999 e Lei 9.882/1999 — normas fora dela aparecem marcadas.</p>
     <div id="msg" role="status" aria-live="polite"></div>
   </section>
 
