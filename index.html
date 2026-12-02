@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entenda a Decisão — decisões do STF explicadas</title>
+<meta name="description" content="Cole uma decisão do STF e receba respostas simples: quem entrou, contra quem, por quê, o que foi decidido, com o trecho de onde saiu cada resposta.">
+<style>
+:root{--navy:#12233f;--navy2:#1d3560;--gold:#b8923a;--goldt:#7d5f17;--bg:#f4f5f7;--card:#fff;--tx:#1c2433;--mut:#5b6577;--bd:#dde1e8;--ok:#1e7d43;--bad:#b3261e;--warn:#fff7e0;--warnt:#5c4500}
+@media (prefers-color-scheme:dark){:root{--navy:#0c1729;--navy2:#274577;--gold:#d4b05a;--goldt:#d4b05a;--bg:#0e1522;--card:#17202f;--tx:#e8ecf3;--mut:#9aa6bb;--bd:#2a3649;--ok:#4cc27a;--bad:#f08a80;--warn:#3a2f10;--warnt:#f2dc9a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 Georgia,"Times New Roman",serif}
+h1,h2,h3,button,label,.tag,textarea,.ui{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit}.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.aviso{background:var(--warn);color:var(--warnt);font:13px/1.4 system-ui,sans-serif;padding:8px 16px;text-align:center}
+header{background:linear-gradient(135deg in oklch,var(--navy),var(--navy2));color:#fff;border-bottom:3px solid var(--gold)}
+.top{display:flex;align-items:center;gap:12px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:10px;font:700 20px system-ui;text-decoration:none}.logo b{color:var(--gold)}.logo svg{width:34px;height:34px}
+.hero{padding:22px 0 26px}.hero h1{margin:0 0 6px;font-size:28px}.hero p{margin:0;max-width:62ch;color:#dfe6f3}
+main{padding:22px 0 48px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:16px}
+textarea{width:100%;min-height:220px;padding:12px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:14px/1.5 ui-monospace,Consolas,monospace;resize:vertical}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button{background:var(--navy2);color:#fff;border:0;border-radius:8px;padding:10px 18px;cursor:pointer;font-size:15px}
+button.ghost{background:transparent;color:var(--tx);border:1px solid var(--bd)}button:disabled{opacity:.55;cursor:wait}
+.mut{color:var(--mut);font:14px/1.5 system-ui,sans-serif}
+h2{font-size:20px;margin:6px 0 12px;color:var(--navy2)}@media (prefers-color-scheme:dark){h2{color:#cfdcf5}}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--bd);border-radius:99px;padding:2px 10px;color:var(--mut);background:var(--bg)}
+.tag.g{border-color:var(--gold);color:var(--goldt)}
+.qs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+.qs button{background:var(--card);color:var(--tx);border:1px solid var(--gold);border-radius:99px;padding:6px 12px;font-size:13px}
+.qs button:hover{background:var(--bg)}
+details{border:1px solid var(--bd);border-radius:10px;margin:8px 0;background:var(--card)}
+summary{cursor:pointer;padding:12px 14px;font:600 15px system-ui,sans-serif;list-style:none;display:flex;gap:8px;align-items:center}
+summary::-webkit-details-marker{display:none}summary::before{content:"▸";color:var(--gold)}details[open] summary::before{content:"▾"}
+.ans{padding:0 14px 14px}.ans p{margin:6px 0}
+blockquote{margin:8px 0;padding:8px 12px;border-left:4px solid var(--gold);background:var(--bg);border-radius:0 8px 8px 0;font-size:14px}
+.chk{font:600 12px system-ui,sans-serif;margin-left:auto;white-space:nowrap}.chk.ok{color:var(--ok)}.chk.bad{color:var(--bad)}.chk.na{color:var(--mut)}
+.note{background:var(--warn);color:var(--warnt);border-radius:10px;padding:10px 14px;font:14px/1.5 system-ui,sans-serif;margin:12px 0}
+.err{background:color-mix(in oklch,var(--bad) 12%,var(--card));border:1px solid var(--bad);border-radius:10px;padding:10px 14px;font:14px system-ui,sans-serif;margin:12px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.fact{border:1px solid var(--bd);border-radius:10px;padding:10px 12px;background:var(--bg)}.fact b{font:600 13px system-ui;display:block;color:var(--mut)}
+.load{display:inline-block;width:14px;height:14px;border:2px solid var(--bd);border-top-color:var(--gold);border-radius:50%;animation:g 1s linear infinite;vertical-align:-2px}@keyframes g{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.load{animation:none}}
+footer{border-top:1px solid var(--bd);padding:20px 0;color:var(--mut);font:13px/1.5 system-ui,sans-serif}
+</style>
+</head>
+<body>
+<div class="aviso">Projeto acadêmico independente, sem vínculo com o Supremo Tribunal Federal. Ferramenta de apoio ao estudo: confira sempre a decisão original.</div>
+<header><div class="wrap">
+  <div class="top"><span class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="6" width="34" height="4" fill="#b8923a"/><path d="M6 12h28M9 12v18M16 12v18M24 12v18M31 12v18" stroke="#fff" stroke-width="3"/><rect x="3" y="31" width="34" height="4" fill="#b8923a"/></svg><span>Entenda a <b>Decisão</b></span></span></div>
+  <div class="hero"><h1>Cole a decisão. Entenda em minutos.</h1><p>Respostas simples para as perguntas que importam: quem entrou, contra quem, por quê, o que foi decidido. Cada resposta mostra o trecho da decisão de onde saiu.</p></div>
+</div></header>
+
+<main class="wrap">
+  <section class="card" aria-labelledby="t1">
+    <h2 id="t1">1. Cole o texto da decisão do STF</h2>
+    <label for="txt" class="mut">Ementa, relatório, voto ou decisão monocrática. Não cole dados pessoais ou sigilosos.</label>
+    <textarea id="txt" spellcheck="false" placeholder="Cole aqui o texto da decisão…"></textarea>
+    <div class="row" style="margin-top:10px">
+      <button id="go">Entender a decisão</button>
+      <button id="ex" class="ghost">Ver exemplo</button>
+      <button id="clr" class="ghost">Limpar</button>
+      <span id="cnt" class="mut" style="margin-left:auto">0 caracteres</span>
+    </div>
+    <div id="msg" role="status" aria-live="polite"></div>
+  </section>
+
+  <section id="out" hidden>
+    <div class="card"><h2>2. Escolha o que você quer saber</h2><div class="qs" id="qs"></div><p class="mut" id="modo"></p></div>
+    <div class="card" id="resumoBox" hidden><h2>Em poucas palavras</h2><p id="resumo"></p></div>
+    <div class="card"><h2>Respostas</h2><div id="ans" aria-live="polite"></div>
+      <div class="row" style="margin-top:8px"><button class="ghost" id="cp">Copiar respostas</button></div></div>
+    <div class="card" id="termosBox" hidden><h2>Termos explicados</h2><div id="termos" class="grid2"></div></div>
+    <div class="card"><h2>Achado no texto (sem IA)</h2><p class="mut">Encontrado por padrões no próprio texto, na hora, sem inteligência artificial.</p><div id="regras" class="grid2"></div></div>
+  </section>
+</main>
+<footer><div class="wrap">Entenda a Decisão (nome de trabalho) · protótipo acadêmico. As respostas da IA podem conter erros: por isso cada uma traz o trecho da decisão, e a página confere se esse trecho existe no texto colado. O texto colado não é guardado por nós; ele é enviado ao Google Gemini apenas para gerar a explicação.</div></footer>
+
+<script>
+/* ===== Configuração: endereço da função no Supabase (vazio = só regras e exemplo) ===== */
+const CONFIG = {
+  api: "",      // ex.: "https://SEU-PROJETO.supabase.co/functions/v1/explicar"
+  apikey: ""    // chave PUBLICÁVEL do Supabase (sb_publishable_...), nunca a do Gemini
+};
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm = s => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[“”«»"']/g, "").replace(/\s+/g, " ").trim().toLowerCase();
+
+const PERGUNTAS = [
+  ["processo","Qual é o processo?"],["autor","Quem entrou?"],["contra","Contra quem ou o quê?"],["tema","Qual é o tema?"],
+  ["motivo","Por que entraram?"],["relator","Quem é o relator?"],["decisao","O que foi decidido?"],
+  ["natureza","Provisória ou definitiva?"],["placar","Teve votação? Placar?"],["efeitos","O que muda e próximos passos?"]
+];
+
+/* ===== Regras sem IA ===== */
+function trechoAo(texto, i, len){ const a = Math.max(0, i - 60), b = Math.min(texto.length, i + len + 120); return (a ? "…" : "") + texto.slice(a, b).replace(/\s+/g, " ").trim() + (b < texto.length ? "…" : ""); }
+function regras(t){
+  const out = [];
+  const pr = /\b(ADPF|ADI|ADC|ADO|ARE|RE|RHC|HC|MS|Rcl|Pet|Inq|AP|MI|ACO)\s*(?:n[ºo°.]?\s*)?(\d{1,3}(?:\.\d{3})+|\d+)\b/i.exec(t);
+  const LONGO = [["ARGUIÇÃO DE DESCUMPRIMENTO DE PRECEITO FUNDAMENTAL","ADPF"],["AÇÃO DIRETA DE INCONSTITUCIONALIDADE POR OMISSÃO","ADO"],["AÇÃO DIRETA DE INCONSTITUCIONALIDADE","ADI"],["AÇÃO DECLARATÓRIA DE CONSTITUCIONALIDADE","ADC"],["RECURSO EXTRAORDINÁRIO COM AGRAVO","ARE"],["RECURSO EXTRAORDINÁRIO","RE"],["RECURSO ORDINÁRIO EM HABEAS CORPUS","RHC"],["HABEAS CORPUS","HC"],["MANDADO DE SEGURANÇA","MS"],["RECLAMAÇÃO","Rcl"],["AÇÃO PENAL","AP"],["INQUÉRITO","Inq"]];
+  const pl = new RegExp("(" + LONGO.map(x => x[0]).join("|") + ")\\s*(?:n[ºo°.]?\\s*)?(\\d{1,3}(?:\\.\\d{3})+|\\d+)", "i").exec(t);
+  const sig = (s, n) => s.toUpperCase().replace("RCL","Rcl").replace("PET","Pet").replace("INQ","Inq") + " " + n;
+  if (pl && (!pr || pl.index <= pr.index)) out.push(["Processo", sig(LONGO.find(x => norm(x[0]) === norm(pl[1]))[1], pl[2]) + " (" + pl[1].toLowerCase() + ")", trechoAo(t, pl.index, pl[0].length)]);
+  else if (pr) out.push(["Processo", sig(pr[1], pr[2]), trechoAo(t, pr.index, pr[0].length)]);
+  const rl = /RELATORA?\s*(?:\(A\))?\s*:?\s*(?:O\s+|A\s+)?(MIN(?:ISTRO|ISTRA|\.)?\s+[A-ZÀ-Ú][A-ZÀ-Úa-zà-ú.'\- ]{2,40}?)(?=\s*(?:\n|REQTE|RECTE|IMPTE|AGTE|PACTE|ADV|$|\.))/i.exec(t)
+        || /Relator(?:a)?(?:\(a\))?\s*,?\s*(?:o|a)?\s*(?:eminente\s+)?Min(?:istro|istra|\.)\s+([A-ZÀ-Ú][a-zà-ú]+(?:\s+(?:de\s+|da\s+|do\s+)?[A-ZÀ-Ú][a-zà-ú]+){0,3})/.exec(t);
+  if (rl) out.push(["Relator(a)", rl[1].replace(/\s+/g, " ").trim(), trechoAo(t, rl.index, rl[0].length)]);
+  const PAPEL = {REQTE:"Requerente (quem entrou)",REQDO:"Requerido (contra quem)",RECTE:"Recorrente (quem recorreu)",RECDO:"Recorrido",IMPTE:"Impetrante (quem entrou)",IMPDO:"Impetrado",AGTE:"Agravante",AGDO:"Agravado",INTDO:"Interessado",PACTE:"Paciente",AM:"Amigo da Corte (amicus curiae)"};
+  const rp = /^\s*(REQTE|REQDO|RECTE|RECDO|IMPTE|IMPDO|AGTE|AGDO|INTDO|PACTE|AM)\.?\s*(?:\([A-Z\/]+\)|CURIAE\.?)?\s*:?\s*(.+)$/gim; let m; const vistos = new Set();
+  while ((m = rp.exec(t)) && out.length < 14){ const k = m[1].toUpperCase(), v = m[2].trim().slice(0,140); if (!v || vistos.has(k+v)) continue; vistos.add(k+v); out.push([PAPEL[k]||k, v, trechoAo(t, m.index, m[0].length)]); }
+  const ar = /\b(art(?:igo)?s?\.?\s*\d+[ºo°]?(?:[^.;\n]{0,50}?)?\s(?:da|na|à)\s+(?:Constituição(?:\s+(?:Federal|da\s+República))?|CF(?:\/88)?|Carta\s+Magna))/gi; const arts = new Map();
+  while ((m = ar.exec(t)) && arts.size < 8){ const k = norm(m[1]); if (!arts.has(k)) arts.set(k, [m[1].replace(/\s+/g," "), trechoAo(t, m.index, m[0].length)]); }
+  arts.forEach(([v, tr]) => out.push(["Artigo da Constituição citado", v, tr]));
+  const RES = ["julgo procedente","julgo improcedente","julgo parcialmente procedente","nego seguimento","nego provimento","dou provimento","defiro a medida cautelar","defiro o pedido","indefiro","concedo a ordem","denego a ordem","referend","por unanimidade","por maioria","julgou procedente","julgou improcedente","negou provimento","deu provimento"];
+  const nt = norm(t); for (const r of RES){ const i = nt.indexOf(norm(r)); if (i >= 0){ out.push(["Indício do resultado", "“" + r + "”", trechoAo(t, Math.min(i, t.length-1), r.length)]); break; } }
+  return out;
+}
+
+/* ===== Conferência do trecho ===== */
+function confere(texto, trecho){
+  const tr = norm(trecho).replace(/^…|…$/g,"").trim(); if (!tr) return "na";
+  const tx = norm(texto); if (tx.includes(tr)) return "ok";
+  const pedaco = tr.slice(0, 80); return pedaco.length > 30 && tx.includes(pedaco) ? "ok" : "bad";
+}
+
+/* ===== Exemplo pronto (fictício, para demonstração e pitch) ===== */
+const EXEMPLO = `[EXEMPLO FICTÍCIO PARA DEMONSTRAÇÃO — não é uma decisão real]
+AÇÃO DIRETA DE INCONSTITUCIONALIDADE 9.999 ESTADO EXEMPLO
+RELATORA : MIN. ANA EXEMPLAR
+REQTE.(S) : PARTIDO DEMOCRÁTICO EXEMPLAR - PDE
+REQDO.(A/S) : ASSEMBLEIA LEGISLATIVA DO ESTADO EXEMPLO
+REQDO.(A/S) : GOVERNADOR DO ESTADO EXEMPLO
+
+DECISÃO: Trata-se de ação direta de inconstitucionalidade, com pedido de medida cautelar, proposta pelo Partido Democrático Exemplar contra a Lei estadual nº 1.234/2026 do Estado Exemplo, que criou uma taxa de R$ 50,00 cobrada de todo estudante que fizer o exame nacional de admissão em universidades localizadas no Estado.
+O requerente sustenta que a lei viola o art. 22, inciso XXIV, da Constituição Federal, que dá à União competência privativa para legislar sobre diretrizes e bases da educação nacional, e o art. 206, inciso IV, da Constituição Federal, que garante a gratuidade do ensino público em estabelecimentos oficiais.
+Afirma ainda que a cobrança impede estudantes de baixa renda de participar do exame, o que justificaria a urgência do pedido.
+Em análise preliminar, verifico a plausibilidade jurídica do pedido. A lei estadual parece invadir a competência privativa da União para tratar de diretrizes e bases da educação. Também há perigo na demora, pois o próximo exame está marcado para março de 2027 e a cobrança já começou.
+Ante o exposto, defiro a medida cautelar para suspender a eficácia da Lei estadual nº 1.234/2026 do Estado Exemplo até o julgamento final desta ação.
+Submeta-se esta decisão a referendo do Plenário.
+Solicitem-se informações à Assembleia Legislativa e ao Governador, no prazo de 10 dias.
+Brasília, 1º de dezembro de 2026.
+Ministra ANA EXEMPLAR
+Relatora`;
+
+const EXEMPLO_IA = {
+  resumo: "A relatora suspendeu, de forma provisória, uma lei de um estado fictício que cobrava R$ 50 de quem fizesse o exame de admissão nas universidades. Para ela, só a União pode criar regras gerais sobre educação. A decisão ainda vai ser analisada pelos demais ministros.",
+  respostas: [
+    {id:"processo",resposta:"É a Ação Direta de Inconstitucionalidade (ADI) 9.999, um tipo de ação que pede ao STF para dizer se uma lei contraria a Constituição.",trecho:"AÇÃO DIRETA DE INCONSTITUCIONALIDADE 9.999 ESTADO EXEMPLO",encontrado:true},
+    {id:"autor",resposta:"Quem entrou foi o Partido Democrático Exemplar (PDE).",trecho:"proposta pelo Partido Democrático Exemplar contra a Lei estadual nº 1.234/2026 do Estado Exemplo",encontrado:true},
+    {id:"contra",resposta:"Contra a Lei estadual nº 1.234/2026. No processo aparecem como requeridos a Assembleia Legislativa e o Governador do estado, que fizeram e sancionaram a lei.",trecho:"REQDO.(A/S) : ASSEMBLEIA LEGISLATIVA DO ESTADO EXEMPLO",encontrado:true},
+    {id:"tema",resposta:"Se um estado pode cobrar uma taxa de estudantes para fazer o exame de admissão nas universidades.",trecho:"criou uma taxa de R$ 50,00 cobrada de todo estudante que fizer o exame nacional de admissão em universidades localizadas no Estado",encontrado:true},
+    {id:"motivo",resposta:"O partido diz que a lei invade uma área que só a União pode regular (art. 22, XXIV, da Constituição) e que fere a gratuidade do ensino público (art. 206, IV). Também alega que a taxa afasta estudantes de baixa renda.",trecho:"viola o art. 22, inciso XXIV, da Constituição Federal, que dá à União competência privativa para legislar sobre diretrizes e bases da educação nacional",encontrado:true},
+    {id:"relator",resposta:"A relatora (ministra que conduz o caso) é a ministra Ana Exemplar.",trecho:"RELATORA : MIN. ANA EXEMPLAR",encontrado:true},
+    {id:"decisao",resposta:"A relatora suspendeu a lei até o julgamento final. Na prática, a taxa não pode ser cobrada por enquanto.",trecho:"defiro a medida cautelar para suspender a eficácia da Lei estadual nº 1.234/2026 do Estado Exemplo até o julgamento final desta ação",encontrado:true},
+    {id:"natureza",resposta:"É provisória (medida cautelar, uma espécie de liminar) e individual (monocrática, dada só pela relatora). Ainda precisa ser confirmada pelo Plenário.",trecho:"Submeta-se esta decisão a referendo do Plenário.",encontrado:true},
+    {id:"placar",resposta:"Não consta neste texto.",trecho:"",encontrado:false},
+    {id:"efeitos",resposta:"A cobrança fica suspensa. Os demais ministros vão analisar a decisão (referendo), e a Assembleia e o Governador têm 10 dias para enviar informações.",trecho:"Solicitem-se informações à Assembleia Legislativa e ao Governador, no prazo de 10 dias.",encontrado:true}
+  ],
+  termos: [
+    {termo:"Medida cautelar",explicacao:"Decisão urgente e provisória, tomada antes do julgamento final, para evitar prejuízo."},
+    {termo:"Competência privativa",explicacao:"Assunto em que só um ente (aqui, a União) pode fazer leis."},
+    {termo:"Referendo do Plenário",explicacao:"Quando todos os ministros analisam se mantêm a decisão de um só ministro."},
+    {termo:"Plausibilidade jurídica",explicacao:"Quando o pedido parece ter fundamento, numa primeira análise."},
+    {termo:"Perigo na demora",explicacao:"Risco de dano se a Justiça esperar o fim do processo para agir."}
+  ]
+};
+
+/* ===== Tela ===== */
+let atual = null, textoAtual = "";
+const txt = $("#txt");
+txt.addEventListener("input", () => { $("#cnt").textContent = txt.value.length.toLocaleString("pt-BR") + " caracteres"; });
+$("#clr").onclick = () => { txt.value = ""; txt.dispatchEvent(new Event("input")); $("#out").hidden = true; $("#msg").innerHTML = ""; txt.focus(); };
+$("#ex").onclick = () => { txt.value = EXEMPLO; txt.dispatchEvent(new Event("input")); mostrar(EXEMPLO, EXEMPLO_IA, "Exemplo fictício com respostas prontas (mostra como a IA responde)."); };
+$("#go").onclick = entender;
+
+function msg(html, cls){ $("#msg").innerHTML = html ? `<div class="${cls||"note"}">${html}</div>` : ""; }
+
+async function entender(){
+  const t = txt.value.trim();
+  if (t.length < 300) return msg("Cole o texto completo da decisão (pelo menos alguns parágrafos).", "err");
+  if (t.length > 120000) return msg("Texto muito longo. Cole a ementa, o relatório e a parte final (dispositivo).", "err");
+  if (t === EXEMPLO.trim()) return mostrar(EXEMPLO, EXEMPLO_IA, "Exemplo fictício com respostas prontas.");
+  mostrar(t, null, "");
+  if (!CONFIG.api){ $("#modo").textContent = "Modo sem IA: a inteligência artificial ainda não está ligada neste site. Abaixo, o que as regras acharam no texto."; return msg("A IA ainda não está configurada. Use “Ver exemplo” para ver como as respostas ficam.", "note"); }
+  const bt = $("#go"); bt.disabled = true; msg('<span class="load" aria-hidden="true"></span> Lendo a decisão… isso leva alguns segundos.', "note");
+  try{
+    const r = await fetch(CONFIG.api, { method:"POST", headers:{ "Content-Type":"application/json", ...(CONFIG.apikey ? { apikey: CONFIG.apikey, Authorization: "Bearer " + CONFIG.apikey } : {}) }, body: JSON.stringify({ texto: t }) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(d.mensagem || ("Erro " + r.status));
+    msg(""); mostrar(t, d, "Respostas geradas por IA (Gemini" + (d.modelo ? ", " + esc(d.modelo) : "") + "). Confira os trechos.");
+  }catch(e){ msg("Não foi possível falar com a IA agora: " + esc(e.message) + " As respostas das regras (sem IA) continuam abaixo.", "err"); }
+  finally{ bt.disabled = false; }
+}
+
+function mostrar(texto, ia, modo){
+  textoAtual = texto; atual = ia; $("#out").hidden = false; $("#modo").textContent = modo;
+  // regras
+  const rg = regras(texto);
+  $("#regras").innerHTML = rg.length ? rg.map(([k, v, tr]) => `<div class="fact"><b>${esc(k)}</b>${esc(v)}<blockquote>${esc(tr)}</blockquote></div>`).join("") : '<p class="mut">Nenhum padrão reconhecido neste texto.</p>';
+  // perguntas
+  $("#qs").innerHTML = PERGUNTAS.map(([id, p]) => `<button data-q="${id}">${esc(p)}</button>`).join("") + `<button data-q="todas">Abrir todas</button>`;
+  $("#qs").querySelectorAll("button").forEach(b => b.onclick = () => abrir(b.dataset.q));
+  // respostas
+  if (!ia){ $("#ans").innerHTML = '<p class="mut">As respostas da IA aparecem aqui quando a IA estiver ligada. Veja “Achado no texto (sem IA)” logo abaixo.</p>'; $("#resumoBox").hidden = true; $("#termosBox").hidden = true; return; }
+  $("#resumoBox").hidden = !ia.resumo; $("#resumo").textContent = ia.resumo || "";
+  const porId = Object.fromEntries((ia.respostas || []).map(r => [r.id, r]));
+  $("#ans").innerHTML = PERGUNTAS.map(([id, p]) => {
+    const r = porId[id] || { resposta: "Não consta neste texto.", trecho: "", encontrado: false };
+    const st = r.encontrado ? confere(texto, r.trecho) : "na";
+    const lab = { ok: "✔ trecho conferido", bad: "⚠ trecho não encontrado: confira", na: "— não consta no texto" }[st];
+    return `<details id="q-${id}"><summary>${esc(p)}<span class="chk ${st}">${lab}</span></summary><div class="ans"><p>${esc(r.resposta)}</p>${r.trecho ? `<blockquote>“${esc(r.trecho)}”</blockquote>` : ""}</div></details>`;
+  }).join("");
+  $("#termosBox").hidden = !(ia.termos || []).length;
+  $("#termos").innerHTML = (ia.termos || []).map(x => `<div class="fact"><b>${esc(x.termo)}</b>${esc(x.explicacao)}</div>`).join("");
+  $("#out").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+}
+
+function abrir(id){
+  if (id === "todas"){ document.querySelectorAll("#ans details").forEach(d => d.open = true); return; }
+  const d = $("#q-" + id); if (!d) return; d.open = true; d.scrollIntoView({ behavior: "smooth", block: "center" }); d.querySelector("summary").focus();
+}
+
+$("#cp").onclick = async () => {
+  if (!atual) return;
+  const porId = Object.fromEntries((atual.respostas || []).map(r => [r.id, r]));
+  const s = (atual.resumo ? "Em poucas palavras: " + atual.resumo + "\n\n" : "") + PERGUNTAS.map(([id, p]) => p + "\n" + (porId[id]?.resposta || "Não consta neste texto.")).join("\n\n");
+  try{ await navigator.clipboard.writeText(s); $("#cp").textContent = "Copiado ✔"; setTimeout(() => $("#cp").textContent = "Copiar respostas", 2000); }catch{ alert("Não foi possível copiar."); }
+};
+</script>
+</body>
+</html>
