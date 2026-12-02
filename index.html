@@ -250,13 +250,13 @@ footer{border-top:1px solid var(--linha);padding:22px 0;color:var(--suave);font:
 
     <section class="folha" aria-label="Análise do documento">
       <div class="abas" role="tablist" aria-label="Partes da análise">
-        <button role="tab" id="tab-geral" aria-controls="p-geral" aria-selected="true">Visão geral</button>
-        <button role="tab" id="tab-perg" aria-controls="p-perg" aria-selected="false" tabindex="-1">12 perguntas<span class="qt" id="qt-perg"></span></button>
+        <button role="tab" id="tab-perg" aria-controls="p-perg" aria-selected="true">12 perguntas<span class="qt" id="qt-perg"></span></button>
         <button role="tab" id="tab-fund" aria-controls="p-fund" aria-selected="false" tabindex="-1">Fundamentos legais<span class="qt" id="qt-fund"></span></button>
         <button role="tab" id="tab-termos" aria-controls="p-termos" aria-selected="false" tabindex="-1">Termos<span class="qt" id="qt-termos"></span></button>
+        <button role="tab" id="tab-geral" aria-controls="p-geral" aria-selected="false" tabindex="-1">Visão geral</button>
       </div>
 
-      <div class="painel" id="p-geral" role="tabpanel" aria-labelledby="tab-geral" tabindex="0">
+      <div class="painel" id="p-geral" role="tabpanel" aria-labelledby="tab-geral" tabindex="0" hidden>
         <div class="bloco" id="b-painel" hidden><h2>Painel do caso</h2><div class="painel-caso" id="painel"></div></div>
         <div class="bloco" id="b-entender" hidden><div class="entender"><h2>O que você precisa entender</h2><p id="entender"></p></div></div>
         <div class="bloco" id="b-caminho" hidden><h2>O caminho do raciocínio</h2><p class="sub">Do acontecimento à decisão, etapa por etapa.</p><ol class="caminho" id="caminho"></ol></div>
@@ -268,7 +268,7 @@ footer{border-top:1px solid var(--linha);padding:22px 0;color:var(--suave);font:
         </div>
       </div>
 
-      <div class="painel" id="p-perg" role="tabpanel" aria-labelledby="tab-perg" tabindex="0" hidden>
+      <div class="painel" id="p-perg" role="tabpanel" aria-labelledby="tab-perg" tabindex="0">
         <form class="pergunte" onsubmit="perguntar(event)">
           <label for="perg">Pergunte sobre este documento</label>
           <div class="linha-p"><input id="perg" maxlength="500" autocomplete="off" placeholder="Ex.: Por que o juiz chegou a essa conclusão?"><button class="btn" id="pbt">Perguntar</button></div>
@@ -514,7 +514,7 @@ function juntaConsultadas(a, b){ const v = new Set(), out = []; for (const x of 
 const NATUREZA = { pedido: ["PEDIDO", "Este documento é um pedido: ainda não é uma autorização ou decisão."], "decisão": ["DECISÃO", "Este documento decide algo: concede, nega ou determina."], decisao: ["DECISÃO", "Este documento decide algo: concede, nega ou determina."], ordem: ["ORDEM", "Este documento formaliza uma ordem a ser cumprida."], "manifestação": ["MANIFESTAÇÃO", "Este documento expõe uma posição; não decide."], manifestacao: ["MANIFESTAÇÃO", "Este documento expõe uma posição; não decide."] };
 
 function mostrar(texto, ia, modoTxt){
-  textoAtual = texto; atual = ia; $("#mesa").hidden = false; aba("geral"); fechaDoc();
+  textoAtual = texto; atual = ia; $("#mesa").hidden = false; aba("perg"); fechaDoc();
   $("#autos").innerHTML = esc(texto); $("#gaveta-info").innerHTML = ORIGEM || "Texto enviado por você.";
   REGRAS_DOC = regras(texto); // usadas só para conferir a identificação feita pela IA
   $("#qs").innerHTML = PERGUNTAS.map(([id, p], n) => `<button data-q="${id}">${n + 1}. ${esc(p)}</button>`).join("") + `<button data-q="todas">Abrir todas</button>`;
