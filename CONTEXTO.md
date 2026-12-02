@@ -16,4 +16,6 @@ Estado (02/12/2026, fim do dia):
 - `juria`: 12 perguntas com `fonte` (documento|lei|interpretacao|nao_informado), `documento` (tipo/órgão/autoridade/natureza pedido×decisão), `caminho` (Fato → Atuação do órgão → Fundamento legal → Pedido → Decisão → Próximos passos), `precisa_entender`, modos simples|detalhado|investigacao, e **RAG**: embedding da fundamentação/pergunta → `buscar_leis` (híbrida vetor+palavras) → trechos oficiais no prompt; devolve `consultadas`.
 - Base RAG: tabela `public.leis_trechos` (RLS, só service_role) + função SQL `buscar_leis`; preenchida pela função `indexar-leis` (lê leis.json publicado; rodadas de 250; para quando completa). Embedding: gemini-embedding-001 (768 dim).
 - leis.json agora tem CPP (851 artigos). CPP só entra na base RAG depois do push (o indexador lê o site publicado).
+- Identificação do caso: feita pela IA (parte juridico, campo `identificacao`); `regras()` só confere em silêncio (função `divergencia`, aviso "⚠ Confira").
+- Painel do caso: cartões (documento, quem produziu, medidas com status, base legal, próximo passo); detalhes em <details>.
 - Página: PDF via pdf.js (CDN jsdelivr 4.10.38) com marcas [Página N] → respostas mostram "pág. N"; quadro de fontes; exemplo fictício de busca e apreensão (PF) deferida em parte.

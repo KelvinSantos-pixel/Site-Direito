@@ -151,6 +151,7 @@ details.mais{border-top:1px solid var(--linha)}details.mais:last-child{border-bo
 details.mais summary{cursor:pointer;padding:11px 2px;font:600 15px var(--sans);color:var(--texto);list-style:none}
 details.mais summary::-webkit-details-marker{display:none}details.mais summary::before{content:"▸ ";color:var(--ouro)}details.mais[open] summary::before{content:"▾ "}
 details.mais>*:not(summary){margin-bottom:12px}
+.aviso-div{display:block;margin-top:4px;font:600 12.5px var(--sans);color:var(--alerta)}
 footer{border-top:1px solid var(--linha);padding:22px 0;color:var(--suave);font:13px/1.6 var(--sans)}
 @media (prefers-reduced-motion:reduce){.gira{animation:none}}
 @media print{header,.selo,#entrada,.atalhos,.ver,footer{display:none}#mesa{display:block}#autosBox{display:none}.folha{border:0}}
@@ -208,7 +209,7 @@ footer{border-top:1px solid var(--linha);padding:22px 0;color:var(--suave);font:
           <details class="mais"><summary>Resumo completo do caso</summary><p class="resumo" id="resumo"></p><p class="modo" id="modo"></p></details>
           <details class="mais"><summary>Sobre este tipo de documento</summary><div id="doc"></div></details>
           <details class="mais" id="b-enq"><summary>Enquadramento jurídico <span class="geral">explicação</span></summary><dl class="ident" id="enq"></dl></details>
-          <details class="mais"><summary>Identificação automática (sem IA)</summary><p class="sub">Encontrado no próprio texto por regras.</p><dl class="ident" id="ident"></dl></details>
+          <details class="mais" open><summary>Identificação do caso</summary><p class="sub">Extraída pela IA e conferida automaticamente com o texto do documento.</p><dl class="ident" id="ident"></dl></details>
         </div>
       </div>
 
@@ -365,6 +366,16 @@ const EXEMPLO_IA = {
     { termo: "Deferimento parcial", explicacao: "Quando o juiz concede apenas parte do que foi pedido." },
     { termo: "Inviolabilidade do domicílio", explicacao: "Garantia constitucional de que ninguém entra na casa de alguém sem as hipóteses previstas na Constituição." }
   ],
+  identificacao: [
+    { campo: "Número do processo/procedimento", valor: "Pedido de Busca e Apreensão Criminal nº 0000000-00.2026.4.99.0000 (Inquérito Policial nº 0001/2026)", trecho: "Pedido de Busca e Apreensão Criminal nº 0000000-00.2026.4.99.0000" },
+    { campo: "Classe processual", valor: "Pedido de Busca e Apreensão Criminal", trecho: "Pedido de Busca e Apreensão Criminal" },
+    { campo: "Órgão / juízo", valor: "9ª Vara Federal Criminal da Seção Judiciária do Estado Exemplo", trecho: "JUSTIÇA FEDERAL — 9ª VARA FEDERAL CRIMINAL DA SEÇÃO JUDICIÁRIA DO ESTADO EXEMPLO" },
+    { campo: "Relator(a) ou juiz(a)", valor: "Juíza Federal Maria Exemplo", trecho: "Juíza Federal MARIA EXEMPLO" },
+    { campo: "Requerente", valor: "Polícia Federal", trecho: "Requerente: POLÍCIA FEDERAL" },
+    { campo: "Investigados", valor: "J. R. S. e Empresa Exemplo Comércio Ltda.", trecho: "Investigados: J. R. S. e EMPRESA EXEMPLO COMÉRCIO LTDA." },
+    { campo: "Data", valor: "1º de dezembro de 2026", trecho: "Cidade Exemplo, 1º de dezembro de 2026." },
+    { campo: "Normas citadas", valor: "CPP, art. 240, § 1º; CF, art. 5º, XI; CF, art. 109, IV; CPP, art. 243", trecho: "nos termos do art. 240, § 1º, do Código de Processo Penal" }
+  ],
   medidas: [
     { medida: "Busca e apreensão na empresa investigada", status: "autorizada", trecho: "autorizar a busca e apreensão no endereço da empresa investigada" },
     { medida: "Busca e apreensão na residência do investigado", status: "negada", trecho: "INDEFIRO a busca na residência do investigado" }
@@ -516,8 +527,7 @@ const NATUREZA = { pedido: ["PEDIDO", "Este documento é um pedido: ainda não �
 function mostrar(texto, ia, modoTxt){
   textoAtual = texto; atual = ia; $("#mesa").hidden = false; aba("geral");
   $("#autos").innerHTML = esc(texto);
-  const rg = regras(texto);
-  $("#ident").innerHTML = rg.length ? rg.map(([k, v, tr]) => `<dt>${esc(k)}</dt><dd>${esc(v)}${botaoVer(tr)}</dd>`).join("") : `<dt>Resultado</dt><dd>Nenhum padrão reconhecido neste texto.</dd>`;
+  REGRAS_DOC = regras(texto); // usadas só para conferir a identificação feita pela IA
   $("#qs").innerHTML = PERGUNTAS.map(([id, p], n) => `<button data-q="${id}">${n + 1}. ${esc(p)}</button>`).join("") + `<button data-q="todas">Abrir todas</button>`;
   $("#qs").querySelectorAll("button").forEach(b => b.onclick = () => abrir(b.dataset.q));
   $("#sugestoes").innerHTML = SUGESTOES.map(q => `<button type="button">${esc(q)}</button>`).join("");
@@ -528,6 +538,15 @@ function mostrar(texto, ia, modoTxt){
 }
 
 const ESPERA = '<p class="sub"><span class="gira" aria-hidden="true"></span>Analisando…</p>';
+let REGRAS_DOC = [];
+// confere um campo da IA com o que as regras acharam no texto; devolve aviso se divergir
+function divergencia(campo, valor){
+  const c = norm(campo), v = norm(valor), dig = t => String(t).replace(/\D/g, "");
+  const achar = rot => REGRAS_DOC.find(([k]) => norm(k).startsWith(rot));
+  if (/processo|procedimento|numero/.test(c)){ const r = achar("processo"); if (r && dig(r[1]) && !dig(valor).includes(dig(r[1]).slice(0, 4))) return r[1]; }
+  if (/relator|juiz/.test(c)){ const r = achar("relator"); if (r){ const sob = norm(r[1]).replace(/^min(istro|istra)?\.?\s*/, "").split(" ").pop(); if (sob && !v.includes(sob)) return r[1]; } }
+  return "";
+}
 const SEM_IA = '<p class="sub">Disponível depois da análise por inteligência artificial.</p>';
 function pintar(ia, modoTxt, carregando){
   const texto = textoAtual, temA = !!(ia && ia.respostas), temJ = !!(ia && ia.enquadramento);
@@ -554,6 +573,12 @@ function pintar(ia, modoTxt, carregando){
       <div class="cartao"><span class="rot-c">Base legal principal</span>${normas.length ? `<ul class="normas-c">${normas.map(n => `<li>${esc(n)}</li>`).join("")}</ul>` : `<span>${esc(resumoCurto(leiTxt) || (temJ ? "O documento não informa esse ponto." : "Aguardando os fundamentos…"))}</span>`}</div>
       <div class="cartao"><span class="rot-c">Próximo passo</span><span>${esc(resumoCurto(porIdP.proximos && porIdP.proximos.resposta) || "O documento não informa esse ponto.")}</span></div>`;
   } else $("#painel").innerHTML = carregando ? ESPERA : "";
+  // identificação do caso (IA) + conferência com o texto
+  const idf = (ia && ia.identificacao) || [];
+  $("#ident").innerHTML = idf.length ? idf.filter(x => x && x.campo && x.valor).map(x => {
+    const st = x.trecho ? confere(texto, x.trecho) : "na", div = divergencia(x.campo, x.valor), pg = st === "ok" ? paginaDe(x.trecho) : "";
+    return `<dt>${esc(x.campo)}</dt><dd>${esc(x.valor)}${st === "ok" ? botaoVer(x.trecho) : ""}${pg ? ` <span class="sub" style="margin:0">${pg}</span>` : ""}${div ? `<span class="aviso-div">⚠ Confira: o texto indica “${esc(div)}”.</span>` : ""}${st === "bad" ? '<span class="aviso-div">⚠ Trecho não localizado no documento.</span>' : ""}</dd>`;
+  }).join("") : (carregando ? `<dt>Situação</dt><dd>${ESPERA}</dd>` : `<dt>Situação</dt><dd class="sub">Disponível depois da análise por inteligência artificial.</dd>`);
   // documento (detalhe)
   if (d){
     const nat = NATUREZA[norm(d.natureza)] || NATUREZA[d.natureza] || null;

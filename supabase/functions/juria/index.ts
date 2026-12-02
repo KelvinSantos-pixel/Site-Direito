@@ -48,6 +48,7 @@ const ESQ_JUR = {
   enquadramento: obj({ tema_juridico: S, natureza_decisao: S, efeitos: S, competencia: S }),
   dispositivos: arr(obj({ norma: S, tipo: S, o_que_diz: S, papel_no_caso: S, trecho: S, citada_no_documento: B })),
   termos: arr(obj({ termo: S, explicacao: S })),
+  identificacao: arr(obj({ campo: S, valor: S, trecho: S })),
 };
 const ESQ_PERG = { resposta: S, trecho: S, fonte: S, base_legal: S };
 
@@ -90,7 +91,8 @@ ${PERGUNTAS.map(([id, p]) => `  - ${id}: ${p}`).join("\n")}`;
 const INSTR_JUR = `TAREFA (fundamentação jurídica):
 - "enquadramento": tema_juridico (questão central discutida); natureza_decisao (monocrática/colegiada; liminar/cautelar/mérito; se é pedido ainda não decidido); efeitos (a quem se aplica e o que muda, dizendo "em regra" quando depender do caso; deixe claro que medida investigativa não é condenação); competencia (por que esse órgão ou juízo atua, com dispositivo, se aplicável).
 - "dispositivos": as normas aplicáveis ao caso, até 12 — primeiro as citadas no documento (citada_no_documento=true, trecho literal), depois as pertinentes encontradas nos TRECHOS DE LEI (citada_no_documento=false, trecho vazio). norma na forma padrão ("CF, art. 5º, XI", "CPP, art. 240, § 1º"); tipo ("Constituição", "Lei", "Código", "Súmula", "Tema", "Outro"); o_que_diz = paráfrase FIEL do texto oficial fornecido (ou "conteúdo não verificado"); papel_no_caso = como a norma se relaciona com o caso.
-- "termos": até 8 termos jurídicos do documento, com explicação de 1 frase.`;
+- "termos": até 8 termos jurídicos do documento, com explicação de 1 frase.
+- "identificacao": ficha de identificação extraída do documento, só com os campos que existirem, nesta ordem: "Número do processo/procedimento", "Classe processual", "Órgão / juízo", "Relator(a) ou juiz(a)", "Autoridade que assinou", e cada parte com seu papel exato no documento ("Requerente", "Requerido", "Investigado", "Recorrente", "Recorrido", "Impetrante", "Paciente", "Denunciado"…), "Data", "Normas citadas" (lista separada por ponto e vírgula). valor copiado fielmente (sem CPF, endereço ou dados pessoais além do nome como consta); trecho literal de onde saiu.`;
 
 const instrPergunta = (q: string) => `TAREFA: responda à pergunta do usuário sobre este documento, usando o documento original como referência.
 - "resposta": 1 a 5 frases; se o documento não traz a informação, diga "O documento não informa esse ponto." e, se útil, explique o conceito em termos gerais deixando claro que é explicação geral.
