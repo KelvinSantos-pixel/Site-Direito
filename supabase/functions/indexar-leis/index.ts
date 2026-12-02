@@ -64,7 +64,8 @@ async function embeddings(chave: string, textos: string[]): Promise<number[][]> 
         body: JSON.stringify({ requests: textos.map((t) => ({ model: `models/${m}`, content: { parts: [{ text: t.slice(0, 8000) }] }, taskType: "RETRIEVAL_DOCUMENT", outputDimensionality: DIM })) }),
       });
       if (r.status === 404 || r.status === 400) { console.error("embedding", m, r.status, (await r.text()).slice(0, 200)); break; }
-      if (r.status === 429 || r.status === 503) { await r.body?.cancel(); await new Promise((ok) => setTimeout(ok, 15000)); continue; }
+      if (r.status === 429) { const motivo = (await r.text()).slice(0, 400); console.error("embedding", m, 429, motivo); throw new Error("cota de embedding esgotada: " + motivo); }
+      if (r.status === 503) { await r.body?.cancel(); await new Promise((ok) => setTimeout(ok, 15000)); continue; }
       if (!r.ok) throw new Error(`embedding ${m} ${r.status}: ${(await r.text()).slice(0, 300)}`);
       const d = await r.json();
       return d.embeddings.map((e: { values: number[] }) => e.values);
@@ -89,10 +90,19 @@ async function indexar(): Promise<Response> {
   const todos: Trecho[] = [];
   for (const [lei, L] of Object.entries(leis)) for (const [art, texto] of Object.entries(L.artigos)) todos.push(...dividir(lei, art, texto, L.url));
 
-  const resp = await db("leis_trechos?select=lei,ref&limit=100000");
-  if (!resp.ok) throw new Error("leitura da base: " + (await resp.text()).slice(0, 200));
-  const feitos = new Set<string>(((await resp.json()) as { lei: string; ref: string }[]).map((x) => x.lei + "|" + x.ref));
-  const faltando = todos.filter((t) => !feitos.has(t.lei + "|" + t.ref));
+  // a API devolve no máximo 1000 linhas por pedido: lê tudo em páginas, senão refaz (e paga) o que já existe
+  const chaveDe = (t: { lei: string; ref: string; texto: string }) => `${t.lei}|${t.ref}|${t.texto}`;
+  const feitos = new Set<string>();
+  for (let desde = 0; ;) {
+    const resp = await db(`leis_trechos?select=lei,ref,texto&order=lei,ref,texto&limit=1000&offset=${desde}`);
+    if (!resp.ok) throw new Error("leitura da base: " + (await resp.text()).slice(0, 200));
+    const pagina = (await resp.json()) as { lei: string; ref: string; texto: string }[];
+    if (!pagina.length) break;
+    for (const x of pagina) feitos.add(chaveDe(x));
+    desde += pagina.length;
+  }
+  // um mesmo artigo pode ter trechos de mesma referência e textos diferentes; iguais entram uma vez só
+  const faltando = [...new Map(todos.map((t) => [chaveDe(t), t])).values()].filter((t) => !feitos.has(chaveDe(t)));
   if (!faltando.length) return Response.json({ status: "já indexado", total: todos.length });
 
   let gravados = 0;
