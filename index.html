@@ -70,6 +70,12 @@ footer{border-top:1px solid var(--bd);padding:20px 0;color:var(--mut);font:13px/
 .az button{min-height:36px;min-width:36px}.chips .tag{padding:5px 12px;font-size:13px}
 .fact{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font:13px system-ui,sans-serif}.fact button.tag{background:var(--card);border-color:var(--gold);color:var(--tx);font-size:13px;padding:4px 10px}
 .help{font:13px/1.5 system-ui,sans-serif;color:var(--mut);margin:6px 0 0}
+ .vgrid{display:grid;grid-template-columns:repeat(auto-fill,160px);gap:14px;margin:6px 0 10px}
+.vbtn{height:160px;border-radius:14px;color:#fff;font:700 20px/1.2 system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:0;box-shadow:0 4px 14px rgba(0,0,0,.12);transition:transform .12s,filter .12s}
+.vbtn span{font-size:34px}.vbtn:hover{filter:brightness(1.08);transform:translateY(-2px)}.vbtn:disabled{opacity:.55;transform:none}
+.pfoto{width:auto;max-width:100%;height:280px;object-fit:cover;object-position:50% 25%;display:block}
+.v-favor{background:#1e7d43}.v-contra{background:#b3261e}.v-neutro{background:var(--navy2)}
+@media (max-width:380px){.vgrid{grid-template-columns:1fr 1fr}.vbtn{height:140px}}
 @media (max-width:600px){h1{font-size:23px}.hero{padding:20px}}
 </style>
 <style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style></head>
@@ -240,11 +246,15 @@ async function tally(id){
 }
 function poll(x){
   setTimeout(()=>drawPoll(x),0);
-  return `<a href="#/consultas">← Votação</a><h1>${esc(x.pergunta)}</h1><span class="tag g">${esc(x.aberta)}</span>${x.imagem?`<img class="cover" onerror="this.remove()" src="${esc(x.imagem)}" alt="" style="margin-top:12px">`:""}
+  return `<a href="#/consultas">← Votação</a><h1>${esc(x.pergunta)}</h1><span class="tag g">${esc(x.aberta)}</span>${x.imagem?`<img class="cover pfoto" onerror="this.remove()" src="${esc(x.imagem)}" alt="Foto de ${esc(x.pergunta.split(":")[0].replace(/ no STF$/,""))}" style="margin-top:12px">`:""}
+<h2>Sua resposta</h2><div id="pv"></div>${LOCAL&&!STATIC&&!SB(x)?`<p><button class='ghost' onclick='rz()'>Zerar votos (teste)</button></p>`:""}<div id="pr"></div>
 <div class="note"><b>Aviso:</b> consulta pública de caráter acadêmico, sem efeito jurídico. Não é votação oficial do STF ou do Senado e não representa necessariamente a opinião da população brasileira. Não se confunde com os votos reais dos ministros.</div>
-${paras(x.contexto)}${x.fonte?`<h2>Fontes</h2>${paras(x.fonte)}`:""}<h2>Sua resposta</h2><div id="pv"></div>${LOCAL&&!STATIC&&!SB(x)?`<p><button class='ghost' onclick='rz()'>Zerar votos (teste)</button></p>`:""}<div id="pr"></div>
+<h2>Contexto</h2>${paras(x.contexto)}${x.fonte?`<h2>Fontes</h2>${paras(x.fonte)}`:""}
 <p class="mut">${SB(x)?"Metodologia: um voto por aparelho e por consulta, guardado num banco de votos central com um identificador anônimo do aparelho, sem nome ou e-mail. O placar é atualizado a cada poucos segundos e é o mesmo da página de votação ao vivo. Isso reduz votos repetidos, mas não garante uma pessoa por voto.":""}</p><p class="mut" ${SB(x)?"hidden":""}>Metodologia: cada conta do Claude pode responder uma vez por consulta. Isso reduz votos repetidos, mas não garante uma pessoa por voto. Os resultados refletem apenas quem participou. A resposta é guardada com um identificador anônimo, sem nome ou e-mail.</p>`;
 }
+const VCOR=o=>{const n=norm(o);return /contra|nao\b|^nao/.test(n)?"contra":/favor|^sim/.test(n)?"favor":"neutro"};
+const VHEX={favor:"#1e7d43",contra:"#b3261e",neutro:"var(--gold)"};
+const vbtns=opts=>`<div class="vgrid" role="group" aria-label="Escolha sua resposta">${opts.map((o,i)=>`<button class="vbtn v-${VCOR(o)}" data-o="${i}"><span aria-hidden="true">${VCOR(o)==="favor"?"✔":VCOR(o)==="contra"?"✖":"•"}</span>${esc(o)}</button>`).join("")}</div>`;
 const SB=x=>{const [api,key,pre]=String(x.banco||"").split("|").map(v=>v.trim());return api&&key?{api,key,pre:pre||""}:null};
 const SBOP=o=>{const n=norm(o);return n.includes("contra")?"contra":n.includes("favor")?"favor":n};
 async function sbRpc(b,fn,args){const c=new AbortController(),t=setTimeout(()=>c.abort(),10000);try{const r=await fetch(b.api+"/rest/v1/rpc/"+b.pre+fn,{method:"POST",headers:{apikey:b.key,"Content-Type":"application/json"},body:JSON.stringify(args||{}),signal:c.signal});if(!r.ok)throw new Error("HTTP "+r.status);return await r.json()}finally{clearTimeout(t)}}
@@ -258,7 +268,7 @@ async function drawPollSB(x,b){
   const c={};if(pl)opts.forEach(o=>c[o]=+pl[SBOP(o)]||0);
   if(mine)pv.innerHTML=`<p>✔ Resposta registrada neste aparelho: <b>${esc(mine)}</b>. Obrigado por participar.</p>`;
   else if(x.aberta!=="aberta")pv.innerHTML='<p class="mut">Esta consulta não está aberta para respostas.</p>';
-  else if(!pv.querySelector("[data-o]"))pv.innerHTML=opts.map((o,i)=>`<button class="opt" data-o="${i}">${esc(o)}</button>`).join("");
+  else if(!pv.querySelector("[data-o]"))pv.innerHTML=vbtns(opts);
   pv.querySelectorAll("[data-o]").forEach(bt=>bt.onclick=async()=>{const o=opts[bt.dataset.o];if(!confirm("Confirmar sua resposta: "+o+"?\nSó é possível responder uma vez por aparelho."))return;
     pv.querySelectorAll("[data-o]").forEach(z=>z.disabled=true);
     try{const r=await sbRpc(b,"votar",{p_opcao:SBOP(o),p_aparelho:aparelho()});try{localStorage.setItem(kv,o)}catch(e){}
@@ -266,7 +276,7 @@ async function drawPollSB(x,b){
     catch(e){alert("Não foi possível registrar a resposta. Confira a internet e tente de novo.");pv.querySelectorAll("[data-o]").forEach(z=>z.disabled=false)}});
   const show=ADM||x.resultados==="imediato"||x.aberta==="encerrada";
   if(!pl)pr.innerHTML='<p class="mut">Sem conexão com o banco de votos agora. Tentando de novo…</p>';
-  else if(show){const tot=+pl.total||0;pr.innerHTML=`<h2>Resultados <span class="tag g" style="vertical-align:middle">ao vivo</span></h2><p class="mut">Respostas válidas: ${tot}</p>`+opts.map(o=>{const n=c[o]||0,q=tot?Math.round(n*1000/tot)/10:0;return `<div style="margin:10px 0"><div class="row"><span>${esc(o)}</span><span class="mut" style="margin-left:auto">${n} (${q.toLocaleString("pt-BR")}%)</span></div><div class="bar"><i style="width:${q}%"></i></div></div>`}).join("")}
+  else if(show){const tot=+pl.total||0;pr.innerHTML=`<h2>Resultados <span class="tag g" style="vertical-align:middle">ao vivo</span></h2><p class="mut">Respostas válidas: ${tot}</p>`+opts.map(o=>{const n=c[o]||0,q=tot?Math.round(n*1000/tot)/10:0;return `<div style="margin:10px 0"><div class="row"><span>${esc(o)}</span><span class="mut" style="margin-left:auto">${n} (${q.toLocaleString("pt-BR")}%)</span></div><div class="bar"><i style="width:${q}%;background:${VHEX[VCOR(o)]}"></i></div></div>`}).join("")}
   else pr.innerHTML='<p class="mut">Os resultados serão exibidos após o encerramento.</p>';
   sbTimer=setTimeout(()=>{if(location.hash===here&&$("#pv"))drawPollSB(x,b)},5000);
 }
@@ -279,7 +289,7 @@ async function drawPoll(x){
   else if(!DB||!UID)pv.innerHTML='<p class="mut">Para votar, é preciso estar conectada(o) ao Claude. Resultados aparecem quando disponíveis.</p>';
   else if(mine!=null)pv.innerHTML=`<p>✔ Resposta registrada: <b>${esc(mine)}</b>. Obrigado por participar.</p>`;
   else if(x.aberta!=="aberta")pv.innerHTML='<p class="mut">Esta consulta não está aberta para respostas.</p>';
-  else pv.innerHTML=opts.map((o,i)=>`<button class="opt" data-o="${i}">${esc(o)}</button>`).join("");
+  else pv.innerHTML=vbtns(opts);
   pv.querySelectorAll("[data-o]").forEach(b=>b.onclick=async()=>{
     const v=opts[b.dataset.o];b.disabled=true;
     try{const r=DB.collection("votes").doc(UID),s=await r.get(),cur=s.exists?s.data():{};if(cur[x.id]!=null)return drawPoll(x);await r.set({...cur,[x.id]:v});drawPoll(x)}catch(e){alert("Não foi possível registrar a resposta.");b.disabled=false}
