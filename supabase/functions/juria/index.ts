@@ -8,7 +8,7 @@
 //   { texto, pergunta, modo }           -> pergunta livre sobre o documento (com RAG)
 //   modo: "simples" | "detalhado" | "investigacao"   ·   normas: [{ref, texto}] (textos oficiais já citados, opcional)
 //
-// Segredos: GEMINI_API_KEY (sem faturamento) · opcionais: GEMINI_MODEL, ALLOWED_ORIGINS. A base de leis fica em public.leis_trechos.
+// Segredos: GEMINI_API_KEY (pode gerar cobrança) · opcionais: GEMINI_MODEL, ALLOWED_ORIGINS, LIMITE_DIA. A base de leis fica em public.leis_trechos.
 
 const MODELOS_PADRAO = ["gemini-3.5-flash-lite", "gemini-3.5-flash"];
 const MODELOS_EMB = ["gemini-embedding-001", "text-embedding-004"];
@@ -117,6 +117,21 @@ function json(body: unknown, status: number, h: Record<string, string>) {
   return new Response(JSON.stringify(body), { status, headers: { ...h, "Content-Type": "application/json; charset=utf-8" } });
 }
 
+// ---------- Limite diário (a chave do Gemini pode gerar cobrança) ----------
+// Cada pedido gasta 1 unidade; uma análise completa são 2. Padrão: 60 = 30 análises por dia (horário de Brasília).
+// Se o contador não responder, o pedido é recusado.
+async function dentroDoLimite(): Promise<boolean> {
+  const url = Deno.env.get("SUPABASE_URL"), srv = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  const limite = Number(Deno.env.get("LIMITE_DIA") ?? 60);
+  const r = await fetch(`${url}/rest/v1/rpc/juria_consumir`, {
+    method: "POST",
+    headers: { apikey: srv!, Authorization: `Bearer ${srv}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ limite }),
+  });
+  if (!r.ok) { console.error("juria_consumir", r.status); return false; }
+  return (await r.json()) === true;
+}
+
 // ---------- RAG: busca na base oficial de leis ----------
 type Fonte = { ref: string; lei: string; art: string; texto: string; url: string };
 async function buscarLeis(chave: string, consulta: string): Promise<Fonte[]> {
@@ -174,6 +189,8 @@ Deno.serve(async (req) => {
   if (texto.length > MAX_CHARS) return json({ erro: "longo", mensagem: "Documento muito longo (mais de 150 mil caracteres). Envie as partes principais." }, 413, h);
   if (pergunta.length > MAX_PERGUNTA) return json({ erro: "pergunta", mensagem: "Pergunta muito longa (máximo de 500 caracteres)." }, 400, h);
 
+  if (!(await dentroDoLimite())) return json({ erro: "limite_dia", mensagem: "O limite diário de análises deste site foi atingido. Tente amanhã." }, 429, h);
+
   // consulta para o RAG: a fundamentação (após "Decido"/"fundamentação"), sem cabeçalhos de órgão
   const semCab = texto.replace(/\[P[áa]gina \d+\]/gi, " ").replace(/^.*(PODER JUDICI[ÁA]RIO|JUSTI[ÇC]A FEDERAL|SUPREMO TRIBUNAL FEDERAL|MINIST[ÉE]RIO P[ÚU]BLICO).*$/gim, " ");
   const k = semCab.search(/\b(decido|fundamenta[çc][ãa]o|é o relat[óo]rio|voto)\b/i);
@@ -205,7 +222,7 @@ Deno.serve(async (req) => {
       console.error("modelo indisponível:", m, r.status);
       await r.body?.cancel();
     }
-    if (r.status === 429) return json({ erro: "limite", mensagem: "Limite do serviço gratuito atingido. Tente mais tarde." }, 429, h);
+    if (r.status === 429) return json({ erro: "limite", mensagem: "Limite do serviço de IA atingido. Tente mais tarde." }, 429, h);
     if (r.status === 503) return json({ erro: "ocupado", mensagem: "A IA do Google está sobrecarregada neste momento. Tente de novo em 1 minuto." }, 503, h);
     if (!r.ok) { console.error("gemini", r.status, (await r.text()).slice(0, 500)); return json({ erro: "ia", mensagem: "A IA não respondeu agora. Tente de novo em instantes." }, 502, h); }
     const dados = await r.json();
