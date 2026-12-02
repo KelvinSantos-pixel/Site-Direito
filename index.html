@@ -49,7 +49,7 @@ h2{font:600 21px/1.25 var(--serif);margin:0 0 4px;color:var(--tinta2)}
 .gira{display:inline-block;width:13px;height:13px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:g .9s linear infinite;vertical-align:-2px;margin-right:6px}
 @keyframes g{to{transform:rotate(360deg)}}
 /* mesa: autos + ficha */
-#mesa{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:22px;margin-top:22px;align-items:start}
+#mesa{display:block;margin-top:22px;max-width:980px}
 [hidden]{display:none!important}
 @media (max-width:900px){#mesa{grid-template-columns:1fr}}
 #autosBox{position:sticky;top:14px;max-height:calc(100dvh - 28px);display:flex;flex-direction:column}
@@ -152,6 +152,14 @@ details.mais summary{cursor:pointer;padding:11px 2px;font:600 15px var(--sans);c
 details.mais summary::-webkit-details-marker{display:none}details.mais summary::before{content:"▸ ";color:var(--ouro)}details.mais[open] summary::before{content:"▾ "}
 details.mais>*:not(summary){margin-bottom:12px}
 .aviso-div{display:block;margin-top:4px;font:600 12.5px var(--sans);color:var(--alerta)}
+.barra-doc{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+#gaveta{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--folha);border-left:1px solid var(--linha);box-shadow:-8px 0 30px rgba(0,0,0,.18);z-index:50;display:flex;flex-direction:column}
+#gaveta[hidden]{display:none!important}
+.gaveta-cab{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--linha);font:15px var(--sans)}
+.gaveta-cab button{margin-left:auto}.gaveta-cab .sub a{color:var(--ourot)}
+#gaveta #autos{flex:1;overflow:auto;padding:14px 18px;max-height:none;border-top:0;white-space:pre-wrap;font:15.5px/1.7 var(--serif)}
+@media (min-width:1200px){body.com-gaveta main{padding-right:560px}}
+.limites{margin:12px 0 0;font:13px/1.5 var(--sans);color:var(--suave);border-left:3px solid var(--linha);padding-left:10px}
 footer{border-top:1px solid var(--linha);padding:22px 0;color:var(--suave);font:13px/1.6 var(--sans)}
 @media (prefers-reduced-motion:reduce){.gira{animation:none}}
 @media print{header,.selo,#entrada,.atalhos,.ver,footer{display:none}#mesa{display:block}#autosBox{display:none}.folha{border:0}}
@@ -173,7 +181,7 @@ footer{border-top:1px solid var(--linha);padding:22px 0;color:var(--suave);font:
     <div class="acoes">
       <button id="go" class="btn">Analisar o documento</button>
       <label class="btn sec arquivo">Enviar PDF<input type="file" id="pdf" accept="application/pdf,.pdf,.txt,text/plain"></label>
-      <button id="ex" class="btn sec">Ver um exemplo</button>
+      <button id="ex" class="btn sec">Analisar uma decisão real (ADI 8.050)</button>
       <button id="clr" class="btn sec">Limpar</button>
       <span id="cnt" class="conta">0 caracteres</span>
     </div>
@@ -183,15 +191,13 @@ footer{border-top:1px solid var(--linha);padding:22px 0;color:var(--suave);font:
       <label><input type="radio" name="modo" value="investigacao"> investigação</label>
       <span class="sub" id="modo-ajuda" style="margin:0">Linguagem técnica e objetiva, com dispositivos legais.</span>
     </div>
+    <p class="limites"><strong>O que a JurIA ainda não faz:</strong> ler PDF escaneado (imagem), abrir links de processos, pesquisar jurisprudência do STF/STJ. Base de leis oficial: Constituição (com ADCT), CPP, Lei 9.868/1999 e Lei 9.882/1999 — normas fora dela aparecem marcadas.</p>
     <div id="msg" role="status" aria-live="polite"></div>
   </section>
 
   <div id="mesa" hidden>
-    <section id="autosBox" class="folha" aria-labelledby="t-autos">
-      <h2 id="t-autos">Autos</h2>
-      <p class="sub">O texto que você colou. “Ver no texto” marca aqui o trecho que fundamenta cada resposta.</p>
-      <div id="autos" tabindex="0" aria-label="Texto da decisão"></div>
-    </section>
+    <div class="barra-doc"><button class="btn sec" id="abre-doc">Ver documento original</button><span class="sub" style="margin:0">Cada resposta tem “Ver no texto”: o documento abre ao lado com o trecho marcado.</span></div>
+    
 
     <section class="folha" aria-label="Análise do documento">
       <div class="abas" role="tablist" aria-label="Partes da análise">
@@ -241,6 +247,10 @@ footer{border-top:1px solid var(--linha);padding:22px 0;color:var(--suave);font:
     </section>
   </div>
 </main>
+<aside id="gaveta" hidden aria-label="Documento original">
+  <div class="gaveta-cab"><strong>Documento original</strong><span class="sub" id="gaveta-info" style="margin:0"></span><button class="btn sec" id="fecha-doc" aria-label="Fechar o documento">Fechar</button></div>
+  <div id="autos" tabindex="0"></div>
+</aside>
 <footer><div class="wrap">JurIA — Entenda a Decisão é um protótipo acadêmico, sem vínculo com o STF, a Polícia Federal ou qualquer órgão. É ferramenta de apoio ao estudo e não substitui a leitura do documento nem orientação jurídica. As respostas da inteligência artificial podem conter erros: por isso cada uma indica a fonte (documento, lei ou interpretação) e o trecho, que a página confere no texto. O documento não é guardado por nós; ele é enviado ao Google Gemini apenas para gerar a análise. Não envie documentos sob sigilo.</div></footer>
 
 <script>
@@ -289,106 +299,28 @@ function regras(t){
 
 /* ===== Conferência do trecho ===== */
 function confere(texto, trecho){
-  const tr = norm(trecho).replace(/^…|…$/g,"").trim(); if (!tr) return "na";
-  const tx = norm(texto); if (tx.includes(tr)) return "ok";
-  const pedaco = tr.slice(0, 80); return pedaco.length > 30 && tx.includes(pedaco) ? "ok" : "bad";
+  const segs = segmentos(trecho).map(norm).filter(Boolean); if (!segs.length) return "na";
+  const tx = norm(texto);
+  // cada pedaço precisa existir no documento (inteiro, ou ao menos os primeiros 80 caracteres dele)
+  return segs.every(sg => tx.includes(sg) || (sg.length > 30 && tx.includes(sg.slice(0, 80)))) ? "ok" : "bad";
 }
 
 /* ===== Exemplo pronto (fictício, para demonstração e pitch) ===== */
-const EXEMPLO = `[EXEMPLO FICTÍCIO PARA DEMONSTRAÇÃO — não é um documento real]
-[Página 1]
-PODER JUDICIÁRIO
-JUSTIÇA FEDERAL — 9ª VARA FEDERAL CRIMINAL DA SEÇÃO JUDICIÁRIA DO ESTADO EXEMPLO
-Pedido de Busca e Apreensão Criminal nº 0000000-00.2026.4.99.0000
-Requerente: POLÍCIA FEDERAL
-Investigados: J. R. S. e EMPRESA EXEMPLO COMÉRCIO LTDA.
-
-DECISÃO
-Trata-se de representação formulada pela autoridade policial da Polícia Federal, no âmbito do Inquérito Policial nº 0001/2026, pela expedição de mandados de busca e apreensão nos endereços vinculados ao investigado J. R. S. e à empresa EMPRESA EXEMPLO COMÉRCIO LTDA.
-Segundo a representação, a investigação teve início a partir de comunicação da Controladoria-Geral da União, que identificou indícios de fraude em licitações de merenda escolar custeadas com recursos federais do Programa Nacional de Alimentação Escolar.
-[Página 2]
-A autoridade policial relata que a empresa investigada venceu três pregões com propostas de valores praticamente idênticos aos de outras duas empresas que teriam o mesmo sócio oculto, o que indicaria possível combinação de preços.
-O Ministério Público Federal manifestou-se favoravelmente ao pedido.
-É o relatório. Decido.
-A busca domiciliar exige fundadas razões, nos termos do art. 240, § 1º, do Código de Processo Penal, e ordem judicial fundamentada, em respeito à inviolabilidade do domicílio prevista no art. 5º, inciso XI, da Constituição Federal.
-No caso, os documentos apresentados indicam a possível prática de crimes em licitações envolvendo recursos federais, o que justifica a atuação da Polícia Federal e a competência da Justiça Federal (art. 109, inciso IV, da Constituição Federal).
-[Página 3]
-Há fundadas razões para supor que no endereço da empresa existam documentos, mídias e equipamentos relacionados aos fatos investigados.
-Ante o exposto, DEFIRO PARCIALMENTE o pedido para autorizar a busca e apreensão no endereço da empresa investigada, devendo o mandado observar os requisitos do art. 243 do Código de Processo Penal. INDEFIRO a busca na residência do investigado, por ausência de elementos específicos que a justifiquem neste momento.
-A medida não implica juízo de culpa, que somente poderá ser formado após o devido processo legal.
-Cumprida a diligência, os autos deverão retornar à autoridade policial para prosseguimento das investigações.
-Cidade Exemplo, 1º de dezembro de 2026.
-Juíza Federal MARIA EXEMPLO`;
-
-const EXEMPLO_IA = {
-  documento: { tipo: "Decisão interlocutória", orgao: "Justiça Federal — 9ª Vara Federal Criminal da Seção Judiciária do Estado Exemplo", autoridade: "Juíza Federal Maria Exemplo", natureza: "decisão", explicacao: "É uma decisão tomada durante a investigação, respondendo a um pedido (representação) da Polícia Federal. Não é sentença nem condenação: apenas autoriza parte das medidas pedidas." },
-  resumo: "A Polícia Federal pediu à Justiça autorização para fazer buscas na empresa e na casa de um investigado, suspeitos de fraudar licitações de merenda escolar pagas com dinheiro federal. A juíza autorizou a busca só na empresa e negou a busca na residência, por falta de elementos específicos. Ela deixou claro que a medida não significa que alguém seja culpado.",
-  precisa_entender: "A Polícia Federal investiga possível fraude em licitações de merenda escolar com dinheiro federal. Ela pediu buscas em dois lugares, e a juíza autorizou apenas uma, na empresa. Busca e apreensão é um meio de reunir provas, não uma condenação. A investigação continua, e só depois de um processo é que se pode falar em culpa.",
-  respostas: [
-    { id: "aconteceu", resposta: "A Polícia Federal pediu autorização judicial para buscar e apreender materiais em endereços ligados a um investigado e a uma empresa. A juíza autorizou a busca na empresa e negou a busca na residência.", trecho: "DEFIRO PARCIALMENTE o pedido para autorizar a busca e apreensão no endereço da empresa investigada", fonte: "documento" },
-    { id: "orgao", resposta: "Porque os fatos envolvem recursos federais do Programa Nacional de Alimentação Escolar, o que, segundo a decisão, justifica a atuação da Polícia Federal e a competência da Justiça Federal.", trecho: "o que justifica a atuação da Polícia Federal e a competência da Justiça Federal", fonte: "documento" },
-    { id: "motivacao", resposta: "Uma comunicação da Controladoria-Geral da União apontou indícios de fraude em licitações de merenda escolar.", trecho: "a investigação teve início a partir de comunicação da Controladoria-Geral da União", fonte: "documento" },
-    { id: "objetivo", resposta: "Localizar documentos, mídias e equipamentos relacionados aos fatos investigados.", trecho: "existam documentos, mídias e equipamentos relacionados aos fatos investigados", fonte: "documento" },
-    { id: "envolvidos", resposta: "Polícia Federal (requerente), o investigado J. R. S., a empresa Empresa Exemplo Comércio Ltda., o Ministério Público Federal (que concordou com o pedido) e a Controladoria-Geral da União (que comunicou os indícios).", trecho: "Investigados: J. R. S. e EMPRESA EXEMPLO COMÉRCIO LTDA.", fonte: "documento" },
-    { id: "objeto", resposta: "Possível fraude em licitações de merenda escolar, com indício de combinação de preços entre empresas que teriam o mesmo sócio oculto.", trecho: "o que indicaria possível combinação de preços", fonte: "documento" },
-    { id: "lei", resposta: "CPP, art. 240, § 1º (busca exige fundadas razões); CF, art. 5º, XI (inviolabilidade do domicílio); CF, art. 109, IV (competência da Justiça Federal); CPP, art. 243 (requisitos do mandado).", trecho: "nos termos do art. 240, § 1º, do Código de Processo Penal", fonte: "lei" },
-    { id: "porque", resposta: "A juíza entendeu que havia fundadas razões quanto à empresa, mas não havia elementos específicos que justificassem a busca na residência.", trecho: "INDEFIRO a busca na residência do investigado, por ausência de elementos específicos que a justifiquem neste momento", fonte: "documento" },
-    { id: "tema", resposta: "Requisitos da busca e apreensão como medida de investigação: fundadas razões, decisão fundamentada e proteção do domicílio.", trecho: "A busca domiciliar exige fundadas razões", fonte: "interpretacao" },
-    { id: "entendimento", resposta: "A busca é cabível apenas onde há fundadas razões; por isso o pedido foi deferido em parte. A medida não implica juízo de culpa.", trecho: "A medida não implica juízo de culpa, que somente poderá ser formado após o devido processo legal.", fonte: "documento" },
-    { id: "proximos", resposta: "Cumprida a busca na empresa, o inquérito volta à Polícia Federal para continuar a investigação.", trecho: "os autos deverão retornar à autoridade policial para prosseguimento das investigações", fonte: "documento" },
-    { id: "conclusao", resposta: "Há uma investigação em andamento sobre possível fraude com dinheiro federal. A Justiça autorizou só parte das buscas pedidas. Ninguém foi condenado.", trecho: "", fonte: "interpretacao" }
-  ],
-  caminho: [
-    { etapa: "Fato", descricao: "A CGU identificou indícios de fraude em licitações de merenda escolar pagas com recursos federais.", trecho: "identificou indícios de fraude em licitações de merenda escolar" },
-    { etapa: "Atuação do órgão", descricao: "A Polícia Federal instaurou inquérito e apontou possível combinação de preços entre empresas.", trecho: "venceu três pregões com propostas de valores praticamente idênticos" },
-    { etapa: "Pedido", descricao: "A Polícia Federal pediu buscas na empresa e na residência do investigado; o MPF concordou.", trecho: "O Ministério Público Federal manifestou-se favoravelmente ao pedido." },
-    { etapa: "Fundamento legal", descricao: "Busca exige fundadas razões (CPP, art. 240, § 1º) e respeito ao domicílio (CF, art. 5º, XI).", trecho: "A busca domiciliar exige fundadas razões" },
-    { etapa: "Decisão", descricao: "Deferida em parte: busca autorizada na empresa e negada na residência.", trecho: "DEFIRO PARCIALMENTE o pedido" },
-    { etapa: "Próximos passos", descricao: "Após a diligência, o inquérito retorna à Polícia Federal.", trecho: "Cumprida a diligência, os autos deverão retornar à autoridade policial" }
-  ],
-  enquadramento: {
-    tema_juridico: "Busca e apreensão na fase de investigação e seus requisitos: fundadas razões, ordem judicial fundamentada e proteção constitucional do domicílio.",
-    natureza_decisao: "Decisão monocrática da juíza, tomada no curso do inquérito, sobre pedido da Polícia Federal; não é decisão de mérito.",
-    efeitos: "Autoriza a diligência apenas no endereço da empresa. Medida investigativa não é condenação nem prova definitiva de culpa.",
-    competencia: "Justiça Federal, por envolver recursos federais (CF, art. 109, IV), conforme a própria decisão."
-  },
-  dispositivos: [
-    { norma: "CPP, art. 240, § 1º", tipo: "Código", o_que_diz: "A busca domiciliar será feita quando fundadas razões a autorizarem, para fins como apreender coisas obtidas por meios criminosos, instrumentos de crime e objetos necessários à prova.", papel_no_caso: "Fundamento central: a juíza só autorizou a busca onde viu fundadas razões.", trecho: "nos termos do art. 240, § 1º, do Código de Processo Penal", citada_no_documento: true },
-    { norma: "CF, art. 5º, XI", tipo: "Constituição", o_que_diz: "A casa é asilo inviolável; ninguém pode entrar sem consentimento, salvo em flagrante delito, desastre, para prestar socorro ou, durante o dia, por determinação judicial.", papel_no_caso: "Explica por que a busca depende de ordem judicial fundamentada.", trecho: "inviolabilidade do domicílio prevista no art. 5º, inciso XI, da Constituição Federal", citada_no_documento: true },
-    { norma: "CF, art. 109, IV", tipo: "Constituição", o_que_diz: "Compete aos juízes federais julgar crimes praticados em detrimento de bens, serviços ou interesse da União, de suas autarquias ou empresas públicas.", papel_no_caso: "Justifica a competência da Justiça Federal e a atuação da Polícia Federal.", trecho: "competência da Justiça Federal (art. 109, inciso IV, da Constituição Federal)", citada_no_documento: true },
-    { norma: "CPP, art. 243", tipo: "Código", o_que_diz: "O mandado de busca deve indicar o local e o morador, os motivos e fins da diligência e ser assinado pela autoridade que o expedir.", papel_no_caso: "Requisitos que o mandado da busca autorizada deve cumprir.", trecho: "devendo o mandado observar os requisitos do art. 243 do Código de Processo Penal", citada_no_documento: true }
-  ],
-  termos: [
-    { termo: "Representação policial", explicacao: "Pedido formal da autoridade policial ao juiz para autorizar uma medida, como busca e apreensão." },
-    { termo: "Inquérito policial", explicacao: "Investigação conduzida pela polícia para apurar fatos e reunir provas; não é processo nem condenação." },
-    { termo: "Busca e apreensão", explicacao: "Medida que autoriza procurar e recolher objetos e documentos úteis à investigação." },
-    { termo: "Fundadas razões", explicacao: "Elementos concretos que tornam razoável supor que a busca encontrará algo relevante." },
-    { termo: "Deferimento parcial", explicacao: "Quando o juiz concede apenas parte do que foi pedido." },
-    { termo: "Inviolabilidade do domicílio", explicacao: "Garantia constitucional de que ninguém entra na casa de alguém sem as hipóteses previstas na Constituição." }
-  ],
-  identificacao: [
-    { campo: "Número do processo/procedimento", valor: "Pedido de Busca e Apreensão Criminal nº 0000000-00.2026.4.99.0000 (Inquérito Policial nº 0001/2026)", trecho: "Pedido de Busca e Apreensão Criminal nº 0000000-00.2026.4.99.0000" },
-    { campo: "Classe processual", valor: "Pedido de Busca e Apreensão Criminal", trecho: "Pedido de Busca e Apreensão Criminal" },
-    { campo: "Órgão / juízo", valor: "9ª Vara Federal Criminal da Seção Judiciária do Estado Exemplo", trecho: "JUSTIÇA FEDERAL — 9ª VARA FEDERAL CRIMINAL DA SEÇÃO JUDICIÁRIA DO ESTADO EXEMPLO" },
-    { campo: "Relator(a) ou juiz(a)", valor: "Juíza Federal Maria Exemplo", trecho: "Juíza Federal MARIA EXEMPLO" },
-    { campo: "Requerente", valor: "Polícia Federal", trecho: "Requerente: POLÍCIA FEDERAL" },
-    { campo: "Investigados", valor: "J. R. S. e Empresa Exemplo Comércio Ltda.", trecho: "Investigados: J. R. S. e EMPRESA EXEMPLO COMÉRCIO LTDA." },
-    { campo: "Data", valor: "1º de dezembro de 2026", trecho: "Cidade Exemplo, 1º de dezembro de 2026." },
-    { campo: "Normas citadas", valor: "CPP, art. 240, § 1º; CF, art. 5º, XI; CF, art. 109, IV; CPP, art. 243", trecho: "nos termos do art. 240, § 1º, do Código de Processo Penal" }
-  ],
-  medidas: [
-    { medida: "Busca e apreensão na empresa investigada", status: "autorizada", trecho: "autorizar a busca e apreensão no endereço da empresa investigada" },
-    { medida: "Busca e apreensão na residência do investigado", status: "negada", trecho: "INDEFIRO a busca na residência do investigado" }
-  ],
-  consultadas: []
-};
+const EXEMPLO_REAL = { arquivo: "exemplos/adi-8050-mc.txt", titulo: "ADI 8.050 MC/DF — Rel. Min. Cristiano Zanin — decisão de 30/11/2026", fonte: "https://portal.stf.jus.br/processos/detalhe.asp?incidente=7755427" };
 
 /* ===== Tela ===== */
-let atual = null, textoAtual = "";
+let atual = null, textoAtual = "", ORIGEM = "";
 const txt = $("#txt");
-txt.addEventListener("input", () => { $("#cnt").textContent = txt.value.length.toLocaleString("pt-BR") + " caracteres"; });
-$("#clr").onclick = () => { txt.value = ""; txt.dispatchEvent(new Event("input")); $("#mesa").hidden = true; msg(""); txt.focus(); };
-$("#ex").onclick = async () => { await carregaLeis(); txt.value = EXEMPLO; txt.dispatchEvent(new Event("input")); mostrar(EXEMPLO, EXEMPLO_IA, "Exemplo fictício, com respostas prontas, para mostrar como a análise fica."); };
+txt.addEventListener("input", e => { if (e.isTrusted) ORIGEM = ""; $("#cnt").textContent = txt.value.length.toLocaleString("pt-BR") + " caracteres"; });
+$("#abre-doc").onclick = () => { $("#autos").innerHTML = esc(textoAtual); abreDoc(); $("#autos").scrollTop = 0; };
+$("#fecha-doc").onclick = fechaDoc;
+$("#clr").onclick = () => { ORIGEM = ""; fechaDoc(); txt.value = ""; txt.dispatchEvent(new Event("input")); $("#mesa").hidden = true; msg(""); txt.focus(); };
+$("#ex").onclick = async () => {
+  try{ const r = await fetch(EXEMPLO_REAL.arquivo); if (!r.ok) throw new Error("arquivo não encontrado"); txt.value = await r.text(); txt.dispatchEvent(new Event("input")); }
+  catch(e){ return msg("Não foi possível carregar a decisão de exemplo: " + esc(e.message), "erro"); }
+  ORIGEM = `Decisão real e pública do STF: ${EXEMPLO_REAL.titulo}. <a href="${EXEMPLO_REAL.fonte}" target="_blank" rel="noopener">Ver no portal do STF ↗</a>`;
+  entender();
+};
 $("#go").onclick = entender;
 function msg(t, cls){ $("#msg").innerHTML = t ? `<div class="msg ${cls||"info"}">${t}</div>` : ""; }
 
@@ -396,7 +328,6 @@ async function entender(){
   const t = txt.value.trim();
   if (t.length < 300) return msg("Cole o texto completo do documento, com pelo menos alguns parágrafos.", "erro");
   if (t.length > 150000) return msg("O documento passa de 150 mil caracteres. Envie as partes principais.", "erro");
-  if (t === EXEMPLO.trim()) return mostrar(EXEMPLO, EXEMPLO_IA, "Exemplo fictício com respostas prontas (mostra o formato da análise).");
   mostrar(t, null, "");
   if (!CONFIG.api){ msg("A inteligência artificial não está ligada neste site. A identificação do caso abaixo foi feita por regras. Use “Ver um exemplo” para ver a análise completa."); return; }
   const bt = $("#go"); bt.disabled = true; bt.textContent = "Analisando…";
@@ -417,7 +348,8 @@ async function analisarPartes(t, partes){
   await Promise.all(partes.map(parte => chamarIA({ texto: t, parte, modo: modo(), normas }).then(d => {
     if (textoAtual !== t) return;
     if (d.modelo) modelos.add(d.modelo); delete d.modelo;
-    const antes = atual.consultadas || []; Object.assign(atual, d); atual.consultadas = juntaConsultadas(antes, d.consultadas); pintar(atual, "Análise gerada por inteligência artificial (Google Gemini, " + [...modelos].join(", ") + "). Confira cada resposta no trecho indicado.", true);
+    const antes = atual.consultadas || []; if (d.rag_status && d.rag_status !== "ok") atual.rag_falhou = true; delete d.rag_status;
+    Object.assign(atual, d); atual.consultadas = juntaConsultadas(antes, d.consultadas); pintar(atual, "Análise gerada por inteligência artificial (Google Gemini, " + [...modelos].join(", ") + "). Confira cada resposta no trecho indicado.", true);
   }).catch(e => { erros.push(e.message); pendentes.push(parte); })));
   if (textoAtual === t) pintar(atual, $("#modo").textContent, false);
   const qual = pendentes.map(p => p === "analise" ? "análise e 12 perguntas" : "fundamentos legais e termos").join(" e ");
@@ -432,20 +364,27 @@ async function chamarIA(corpo){
 }
 
 function limpaTrecho(t){ return String(t || "").replace(/^…|…$/g, "").trim(); }
+// partes contínuas de um trecho (a IA às vezes junta pedaços com "..." ou "[...]")
+function segmentos(t){ return limpaTrecho(t).split(/\s*(?:\[\s*\.\.\.\s*\]|\(\s*\.\.\.\s*\)|\.\.\.|…)\s*/).map(x => x.trim()).filter(x => x.length > 8); }
 function regexDoTrecho(tr){
-  const palavras = norm(limpaTrecho(tr)).split(" ").filter(Boolean).slice(0, 14);
+  const seg = segmentos(tr)[0] || limpaTrecho(tr);
+  const palavras = norm(seg).split(" ").filter(w => /[a-z0-9]/.test(w)).slice(0, 14);
   if (palavras.length < 2) return null;
   const AM = {a:"aáàâãä",e:"eéèêë",i:"iíìîï",o:"oóòôõö",u:"uúùûü",c:"cç"};
   const pal = w => [...w].map(ch => AM[ch] ? "[" + AM[ch] + "]" : ch.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("");
   return new RegExp(palavras.map(pal).join("[\\s\"'“”«».,;:()\\-–—]+"), "i");
 }
+function abreDoc(){ $("#gaveta").hidden = false; document.body.classList.add("com-gaveta"); }
+function fechaDoc(){ $("#gaveta").hidden = true; document.body.classList.remove("com-gaveta"); }
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#gaveta").hidden) fechaDoc(); });
 function marcar(trecho){
+  abreDoc();
   const box = $("#autos"); const t = textoAtual; const re = regexDoTrecho(trecho);
   const m = re && re.exec(t);
   if (!m){ box.innerHTML = esc(t); return false; }
   box.innerHTML = esc(t.slice(0, m.index)) + '<mark id="hl">' + esc(m[0]) + "</mark>" + esc(t.slice(m.index + m[0].length));
   const hl = $("#hl"); box.scrollTop = Math.max(0, hl.offsetTop - box.offsetTop - box.clientHeight / 3);
-  if (matchMedia("(max-width:900px)").matches) hl.scrollIntoView({ block: "center" });
+  hl.scrollIntoView({ block: "center" });
   return true;
 }
 function botaoVer(trecho){ return trecho ? `<button class="ver" data-t="${esc(limpaTrecho(trecho))}">Ver no texto</button>` : ""; }
@@ -525,8 +464,8 @@ function juntaConsultadas(a, b){ const v = new Set(), out = []; for (const x of 
 const NATUREZA = { pedido: ["PEDIDO", "Este documento é um pedido: ainda não é uma autorização ou decisão."], "decisão": ["DECISÃO", "Este documento decide algo: concede, nega ou determina."], decisao: ["DECISÃO", "Este documento decide algo: concede, nega ou determina."], ordem: ["ORDEM", "Este documento formaliza uma ordem a ser cumprida."], "manifestação": ["MANIFESTAÇÃO", "Este documento expõe uma posição; não decide."], manifestacao: ["MANIFESTAÇÃO", "Este documento expõe uma posição; não decide."] };
 
 function mostrar(texto, ia, modoTxt){
-  textoAtual = texto; atual = ia; $("#mesa").hidden = false; aba("geral");
-  $("#autos").innerHTML = esc(texto);
+  textoAtual = texto; atual = ia; $("#mesa").hidden = false; aba("geral"); fechaDoc();
+  $("#autos").innerHTML = esc(texto); $("#gaveta-info").innerHTML = ORIGEM || "Texto enviado por você.";
   REGRAS_DOC = regras(texto); // usadas só para conferir a identificação feita pela IA
   $("#qs").innerHTML = PERGUNTAS.map(([id, p], n) => `<button data-q="${id}">${n + 1}. ${esc(p)}</button>`).join("") + `<button data-q="todas">Abrir todas</button>`;
   $("#qs").querySelectorAll("button").forEach(b => b.onclick = () => abrir(b.dataset.q));
@@ -570,7 +509,7 @@ function pintar(ia, modoTxt, carregando){
       <div class="cartao"><span class="rot-c">Documento</span><strong>${esc(d ? d.tipo : "—")}</strong>${nat ? `<span class="nat nat-${esc(nat[0].toLowerCase())}">${nat[0]}</span>` : ""}</div>
       <div class="cartao"><span class="rot-c">Quem produziu</span><strong>${esc(d && d.orgao || "Não informado")}</strong><span class="sub" style="margin:0">${esc(d && d.autoridade || "")}</span></div>
       <div class="cartao largo"><span class="rot-c">Medidas e situação</span>${meds.length ? `<ul class="medidas">${meds.map(m => { const st = norm(m.status).replace(/[^a-z]/g, ""); const lab = { pedida: "Pedida", autorizada: "Autorizada", negada: "Negada", determinada: "Determinada", parcial: "Concedida em parte" }[st] || m.status; return `<li><span class="st-m st-${esc(st)}">${esc(lab)}</span><span>${esc(m.medida)}</span>${m.trecho && confere(texto, m.trecho) === "ok" ? botaoVer(m.trecho) : ""}</li>`; }).join("")}</ul>` : '<p class="sub" style="margin:0">Nenhuma medida identificada.</p>'}</div>
-      <div class="cartao"><span class="rot-c">Base legal principal</span>${normas.length ? `<ul class="normas-c">${normas.map(n => `<li>${esc(n)}</li>`).join("")}</ul>` : `<span>${esc(resumoCurto(leiTxt) || (temJ ? "O documento não informa esse ponto." : "Aguardando os fundamentos…"))}</span>`}</div>
+      <div class="cartao"><span class="rot-c">Normas citadas</span>${normas.length ? `<ul class="normas-c">${normas.map(n => `<li>${esc(n)}</li>`).join("")}</ul>` : `<span>${esc(resumoCurto(leiTxt) || (temJ ? "O documento não informa esse ponto." : "Aguardando os fundamentos…"))}</span>`}</div>
       <div class="cartao"><span class="rot-c">Próximo passo</span><span>${esc(resumoCurto(porIdP.proximos && porIdP.proximos.resposta) || "O documento não informa esse ponto.")}</span></div>`;
   } else $("#painel").innerHTML = carregando ? ESPERA : "";
   // identificação do caso (IA) + conferência com o texto
@@ -610,15 +549,17 @@ function pintar(ia, modoTxt, carregando){
       const st = x.trecho ? confere(texto, x.trecho) : "na";
       const lab = x.citada_no_documento ? ({ ok: "✔ citada no documento", bad: "⚠ trecho não localizado", na: "citada no documento" }[st]) : "encontrada na base de leis";
       const of = oficiaisDe(x.norma, null);
+      const semBase = !of ? '<p class="aviso-div">Texto oficial desta norma ainda não está na base da JurIA — confira na fonte oficial.</p>' : "";
       return `<article class="norma"><h3>${esc(x.norma)}<span class="tipo">${esc(x.tipo || "")}</span><span class="st ${x.citada_no_documento ? st : "na"}">${lab}</span></h3>
-        ${of}
+        ${of}${semBase}
         ${/n[aã]o verificado/i.test(x.o_que_diz || "") && of ? "" : `<p class="rot">O que diz<span class="geral">explicação</span></p><p>${esc(x.o_que_diz)}</p>`}
         <p class="rot">Como se relaciona com o caso</p><p>${esc(x.papel_no_caso)}</p>
         ${x.trecho && st === "ok" ? `<blockquote class="cit" style="margin-top:8px">“${esc(x.trecho)}”${botaoVer(x.trecho)}</blockquote>` : ""}</article>`;
     }).join("") : '<p class="sub">Nenhuma norma identificada.</p>';
     $("#termos").innerHTML = termos.length ? termos.map(x => `<div><dt>${esc(x.termo)}</dt><dd>${esc(x.explicacao)}</dd></div>`).join("") : '<p class="sub">Nenhum termo listado.</p>';
   } else { $("#fund").innerHTML = carregando ? ESPERA : SEM_IA; $("#termos").innerHTML = carregando ? ESPERA : SEM_IA; }
-  $("#rag").innerHTML = cons.length ? `<details class="rag"><summary>Consultado na base de leis (${cons.length} trechos)</summary><ul>${cons.map(c => `<li>${esc(c.ref)}</li>`).join("")}</ul><p class="sub">Trechos recuperados automaticamente da base oficial (Planalto) e entregues à IA antes de responder.</p></details>` : "";
+  const avisoRag = ia && ia.rag_falhou ? '<p class="aviso-div" style="margin:12px 0">⚠ A busca na base de leis não respondeu agora (limite do serviço gratuito do Google). A análise usou só os textos oficiais das normas citadas no documento.</p>' : "";
+  $("#rag").innerHTML = avisoRag + (cons.length ? `<details class="rag"><summary>Consultado na base de leis (${cons.length} trechos)</summary><ul>${cons.map(c => `<li>${esc(c.ref)}</li>`).join("")}</ul><p class="sub">Trechos recuperados automaticamente da base oficial (Planalto) e entregues à IA antes de responder.</p></details>` : "");
 }
 
 // "Ver no texto" em qualquer lugar da mesa

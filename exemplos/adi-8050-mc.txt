@@ -1,0 +1,387 @@
+[Página 1]
+MEDIDA CAUTELAR NA AÇÃO DIRETA DE INCONSTITUCIONALIDADE
+8.050 DISTRITO FEDERAL
+RELATOR : MIN. CRISTIANO ZANIN
+REQTE.(S) : ABEEOLICA - ASSOCIACAO BRASILEIRA DE
+ENERGIA EOLICA E NOVAS TECNOLOGIAS
+ADV.(A/S) : EDUARDO TALAMINI
+ADV.(A/S) : ANDRE GUSKOW CARDOSO
+INTDO.(A/S) : PRESIDENTE DA REPÚBLICA
+PROC.(A/S)(ES) : ADVOGADO-GERAL DA UNIÃO
+INTDO.(A/S) : CONGRESSO NACIONAL
+PROC.(A/S)(ES) : ADVOGADO-GERAL DA UNIÃO
+Trata-se de ação direta de inconstitucionalidade, com pedido de
+medida cautelar, ajuizada pela Associação Brasileira de Energia Eólica e
+Novas Tecnologias (ABEEólica) contra o § 6º do art. 3º-A da Lei n.
+10.848/2004, acrescentado pelo art. 9º da Lei n. 15.269/2025.
+O dispositivo impugnado tem a seguinte redação:
+Art. 3º-A. Os custos decorrentes da contratação de
+reserva de capacidade de que trata o art. 3º desta Lei, inclusive
+a energia de reserva , abrangidos, entre outros, os custos
+administrativos e financeiros e os encargos tributários, serão
+rateados entre todos os usuários finais de energia elétrica do
+SIN, incluídos os consumidores referidos nos arts. 15 e 16 da
+Lei nº 9.074, de 7 de julho de 1995, e no § 5º do art. 26 da Lei nº
+9.427, de 26 de dezembro de 1996, e os autoprodutores, estes
+apenas na parcela da energia elétrica decorrente da interligação
+ao SIN, conforme ato do Poder Executivo, e entre os geradores
+de energia nos casos previstos na legislação. (Redação dada
+pela Lei nº 15.269, de 2025)
+§ 6º No caso de sistemas de armazenamento de energia,
+na forma de baterias, os custos da contratação de que tratam o
+art. 3º e este artigo serão rateados apenas entre os geradores de
+energia , na forma da regulamentação da Aneel. (Incluído pela
+Lei nº 15.269, de 2025)
+[Página 2]
+ADI 8050 MC / DF
+2
+A requerente sustenta que o § 6º, ora impugnado, atribui
+exclusivamente aos geradores de energia elétrica o custeio da contratação
+de reserva de capacidade por baterias, contrariando a regra geral
+estabelecida no caput do art. 3º-A. Aduz que o tratamento diferenciado
+para o custeio do armazenamento em baterias não teria justificativa
+plausível e romperia a necessária correspondência entre os beneficiários
+da contratação e os responsáveis pelo seu custeio, em contraste com o
+regime geral de reserva de capacidade, que distribui os custos entre os
+consumidores. Aponta, por isso, violação à livre iniciativa, à propriedade
+privada e à livre concorrência (arts. 1º, IV, 5º, XXII, e 170, caput , II e IV, da
+Constituição Federal).
+Sustenta que os encargos setoriais possuem natureza de preço
+público ou tarifa e devem guardar correspondência com a utilidade
+remunerada. Afirma, ainda, que a obrigação compromete a
+competitividade e a viabilidade econômica dos empreendimentos de
+geração. Alega ofensa ao princípio da isonomia (art. 5º, caput , da
+Constituição), por estabelecer tratamento distinto para o custeio de uma
+mesma modalidade de contratação, conforme a tecnologia empregada,
+sem critério legítimo de diferenciação.
+Defende que a norma viola os princípios da legalidade e da
+separação dos Poderes (arts. 2º, 5º, II, 37, caput , e 175, parágrafo único, III,
+da Constituição), ao delegar à ANEEL a definição de elementos essenciais
+da obrigação, como a base de cálculo, a periodicidade, a metodologia de
+rateio e os critérios de diferenciação entre os geradores, sem parâmetros
+legislativos suficientes. Sustenta, ainda, ofensa à proporcionalidade (art.
+5º, LIV), diante da alternativa menos gravosa do rateio entre os usuários
+finais, nos termos do caput do art. 3º-A da Lei n. 10.848/2004. Por fim,
+alega violação à segurança jurídica (art. 1º, caput ), pois o encargo tem
+valor e critérios de distribuição não definidos em lei.
+[Página 3]
+ADI 8050 MC / DF
+3
+Requer a concessão de medida cautelar para suspender a eficácia do
+dispositivo impugnado, “impedindo sua aplicação ao regime de custeio
+das contratações de reserva de capacidade por baterias, inclusive nos
+LRCAP Armazenamento 2026, com apreciação do pedido antes da
+realização dos leilões de 2 e 4 de dezembro de 2026”.
+Aponta como perigo da demora a proximidade dos certames e a
+possibilidade de constituição de relações jurídicas de longa duração
+decorrente de seu resultado. Esclarece que
+“A suspensão da eficácia do § 6º do art. 3º-A da Lei
+10.848/2004 não impede a política pública de armazenamento
+nem substitui as escolhas técnicas da Administração. Afasta,
+cautelarmente, a aplicação do regime legal que atribui
+exclusivamente aos geradores o custeio da contratação de
+capacidade por baterias.”
+No mérito, pede a procedência da ação, para declarar, com eficácia
+ex tunc , a inconstitucionalidade do § 6º do art. 3º-A da Lei nº 10.848/2004.
+Em despacho de 19 de novembro de 2026, diante da excepcional
+urgência decorrente da proximidade dos Leilões de Reserva de
+Capacidade previstos para os dias 2 e 4 de dezembro de 2026, determinei
+que fossem prestadas informações pela Presidência da República e pelo
+Congresso Nacional, bem como que se manifestassem o Advogado-Geral
+da União e o Procurador-Geral da República sobre o pedido cautelar.
+Determinei, ainda, que a Agência Nacional de Energia Elétrica (ANEEL) e
+o Ministério de Minas e Energia (MME) se manifestassem no mesmo
+prazo.
+A Agência Nacional de Energia Elétrica (ANEEL), representada pela
+[Página 4]
+ADI 8050 MC / DF
+4
+Procuradoria-Geral Federal, prestou informações e manifestou-se pelo
+indeferimento da medida cautelar (doc. 37).
+Informa que os leilões nº 5/2026-ANEEL e nº 6/2026-ANEEL são os
+primeiros certames destinados à contratação, no País, de disponibilidade
+de potência proveniente de novos sistemas de armazenamento de energia
+em baterias. Decorrem de política definida pelo Ministério de Minas e
+Energia (MME), amparada em estudos da Empresa de Pesquisa
+Energética – EPE e do Operador Nacional do Sistema Elétrico – ONS que
+identificaram necessidade de potência adicional e de flexibilidade no SIN.
+Relata o estágio avançado dos certames, com prazo de inscrição e
+aporte de garantias encerrado em 23 de novembro de 2026. Reconhece a
+“separabilidade jurídica” entre a contratação da reserva de capacidade e
+sua fonte de custeio, mas afirma que a suspensão do dispositivo tornaria
+inexequíveis os leilões nas datas previstas. Os editais, os contratos, o
+preço-teto e o processo regulatório foram estruturados sob a regra vigente
+e a alteração da premissa legislativa incorporada à estrutura jurídico-
+financeira dos certames exigiria consulta ao MME (poder concedente),
+adequação dos instrumentos e reabertura de prazos.
+Quanto à plausibilidade jurídica do pedido, afirma que a natureza
+não tributária do encargo não impõe seu custeio pelos consumidores
+finais e que o RE 541.511/RS apenas confirmou a constitucionalidade
+dessa escolha legislativa na ocasião, mas não se estabeleceu interpretação
+constitucional segundo a qual todo encargo setorial de natureza não
+tributária deva necessariamente recair sobre os consumidores finais de
+energia elétrica.
+Afirma que os benefícios da contratação de reserva de capacidade
+por baterias se estendem aos geradores ao criar demanda por energia nos
+períodos de sobreoferta, “nos quais atualmente ocorrem cortes de geração
+[Página 5]
+ADI 8050 MC / DF
+5
+e preços reduzidos, fenômenos que afetam diretamente os geradores, em
+especial os titulares de empreendimentos eólicos e solares representados
+pela requerente”. Portanto, “a categoria legalmente onerada é composta
+por agentes que integram o próprio SIN e cuja atividade é alcançada
+pelos efeitos sistêmicos de segurança, confiabilidade, capacidade e
+flexibilidade que a contratação busca ampliar”.
+Afirma que a opção legislativa encontra justificativa racional no
+critério de causalidade dos custos: a expansão de fontes cuja produção
+não é controlável pelo agente, notadamente a eólica e a solar, é um dos
+principais fatores que aumentam a necessidade de recursos de
+armazenamento capazes de responder às variações rápidas de potência.
+Sobre o perigo da demora, afirma que a cobrança não coincide com
+os leilões, pois o suprimento só começará em 1º de agosto de 2028, e que
+já houve certames anteriores em que o encargo foi regulamentado após o
+leilão. Dessa forma, “marco temporal relevante para a operacionalização
+do rateio é o início dos fluxos econômico-financeiros da contratação, e
+não a data da sessão pública do leilão que dá ensejo aos contratos”,
+afastando a urgência da pretensão cautelar.
+Noticia, por fim, que a mesma requerente ajuizou a Ação Civil
+Pública n. 1135740-19.2026.4.01.3400, perante a 17ª Vara Federal da Seção
+Judiciária do Distrito Federal, na qual pediu a suspensão dos mesmos
+leilões, e que a tutela de urgência foi indeferida no dia 25 de novembro de
+2026.
+Subsidiariamente, caso deferida a medida cautelar, requer que o
+Supremo Tribunal Federal delimite expressamente seus efeitos temporais
+e materiais, considerando as consequências jurídicas e administrativas
+sobre os procedimentos competitivos em curso, os atos já praticados, as
+contratações e o respectivo regime de custeio.
+[Página 6]
+ADI 8050 MC / DF
+6
+Vieram aos autos as manifestações do Senado Federal (doc. 65) e da
+Procuradoria-Geral da República (doc. 61), ambas suscitando o
+indeferimento da medida cautelar.
+Após as manifestações das autoridades, a associação requerente
+deduziu nova manifestação (doc. 69), contestando as alegações de que
+eventual suspensão cautelar do dispositivo impugnado comprometeria a
+realização dos leilões de reserva de capacidade em curso, ao argumento
+de que a controvérsia diz respeito exclusivamente à alocação dos
+respectivos custos. Reitera, ademais, os fundamentos deduzidos na
+petição inicial e renova o pedido de concessão da medida cautelar.
+É o relatório. Passo ao exame do pedido de medida cautelar.
+A concessão de medida cautelar em ação direta de
+inconstitucionalidade constitui providência de natureza excepcional,
+destinada a preservar a supremacia da Constituição e a eficácia do
+julgamento definitivo, mediante a suspensão provisória de ato normativo
+cuja compatibilidade com a ordem constitucional se mostre evidente.
+Conforme jurisprudência consolidada do Supremo Tribunal Federal,
+a medida cautelar pressupõe a presença cumulativa de dois requisitos: a
+plausibilidade jurídica da tese de inconstitucionalidade ( fumus boni iuris )
+e o perigo decorrente da demora na prestação jurisdicional ( periculum in
+mora ), caracterizado pela possibilidade de dano grave ou de difícil
+reparação, ou pelo risco de comprometimento da eficácia da decisão
+definitiva (ADI 5.374 MC-AgR, Rel. Min. Roberto Barroso, DJe 8/7/2020;
+ADI 1.728 MC, Rel. Min. Octavio Gallotti, DJ 14/12/2001).
+O exame da medida cautelar, por sua própria natureza, não se
+confunde com o julgamento definitivo da controvérsia constitucional.
+[Página 7]
+ADI 8050 MC / DF
+7
+Cuida-se de juízo provisório, fundado em cognição sumária e não
+exauriente, que se limita a verificar se os elementos trazidos aos autos
+evidenciam, de forma contundente, a probabilidade de procedência da
+ação e a necessidade de imediata intervenção jurisdicional.
+Nesse contexto, plausibilidade jurídica deve ser apreciada à luz da
+presunção de constitucionalidade de que se revestem os atos normativos
+emanados dos Poderes constituídos, cuja suspensão cautelar exige
+fundamentação suficientemente consistente para justificar o afastamento
+provisório de sua eficácia.
+Quanto ao perigo da demora, exige-se a demonstração de risco
+concreto decorrente da manutenção da eficácia do ato normativo até o
+julgamento definitivo da ação. O exame, ademais, não se esgota na
+perspectiva do requerente. Impõe-se cotejar o risco alegado com o risco
+decorrente da própria concessão da medida, sopesando as consequências
+práticas de ambos os cenários.
+À luz desses parâmetros, e considerados os elementos constantes
+dos autos, não verifico a presença dos pressupostos necessários à
+concessão da medida cautelar requerida.
+A ausência do periculum in mora se mostra evidente.
+A irresignação da requerente se dirige contra norma que atribui aos
+geradores de energia, com exclusividade, os custos da contratação de
+reserva de capacidade por baterias.
+Conforme demonstrou a ANEEL, a realização dos leilões para
+selecionar os empreendimentos que disponibilizarão capacidade de
+armazenamento de energia elétrica ao Sistema Interligado Nacional, não
+se confunde com a efetiva cobrança dos encargos destinados ao custeio
+[Página 8]
+ADI 8050 MC / DF
+8
+dessas contratações, cujo início está previsto apenas para agosto de 2028.
+A norma impugnada não disciplina as condições de contratação, a
+remuneração dos empreendimentos vencedores ou as obrigações de
+fornecimento da capacidade de armazenamento, mas tão somente a
+distribuição dos respectivos custos entre os agentes do setor elétrico.
+Conforme observado pelo juízo da 17ª Vara Federal da Seção
+Judiciária do Distrito Federal (doc. 52), a contratação de reserva de
+capacidade tem fundamento legal autônomo nos arts. 3º e 3º-A da Lei n.
+10.848/2004 e no Decreto n. 10.707/2021, e a remuneração dos vencedores
+é paga com recursos da Conta de Potência para Reserva de Capacidade –
+CONCAP, administrada pela Câmara de Comercialização de Energia
+Elétrica – CCEE, qualquer que seja a origem dos recursos que a
+abastecem. O § 6º disciplina apenas quem custeia o encargo. Eventual
+reconhecimento de sua invalidade repercutiria, portanto, sobre a
+definição da base pagante, e não sobre a validade da licitação ou dos
+contratos.
+A propósito, como informa a própria petição inicial, a definição dos
+responsáveis pelo custeio está sendo rediscutida no Congresso Nacional,
+onde tramita proposição legislativa destinada a modificar a sistemática
+instituída pelo dispositivo impugnado (Projeto de Lei 3.716/2026).
+Nesse contexto, evidencia-se que a realização dos certames não
+compromete a utilidade de eventual decisão de procedência da presente
+ação. A alteração do critério de rateio dos encargos pode ocorrer
+posteriormente, seja por decisão legislativa, seja em decorrência do
+controle de constitucionalidade, de modo que essa possibilidade não
+exige a postergação dos leilões ou a desconstituição dos contratos
+celebrados, tampouco implica consequências irreversíveis ou
+insuscetíveis de reparação.
+[Página 9]
+ADI 8050 MC / DF
+9
+Não se evidencia, portanto, risco concreto de que a realização dos
+certames, antes do julgamento definitivo da presente controvérsia
+constitucional, produza situação jurídica consolidada capaz de
+inviabilizar ou tornar ineficaz a prestação jurisdicional, no que diz
+respeito à eventual declaração de inconstitucionalidade do dispositivo
+questionado.
+Ainda no escopo do perigo da demora, o alegado óbice econômico à
+participação dos agentes de geração no certame não foi efetivamente
+demonstrado. Sobre essa questão, parece pertinente a observação da
+ANEEL (doc. 37, p. 22):
+O ERCAP-SAE [ Encargo de Reserva de Capacidade associado a
+Sistemas de Armazenamento de Energia em baterias ] não constitui
+condição de participação nem componente jurídico do lance. A
+incidência decorre da atividade de geração exercida pelo
+agente, e não da circunstância de disputar ou vencer o certame.
+Todos os proponentes concorrem pela mesma Receita Fixa e se
+submetem às mesmas regras de habilitação e julgamento. A
+eventual cumulação das posições de vendedor do serviço de
+armazenamento e de agente de geração não transforma o
+encargo em discriminação entre concorrentes no leilão, pois a
+obrigação decorre de situação jurídica externa e geral,
+igualmente aplicável aos geradores que não participam da
+disputa.
+O encargo questionado incide sobre os agentes de geração
+independentemente de participarem ou vencerem os leilões de baterias.
+Isto é, a desvantagem concorrencial alegada se refere à atividade de
+geração de energia elétrica, ao passo que os certames iminentes destinam-
+se à contratação de capacidade de armazenamento. Consequentemente, a
+[Página 10]
+ADI 8050 MC / DF
+10
+circunstância de determinado participante também ser gerador não
+significa, necessariamente, que sua proposta para fornecer baterias
+haverá de ser mais onerosa por essa razão. O encargo constitui uma
+obrigação associada à atividade de geração, e não propriamente um custo
+adicional decorrente do fornecimento de capacidade de armazenamento
+por esses agentes. Não se verifica, portanto, uma relação de causa e efeito
+entre a iminência dos leilões sob a regra impugnada e a desvantagem
+concorrencial alegada, no que se refere ao objeto licitado.
+Por outro lado, a concessão da liminar traria consequências
+potencialmente gravosas à segurança do sistema elétrico nacional, diante
+do risco de postergação da contratação de capacidade de armazenamento
+considerada necessária para assegurar a confiabilidade do fornecimento
+de energia elétrica. Não se pode desconsiderar, ademais, o estágio
+avançado dos procedimentos, precedidos de consultas públicas e de
+expressiva mobilização dos agentes econômicos, com milhares de
+projetos cadastrados e apresentação de garantias de proposta (doc. 37, p.
+7).
+Desse modo, enquanto o prejuízo alegado pela requerente decorre
+de encargo patrimonial cuja cobrança somente terá início em agosto de
+2028 e cuja sistemática de rateio poderá ser posteriormente modificada, a
+suspensão cautelar da norma produziria efeitos imediatos sobre a
+execução de política pública destinada à segurança do abastecimento de
+energia elétrica.
+Além disso, não vislumbro, nesse juízo de cognição superficial
+próprio da tutela provisória, a plausibilidade do direito alegado.
+A Constituição Federal, ao atribuir ao Estado a função de agente
+normativo e regulador da atividade econômica (art. 174), reconhece a
+legitimidade da intervenção estatal destinada à organização e ao
+[Página 11]
+ADI 8050 MC / DF
+11
+adequado funcionamento dos setores econômicos, observados os
+princípios da ordem econômica e os demais parâmetros constitucionais.
+No exercício dessa competência, o legislador dispõe de margem
+decisória para definir os instrumentos de implementação das políticas
+públicas, inclusive mediante a imposição de obrigações e a distribuição
+de encargos entre os agentes econômicos. Essa liberdade de conformação
+não é ilimitada, mas tampouco exige que a opção legislativa corresponda
+à solução economicamente mais vantajosa ou àquela que o Poder
+Judiciário considere preferível. O controle de constitucionalidade deve
+concentrar-se na verificação da compatibilidade da disciplina instituída
+com a Constituição, especialmente quanto à existência de justificativa
+razoável para o tratamento diferenciado e à observância dos princípios da
+isonomia e da proporcionalidade.
+Conforme esclarecido pelo Senado Federal nas informações
+prestadas nos autos (doc. 65), a imputação do encargo aos geradores de
+energia decorreu de escolha deliberada do legislador, orientada pelo
+propósito de evitar que os custos adicionais da segurança energética
+fossem transferidos aos consumidores finais. Trata-se de diretriz que,
+segundo a compreensão adotada pelo Poder Legislativo, encontra
+respaldo na defesa do consumidor, princípio da ordem econômica
+expressamente consagrado no art. 170, V, da Constituição Federal, e na
+busca pela modicidade tarifária, prevista no art. 6º, § 1º, da Lei nº
+8.987/1995.
+A ANEEL, por sua vez, esclareceu que a crescente participação de
+fontes renováveis de geração variável, especialmente eólica e solar, tem
+ampliado a necessidade de recursos capazes de conferir flexibilidade ao
+Sistema Interligado Nacional. Os sistemas de armazenamento por
+baterias permitem absorver energia nos períodos de maior
+disponibilidade e disponibilizá-la nos momentos de maior demanda,
+[Página 12]
+ADI 8050 MC / DF
+12
+contribuindo para reduzir excedentes, mitigar restrições operativas e
+assegurar a confiabilidade do fornecimento.
+Embora os benefícios dessa contratação alcancem o sistema elétrico
+como um todo, inclusive os consumidores finais, eles também se projetam
+diretamente sobre a atividade de geração, ao favorecer o aproveitamento
+da energia produzida e reduzir os efeitos das limitações operacionais que
+atingem determinadas fontes geradoras. Assim, ainda que não haja uma
+correspondência entre o custo da contratação e o benefício específico aos
+geradores, como alegado na última manifestação da requerente (doc. 69),
+a atribuição do custeio ao segmento de geração encontra justificativa
+aparentemente razoável na relação entre as características de parte desses
+agentes e a necessidade sistêmica que a contratação busca atender. Não se
+trata, portanto, de impor a determinado segmento econômico os custos
+de uma utilidade inteiramente estranha à sua atividade, mas sim de
+opção regulatória que, em princípio, reveste-se de legitimidade, desde
+que respeitado o equilíbrio econômico-financeiro dos contratos.
+Segundo informou a Agência Reguladora, a metodologia específica
+de rateio do encargo vem sendo definida mediante procedimento
+regulatório próprio, instruído com Relatório de Análise de Impacto
+Regulatório e submetido à Consulta Pública nº 37/2026. Consta que são
+examinadas diferentes alternativas de distribuição dos custos, inclusive a
+possibilidade de diferenciação entre os geradores conforme seus atributos
+de flexibilidade e sua contribuição para o atendimento das necessidades
+sistêmicas.
+Dessa forma, sem prejuízo de exame mais aprofundado da
+controvérsia, considero, em juízo de prelibação, que a disciplina
+normativa impugnada apresenta justificativa racional suficiente para
+afastar, neste momento processual, a alegação de manifesta
+arbitrariedade ou desproporcionalidade, não estando demonstrada, com
+[Página 13]
+ADI 8050 MC / DF
+13
+a consistência necessária, a plausibilidade da inconstitucionalidade
+suscitada.
+Ante o exposto, indefiro a medida cautelar pleiteada.
+Oficie-se o Presidente da República, o Senado Federal e a ANEEL,
+para, no prazo legal, prestar informações sobre o mérito da demanda, ou
+complementar as informações já prestadas .
+Após, abra-se vista à Advocacia-Geral da União e à Procuradoria-
+Geral da República, sucessivamente, para manifestação.
+Publique-se.
+Brasília, 30 de novembro de 2026.
+Ministro CRISTIANO ZANIN
+Relator

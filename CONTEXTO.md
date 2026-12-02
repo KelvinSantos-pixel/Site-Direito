@@ -19,3 +19,7 @@ Estado (02/12/2026, fim do dia):
 - Identificação do caso: feita pela IA (parte juridico, campo `identificacao`); `regras()` só confere em silêncio (função `divergencia`, aviso "⚠ Confira").
 - Painel do caso: cartões (documento, quem produziu, medidas com status, base legal, próximo passo); detalhes em <details>.
 - Página: PDF via pdf.js (CDN jsdelivr 4.10.38) com marcas [Página N] → respostas mostram "pág. N"; quadro de fontes; exemplo fictício de busca e apreensão (PF) deferida em parte.
+- Sem exemplo fictício: "Analisar uma decisão real (ADI 8.050)" carrega `exemplos/adi-8050-mc.txt` (decisão pública do STF, extraída do PDF do portal; só o código de autenticação foi removido) e roda a IA de verdade.
+- Sem painel "Autos": documento original abre em janela lateral (#gaveta) ao clicar "Ver no texto"/"Ver documento original".
+- Avisos: limites da ferramenta (sob a caixa), `rag_status` da função ("indisponivel" → aviso nos Fundamentos), norma sem texto oficial na base → aviso.
+- Conferência de trecho: trechos com "..." são divididos (`segmentos()`); cada parte precisa existir.
