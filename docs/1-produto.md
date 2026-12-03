@@ -1,6 +1,6 @@
 # 1. Produto — STF em Foco
 
-Um produto com duas partes: o **portal** (notícias, processos, ministros, indicações, glossário, votação) e a ferramenta **Entenda a decisão (JurIA)**, descrita abaixo. A ficha de cada processo leva à ferramenta, e a análise leva de volta à ficha.
+Um produto com duas partes: o **portal** (notícias, processos, ministros, indicações, glossário, votação) e a ferramenta **Entenda a decisão (Júri Acadêmico)**, descrita abaixo. A ficha de cada processo leva à ferramenta, e a análise leva de volta à ficha.
 
 ## Entenda a decisão
 

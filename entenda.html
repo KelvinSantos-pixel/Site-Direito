@@ -1,0 +1,794 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entenda a decisão — STF em Foco</title>
+<meta name="description" content="Júri Acadêmico: cole uma decisão, despacho, sentença, mandado ou representação e entenda o que aconteceu, por que aconteceu e qual é o fundamento legal — com o trecho de origem de cada resposta.">
+<style>
+/* Entenda a Decisão — mesa de trabalho: autos à esquerda, ficha à direita.
+   Tokens: tinta (azul), ouro-velho (só citação e foco), marca-texto (só destaque de trecho), papel frio. */
+:root{
+  color-scheme:light;
+  --tinta:#14213d;--tinta2:#1f3461;--ouro:#b08a3e;--ourot:#7a5c14;
+  --papel:#f6f0e4;--folha:#fffcf6;--creme2:#faf4e8;--texto:#1b2333;--suave:#5f6573;--linha:#e4dac6;
+  --marca:#fbe08a;--ok:#1e7d43;--alerta:#b3261e;--aviso:#fbf1d9;--avisot:#5c4500;
+  --sombra:0 1px 2px rgba(20,33,61,.05),0 10px 28px rgba(20,33,61,.07);
+  --serif:"Iowan Old Style","Charter","Bitstream Charter","Sitka Text",Cambria,Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  --r1:10px;--r2:6px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papel);color:var(--texto);font:17px/1.65 var(--serif);-webkit-font-smoothing:antialiased}
+button,input,textarea,select,.ui{font-family:var(--sans)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.selo{background:var(--aviso);color:var(--avisot);font:13px/1.4 var(--sans);padding:7px 20px;text-align:center}
+header{background:var(--tinta);color:#fff}
+.cab{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;padding-top:18px;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.12)}
+.marca-nome{font:600 26px/1.1 var(--serif);letter-spacing:-.01em;margin:0;display:flex;align-items:center;gap:10px}
+.marca-nome svg{width:26px;height:26px;flex:none;align-self:center}
+.cab p{margin:0;color:#c9d3e6;font:15px/1.4 var(--sans);max-width:60ch}
+main{padding:24px 0 56px}
+h2{font:600 21px/1.25 var(--serif);margin:0 0 4px;color:var(--tinta2)}
+.sub{color:var(--suave);font:14px/1.5 var(--sans);margin:0 0 12px}
+.folha{background:var(--folha);border:1px solid var(--linha);border-radius:var(--r1);padding:20px 22px}
+/* entrada */
+#entrada textarea{width:100%;min-height:260px;padding:14px 16px;border:1px solid var(--linha);border-radius:var(--r2);background:var(--papel);color:var(--texto);font:16px/1.6 var(--serif);resize:vertical}
+.acoes{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.btn{border:0;border-radius:var(--r2);padding:11px 20px;font:600 15px var(--sans);cursor:pointer;background:var(--tinta2);color:#fff}
+.btn:hover{background:var(--tinta)}
+.btn.sec{background:transparent;color:var(--texto);border:1px solid var(--linha);font-weight:500}
+.btn.sec:hover{border-color:var(--suave)}
+.btn:disabled{opacity:.55;cursor:progress}
+.conta{margin-left:auto;color:var(--suave);font:13px var(--sans)}
+.msg{margin-top:12px;border-radius:var(--r2);padding:10px 14px;font:14px/1.5 var(--sans)}
+.msg.info{background:var(--aviso);color:var(--avisot)}
+.msg.erro{border:1px solid var(--alerta);color:var(--alerta);background:var(--folha)}
+.gira{display:inline-block;width:13px;height:13px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:g .9s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes g{to{transform:rotate(360deg)}}
+/* mesa: autos + ficha */
+#mesa{display:block;margin-top:22px;max-width:980px}
+[hidden]{display:none!important}
+@media (max-width:900px){#mesa{grid-template-columns:1fr}}
+#autosBox{position:sticky;top:14px;max-height:calc(100dvh - 28px);display:flex;flex-direction:column}
+@media (max-width:900px){#autosBox{position:static;max-height:none}}
+#autos{overflow:auto;white-space:pre-wrap;font:15.5px/1.7 var(--serif);padding-right:6px;max-height:70dvh;border-top:1px solid var(--linha);padding-top:12px}
+#autos mark{background:var(--marca);color:inherit;border-radius:2px;padding:1px 0;box-shadow:0 0 0 2px var(--marca)}
+/* ficha */
+.bloco+.bloco{margin-top:26px;padding-top:22px;border-top:1px solid var(--linha)}
+.resumo{font:18px/1.6 var(--serif);margin:0;max-width:68ch}
+dl.ident{display:grid;grid-template-columns:minmax(130px,34%) 1fr;margin:0;border:1px solid var(--linha);border-radius:var(--r2);overflow:hidden}
+dl.ident dt{font:600 13.5px/1.4 var(--sans);color:var(--suave);padding:10px 12px;background:var(--papel);border-top:1px solid var(--linha)}
+dl.ident dd{margin:0;padding:10px 12px;border-top:1px solid var(--linha);font:16px/1.5 var(--serif)}
+dl.ident dt:first-of-type,dl.ident dd:first-of-type{border-top:0}
+.ver{background:none;border:0;padding:0;margin-left:8px;color:var(--ourot);font:600 13px var(--sans);cursor:pointer;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.ver:hover{color:var(--texto)}
+.atalhos{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 14px}
+.atalhos button{background:var(--folha);color:var(--texto);border:1px solid var(--linha);border-radius:99px;padding:6px 13px;font:14px var(--sans);cursor:pointer}
+.atalhos button:hover{border-color:var(--ouro)}
+details.q{border-top:1px solid var(--linha)}
+details.q:last-of-type{border-bottom:1px solid var(--linha)}
+details.q summary{list-style:none;cursor:pointer;display:flex;gap:12px;align-items:baseline;padding:13px 2px;font:600 16.5px/1.35 var(--serif)}
+details.q summary::-webkit-details-marker{display:none}
+details.q summary .n{font:600 13px var(--sans);color:var(--ouro);min-width:1.6em}
+details.q summary .st{margin-left:auto;font:600 12.5px var(--sans);white-space:nowrap}
+.st.ok{color:var(--ok)}.st.bad{color:var(--alerta)}.st.na{color:var(--suave)}
+.q .corpo{padding:0 2px 16px 2.6em}
+.q .corpo p{margin:0 0 10px;max-width:66ch}
+.cit{margin:0;padding:8px 12px;border-left:3px solid var(--ouro);background:var(--papel);font:italic 15px/1.55 var(--serif);border-radius:0 var(--r2) var(--r2) 0}
+.termos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:4px 22px;margin:0}
+.termos dt{font:600 15.5px var(--serif);margin-top:10px}.termos dd{margin:0;color:var(--suave);font:15px/1.5 var(--serif)}
+.modo{font:13px/1.5 var(--sans);color:var(--suave);margin:8px 0 0}
+
+/* abas da ficha */
+.abas{display:flex;flex-wrap:wrap;gap:2px;border-bottom:1px solid var(--linha);margin:-4px -4px 18px}
+.abas button{background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px 9px;font:600 15px var(--sans);color:var(--suave);cursor:pointer;white-space:nowrap}
+.abas button[aria-selected="true"]{color:var(--texto);border-bottom-color:var(--ouro)}
+.abas button:hover{color:var(--texto)}
+.abas .qt{font-weight:500;color:var(--suave);margin-left:4px}
+.painel>.bloco:first-child{margin-top:0;padding-top:0;border-top:0}
+.geral{display:inline-block;font:600 12px var(--sans);color:var(--ourot);border:1px solid var(--ouro);border-radius:99px;padding:1px 8px;margin-left:8px;vertical-align:2px}
+.norma{border-top:1px solid var(--linha);padding:14px 0}
+.norma:last-child{border-bottom:1px solid var(--linha)}
+.norma h3{font:600 17px var(--serif);margin:0 0 6px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.norma h3 .tipo{font:500 12.5px var(--sans);color:var(--suave)}
+.norma h3 .st{margin-left:auto;font:600 12.5px var(--sans)}
+.norma .rot{font:600 13px var(--sans);color:var(--suave);margin:8px 0 2px}
+.norma p{margin:0;max-width:66ch}
+@media print{.abas{display:none}.painel[hidden]{display:block!important}}
+
+.pergunte{background:var(--papel);border:1px solid var(--linha);border-radius:var(--r2);padding:14px 14px 12px;margin-bottom:12px}
+.pergunte label{display:block;font:600 16px var(--serif);margin-bottom:8px}
+.linha-p{display:flex;gap:8px}.linha-p input{flex:1;min-width:0;padding:10px 12px;border:1px solid var(--linha);border-radius:var(--r2);background:var(--folha);color:var(--texto);font:16px var(--serif)}
+.livre{border-left:3px solid var(--tinta2);padding:4px 0 4px 14px;margin:14px 0}
+.livre .pq{font:600 16px var(--serif);margin:0 0 6px}.livre .pr p{margin:0 0 8px;max-width:66ch}.livre .st{font:600 12.5px var(--sans);margin-left:6px;white-space:nowrap}
+.livre .rot{font:600 13px var(--sans);color:var(--suave);margin:10px 0 2px}
+.oficial{margin:8px 0 4px;border:1px solid var(--linha);border-radius:var(--r2);background:var(--folha)}
+.oficial .of-cab{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;padding:7px 12px;border-bottom:1px solid var(--linha);background:var(--papel);font:600 13px var(--sans);color:var(--suave)}
+.oficial .of-cab a{margin-left:auto;color:var(--ourot);font-weight:600}
+.oficial .of-txt{padding:9px 12px;white-space:pre-wrap;font:15px/1.6 var(--serif)}
+.oficial .of-txt b{background:var(--marca);font-weight:600;box-shadow:0 0 0 2px var(--marca);border-radius:2px}
+.oficial details summary{cursor:pointer;padding:0 12px 9px;font:600 13px var(--sans);color:var(--ourot)}
+.oficial details pre{margin:0;padding:0 12px 12px;white-space:pre-wrap;font:14px/1.55 var(--serif)}
+.estilo{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font:14px var(--sans);color:var(--suave)}
+.estilo label{display:inline-flex;gap:6px;align-items:center;color:var(--texto);cursor:pointer}
+.sub-marca{font:500 15px var(--sans);color:#c9d3e6;margin-left:10px;letter-spacing:0}
+.arquivo{position:relative;overflow:hidden;cursor:pointer}.arquivo input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.estilo{margin-top:12px}
+.doc-cab{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.tipo-doc{font:600 19px var(--serif)}
+.nat{font:700 12px var(--sans);letter-spacing:.04em;padding:3px 10px;border-radius:99px;border:1.5px solid}
+.nat-pedido{color:var(--ourot);border-color:var(--ouro)}.nat-decisão,.nat-ordem{color:var(--ok);border-color:var(--ok)}.nat-manifestação{color:var(--suave);border-color:var(--suave)}
+.entender{border-left:4px solid var(--ouro);background:var(--papel);padding:14px 16px;border-radius:0 var(--r2) var(--r2) 0}
+.entender h2{margin-bottom:6px}.entender p{margin:0;font:17.5px/1.6 var(--serif)}
+ol.caminho{list-style:none;margin:0;padding:0 0 0 18px;border-left:2px solid var(--linha)}
+ol.caminho li{position:relative;padding:0 0 16px 14px}
+ol.caminho li::before{content:"";position:absolute;left:-25px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--folha);border:2px solid var(--ouro)}
+ol.caminho .etapa{font:600 13px var(--sans);color:var(--ourot)}ol.caminho p{margin:2px 0 6px}
+.fonte{display:inline-block;font:600 11.5px var(--sans);padding:1px 8px;border-radius:99px;border:1px solid;white-space:nowrap}
+.f-documento{color:var(--tinta2);border-color:var(--tinta2)}.f-lei{color:var(--ourot);border-color:var(--ouro)}.f-interpretacao{color:var(--suave);border-color:var(--suave);font-style:italic}.f-nao_informado{color:var(--alerta);border-color:var(--alerta)}
+.sugestoes{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.sugestoes button{background:var(--folha);border:1px solid var(--linha);border-radius:99px;padding:5px 11px;font:13px var(--sans);color:var(--texto);cursor:pointer}.sugestoes button:hover{border-color:var(--ouro)}
+.selos{margin:0 0 8px!important}
+table.quadro{width:100%;border-collapse:collapse;font:14px/1.45 var(--sans)}
+table.quadro th,table.quadro td{border-top:1px solid var(--linha);padding:7px 8px;text-align:left;vertical-align:top}
+table.quadro th{color:var(--suave);font-weight:600;background:var(--papel)}
+details.rag{margin-top:18px;border:1px solid var(--linha);border-radius:var(--r2);padding:8px 12px}details.rag summary{cursor:pointer;font:600 14px var(--sans)}details.rag ul{margin:8px 0;font:14px var(--serif)}
+.painel-caso{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:620px){.painel-caso{grid-template-columns:1fr}}
+.cartao{border:1px solid var(--linha);border-radius:var(--r1);padding:12px 14px;background:var(--papel);display:flex;flex-direction:column;gap:4px;min-width:0}
+.cartao.largo{grid-column:1/-1;background:var(--folha)}
+.cartao strong{font:600 16.5px/1.35 var(--serif)}.cartao .nat{align-self:flex-start;margin-top:2px}
+.rot-c{font:600 12.5px var(--sans);color:var(--suave)}
+ul.medidas{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+ul.medidas li{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font:16px/1.4 var(--serif)}ul.medidas li .ver{margin-left:auto}
+ul.normas-c{margin:2px 0 0;padding-left:18px;font:15.5px/1.5 var(--serif)}
+.st-m{font:700 11.5px var(--sans);letter-spacing:.03em;padding:2px 9px;border-radius:99px;border:1.5px solid;white-space:nowrap;min-width:92px;text-align:center}
+.st-pedida{color:var(--ourot);border-color:var(--ouro)}.st-autorizada,.st-determinada{color:var(--ok);border-color:var(--ok)}.st-negada{color:var(--alerta);border-color:var(--alerta)}.st-parcial{color:var(--ourot);border-color:var(--ok)}
+details.mais{border-top:1px solid var(--linha)}details.mais:last-child{border-bottom:1px solid var(--linha)}
+details.mais summary{cursor:pointer;padding:11px 2px;font:600 15px var(--sans);color:var(--texto);list-style:none}
+details.mais summary::-webkit-details-marker{display:none}details.mais summary::before{content:"▸ ";color:var(--ouro)}details.mais[open] summary::before{content:"▾ "}
+details.mais>*:not(summary){margin-bottom:12px}
+.aviso-div{display:block;margin-top:4px;font:600 12.5px var(--sans);color:var(--alerta)}
+.barra-doc{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+#gaveta{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--folha);border-left:1px solid var(--linha);box-shadow:-8px 0 30px rgba(0,0,0,.18);z-index:50;display:flex;flex-direction:column}
+#gaveta[hidden]{display:none!important}
+.gaveta-cab{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--linha);font:15px var(--sans)}
+.gaveta-cab button{margin-left:auto}.gaveta-cab .sub a{color:var(--ourot)}
+#gaveta #autos{flex:1;overflow:auto;padding:14px 18px;max-height:none;border-top:0;white-space:pre-wrap;font:15.5px/1.7 var(--serif)}
+@media (min-width:1200px){body.com-gaveta main{padding-right:560px}}
+.limites{margin:12px 0 0;font:13px/1.5 var(--sans);color:var(--suave);border-left:3px solid var(--linha);padding-left:10px}
+/* ===== tema creme + azul-marinho ===== */
+body{background:var(--papel)}
+header{background:linear-gradient(180deg,#16244a,#14213d);border-bottom:3px solid var(--ouro)}
+.cab{border-bottom:0}
+.selo{background:#efe5cf;color:#5a4a1e}
+h2{color:var(--tinta)}
+.folha{background:var(--folha);border:1px solid var(--linha);box-shadow:var(--sombra);border-radius:14px}
+#entrada textarea{background:#fffefa;border-color:var(--linha)}
+#entrada textarea:focus{border-color:var(--tinta2);outline:none;box-shadow:0 0 0 3px rgba(31,52,97,.12)}
+.btn{background:var(--tinta);box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.btn:hover{background:var(--tinta2)}
+.btn.sec{background:var(--folha);color:var(--tinta);border:1px solid #cfc3aa}
+.btn.sec:hover{border-color:var(--tinta);background:#fff}
+.abas{border-bottom-color:var(--linha)}
+.abas button{color:var(--suave)}
+.abas button[aria-selected="true"]{color:var(--tinta);border-bottom-color:var(--ouro)}
+.cartao{background:var(--creme2);border-color:var(--linha);border-radius:12px}
+.cartao.largo{background:#fffdf9}
+.entender{background:#fbf1dc;border-left-color:var(--ouro);border-radius:0 12px 12px 0}
+dl.ident{border-color:var(--linha);background:#fffdf9}
+dl.ident dt{background:var(--creme2)}
+.cit{background:var(--creme2)}
+.oficial{background:#fffdf9}.oficial .of-cab{background:var(--creme2)}
+.pergunte{background:var(--creme2)}
+.linha-p input{background:#fffefa}
+details.q{border-color:var(--linha)}
+.atalhos button,.sugestoes button{background:#fffdf9;border-color:#ddd0b6}
+.atalhos button:hover,.sugestoes button:hover{border-color:var(--ouro);background:#fff}
+.f-documento{color:var(--tinta);border-color:var(--tinta)}
+table.quadro th{background:var(--creme2)}
+#gaveta{background:#fffcf6;border-left-color:var(--linha)}
+.gaveta-cab{background:var(--creme2)}
+.limites{border-left-color:var(--ouro)}
+/* ===== perguntas e blocos claramente clicáveis ===== */
+.dica-clique{margin:4px 0 10px;font:600 14px var(--sans);color:var(--tinta)}
+details.q{border:1px solid var(--linha);border-radius:12px;background:#fffdf9;margin:8px 0;transition:border-color .15s,box-shadow .15s}
+details.q:last-of-type{border-bottom:1px solid var(--linha)}
+details.q:hover{border-color:var(--ouro);box-shadow:0 2px 10px rgba(20,33,61,.08)}
+details.q[open]{border-color:var(--tinta2);box-shadow:0 2px 12px rgba(20,33,61,.10)}
+details.q summary{padding:14px 14px;flex-wrap:wrap;row-gap:6px}
+details.q summary:hover{background:var(--creme2);border-radius:12px}
+details.q summary::after{content:"Ver resposta ▾";font:600 13px var(--sans);color:#fff;background:var(--tinta);border-radius:99px;padding:5px 12px;margin-left:10px;white-space:nowrap}
+details.q[open] summary::after{content:"Fechar ▴";background:var(--folha);color:var(--tinta);border:1px solid var(--tinta)}
+details.q .corpo{padding:0 16px 16px 2.8em}
+details.mais summary{display:flex;align-items:center;gap:8px;border-radius:10px;padding:12px 8px}
+details.mais summary:hover{background:var(--creme2)}
+details.mais summary::after{content:"Abrir ▾";margin-left:auto;font:600 12.5px var(--sans);color:var(--tinta);border:1px solid #cfc3aa;border-radius:99px;padding:3px 11px;background:#fffdf9}
+details.mais[open] summary::after{content:"Fechar ▴"}
+details.rag summary::after{content:" — clique para abrir";font-weight:400;color:var(--suave)}
+@media (max-width:620px){details.q summary::after{margin-left:auto}}
+footer{border-top:1px solid var(--linha);padding:22px 0;color:var(--suave);font:13px/1.6 var(--sans)}
+@media (prefers-reduced-motion:reduce){.gira{animation:none}}
+@media print{header,.selo,#entrada,.atalhos,.ver,footer{display:none}#mesa{display:block}#autosBox{display:none}.folha{border:0}}
+/* ===== cabeçalho do STF em Foco ===== */
+.logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:700 20px var(--sans);padding:12px 0}
+.logo svg{width:34px;height:34px}.logo b{color:var(--ouro)}
+.menu{display:flex;gap:2px;overflow-x:auto;padding-bottom:6px}
+.menu a{color:#dfe6f3;text-decoration:none;padding:8px 12px;border-radius:8px;white-space:nowrap;font:14px var(--sans)}
+.menu a:hover,.menu a.on{background:var(--tinta2);color:#fff}
+.busca{float:right;margin-top:12px;max-width:50%}.busca input{width:260px;max-width:100%;padding:8px 12px;border-radius:8px;border:0;font:14px var(--sans)}
+.menu{clear:both}
+.titulo{padding-top:22px}.titulo h1{font:600 28px/1.2 var(--serif);color:var(--tinta);margin:0 0 6px}
+.titulo p{margin:0;color:var(--suave);font:15px/1.5 var(--sans);max-width:75ch}
+.titulo .sub-marca{color:var(--suave)}
+@media print{.titulo p,#do-portal{display:none}}
+.reais{margin-top:14px}.reais label{display:block;font:600 14px var(--sans);margin-bottom:6px}
+.reais select{flex:1;min-width:0;padding:10px 12px;border:1px solid var(--linha);border-radius:var(--r2);background:var(--folha);color:var(--texto);font:15px var(--sans)}
+@media (max-width:620px){.reais .linha-p{flex-direction:column}}
+#b-classe{flex:0 0 110px}#b-lista ul{list-style:none;margin:10px 0 0;padding:0;max-height:320px;overflow:auto}
+#b-lista li{display:flex;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid var(--linha);padding:8px 2px;font:14px/1.4 var(--sans)}
+#b-lista li .btn{padding:6px 14px;font-size:13px;white-space:nowrap}
+@media (max-width:620px){#b-classe{flex:none}}
+</style>
+</head>
+<body>
+<div class="selo">Projeto acadêmico independente, sem vínculo com o Supremo Tribunal Federal. Ferramenta de apoio ao estudo: confira sempre a decisão original.</div>
+<header><div class="wrap"><a class="logo" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="6" width="34" height="4" fill="#b08a3e"/><path d="M6 12h28M9 12v18M16 12v18M24 12v18M31 12v18" stroke="#fff" stroke-width="3"/><rect x="3" y="31" width="34" height="4" fill="#b08a3e"/></svg><span>STF em <b>Foco</b></span></a>
+<form class="busca" action="index.html" role="search" onsubmit="location.href='index.html#/busca?q='+encodeURIComponent(this.q.value);return false"><input type="search" name="q" placeholder="Pesquisar no site" aria-label="Pesquisar no site"></form>
+<nav class="menu" aria-label="Menu principal"><a href="index.html#/">Início</a><a href="entenda.html" class="on" aria-current="page">Entenda a decisão</a><a href="index.html#/ministros">Ministros</a><a href="index.html#/processos">Processos</a><a href="index.html#/decisoes">Decisões</a><a href="index.html#/noticias">Notícias</a><a href="index.html#/indicacoes">Indicações</a><a href="index.html#/consultas">Votação</a><a href="index.html#/glossario">Glossário</a><a href="index.html#/busca">Pesquisa avançada</a><a href="index.html#/sobre">Sobre</a></nav></div></header>
+
+<div class="wrap titulo"><h1>Entenda a decisão <span class="sub-marca">com o Júri Acadêmico</span></h1>
+<p>Cole uma decisão, despacho, sentença, mandado ou representação e entenda o que aconteceu, por que aconteceu e qual é o fundamento legal. Cada resposta mostra de onde saiu.</p>
+<div id="do-portal"></div></div>
+
+<main class="wrap">
+  <section id="entrada" class="folha" aria-labelledby="t-entrada">
+    <h2 id="t-entrada">Documento</h2>
+    <p class="sub">Decisão, despacho, sentença, acórdão, mandado, representação da Polícia Federal, denúncia ou parecer. Cole o texto. Não envie documentos sob sigilo.</p>
+    <label for="txt" class="ui" style="position:absolute;left:-9999px">Texto do documento</label>
+    <textarea id="txt" spellcheck="false" placeholder="Cole aqui o texto do documento…"></textarea>
+    <div class="acoes">
+      <button id="go" class="btn">Analisar o documento</button>
+      <label class="btn sec arquivo" hidden>Enviar PDF<input type="file" id="pdf" accept="application/pdf,.pdf,.txt,text/plain"></label>
+      <button id="clr" class="btn sec">Limpar</button>
+      <span id="cnt" class="conta">0 caracteres</span>
+    </div>
+    <div class="reais"><label for="qual">Ou escolha uma decisão real do STF</label>
+      <div class="linha-p"><select id="qual"></select><button type="button" id="ex" class="btn sec">Analisar a escolhida</button></div></div>
+    <form class="reais" id="busca-stf"><label for="b-num">Ou busque um processo no portal do STF</label>
+      <div class="linha-p"><select id="b-classe" aria-label="Classe do processo">ADI ADPF ADC ADO RE ARE HC RHC MS Rcl Pet Inq AP MI ACO</select><input id="b-num" inputmode="numeric" placeholder="Número. Ex.: 743" required><button class="btn sec" id="b-ir">Buscar decisões</button></div></form>
+    <div id="b-lista" aria-live="polite"></div>
+    <div class="estilo" role="radiogroup" aria-label="Modo de análise">Modo:
+      <label><input type="radio" name="modo" value="simples"> simples</label>
+      <label><input type="radio" name="modo" value="detalhado" checked> detalhado</label>
+      <label><input type="radio" name="modo" value="investigacao"> investigação</label>
+      <span class="sub" id="modo-ajuda" style="margin:0">Linguagem técnica e objetiva, com dispositivos legais.</span>
+    </div>
+    <p class="limites"><strong>O que o Júri Acadêmico ainda não faz:</strong> ler arquivos PDF, abrir links de processos, pesquisar jurisprudência do STF/STJ. Base de leis oficial: Constituição (com ADCT), CPP, Lei 9.868/1999 e Lei 9.882/1999 — normas fora dela aparecem marcadas.</p>
+    <div id="msg" role="status" aria-live="polite"></div>
+  </section>
+
+  <div id="mesa" hidden>
+    <div class="barra-doc"><button class="btn sec" id="abre-doc">Ver documento original</button><span class="sub" style="margin:0">Cada resposta tem “Ver no texto”: o documento abre ao lado com o trecho marcado.</span></div>
+    
+
+    <section class="folha" aria-label="Análise do documento">
+      <div class="abas" role="tablist" aria-label="Partes da análise">
+        <button role="tab" id="tab-perg" aria-controls="p-perg" aria-selected="true">12 perguntas<span class="qt" id="qt-perg"></span></button>
+        <button role="tab" id="tab-fund" aria-controls="p-fund" aria-selected="false" tabindex="-1">Fundamentos legais<span class="qt" id="qt-fund"></span></button>
+        <button role="tab" id="tab-termos" aria-controls="p-termos" aria-selected="false" tabindex="-1">Termos<span class="qt" id="qt-termos"></span></button>
+        <button role="tab" id="tab-geral" aria-controls="p-geral" aria-selected="false" tabindex="-1">Visão geral</button>
+      </div>
+
+      <div class="painel" id="p-geral" role="tabpanel" aria-labelledby="tab-geral" tabindex="0" hidden>
+        <div class="bloco" id="b-painel" hidden><h2>Painel do caso</h2><div class="painel-caso" id="painel"></div></div>
+        <div class="bloco" id="b-entender" hidden><div class="entender"><h2>O que você precisa entender</h2><p id="entender"></p></div></div>
+        <div class="bloco" id="b-caminho" hidden><h2>O caminho do raciocínio</h2><p class="sub">Do acontecimento à decisão, etapa por etapa.</p><ol class="caminho" id="caminho"></ol></div>
+        <div class="bloco" id="b-mais">
+          <details class="mais"><summary>Resumo completo do caso</summary><p class="resumo" id="resumo"></p><p class="modo" id="modo"></p></details>
+          <details class="mais"><summary>Sobre este tipo de documento</summary><div id="doc"></div></details>
+          <details class="mais" id="b-enq"><summary>Enquadramento jurídico <span class="geral">explicação</span></summary><dl class="ident" id="enq"></dl></details>
+          <details class="mais" open><summary>Identificação do caso</summary><p class="sub">Extraída pela IA e conferida automaticamente com o texto do documento.</p><dl class="ident" id="ident"></dl></details>
+        </div>
+      </div>
+
+      <div class="painel" id="p-perg" role="tabpanel" aria-labelledby="tab-perg" tabindex="0">
+        <form class="pergunte" onsubmit="perguntar(event)">
+          <label for="perg">Pergunte sobre este documento</label>
+          <div class="linha-p"><input id="perg" maxlength="500" autocomplete="off" placeholder="Ex.: Por que o juiz chegou a essa conclusão?"><button class="btn" id="pbt">Perguntar</button></div>
+          <div class="sugestoes" id="sugestoes"></div>
+          <p class="sub" style="margin:6px 0 0">A resposta usa o documento original como referência e consulta a base de leis.</p>
+        </form>
+        <div id="livres" aria-live="polite"></div>
+        <h2 style="margin-top:22px">As 12 perguntas-chave</h2>
+        <p class="sub">Cada resposta indica a fonte: <span class="fonte f-documento">No documento</span> <span class="fonte f-lei">Na lei</span> <span class="fonte f-interpretacao">Interpretação</span> <span class="fonte f-nao_informado">Não informado</span></p>
+        <div class="atalhos" id="qs" role="group" aria-label="Ir para a pergunta"></div>
+        <p class="dica-clique">👆 Clique em uma pergunta para ver a resposta.</p>
+        <div id="ans" aria-live="polite"></div>
+        <div id="quadro"></div>
+        <div class="acoes"><button class="btn sec" id="cp">Copiar relatório</button><button class="btn sec" id="pr" onclick="print()">Imprimir</button></div>
+      </div>
+
+      <div class="painel" id="p-fund" role="tabpanel" aria-labelledby="tab-fund" tabindex="0" hidden>
+        <p class="sub">Normas aplicáveis ao caso, com o texto oficial do Planalto. “O que diz” é explicação; “Como se relaciona com o caso” vem da análise do documento.</p>
+        <div id="fund"></div>
+        <div id="rag"></div>
+      </div>
+
+      <div class="painel" id="p-termos" role="tabpanel" aria-labelledby="tab-termos" tabindex="0" hidden>
+        <dl class="termos" id="termos"></dl>
+      </div>
+    </section>
+  </div>
+</main>
+<aside id="gaveta" hidden aria-label="Documento original">
+  <div class="gaveta-cab"><strong>Documento original</strong><span class="sub" id="gaveta-info" style="margin:0"></span><button class="btn sec" id="fecha-doc" aria-label="Fechar o documento">Fechar</button></div>
+  <div id="autos" tabindex="0"></div>
+</aside>
+<footer><div class="wrap">Júri Acadêmico — Entenda a decisão é um protótipo acadêmico, sem vínculo com o STF, a Polícia Federal ou qualquer órgão. É ferramenta de apoio ao estudo e não substitui a leitura do documento nem orientação jurídica. As respostas da inteligência artificial podem conter erros: por isso cada uma indica a fonte (documento, lei ou interpretação) e o trecho, que a página confere no texto. O documento não é guardado por nós; ele é enviado ao Google Gemini apenas para gerar a análise. Não envie documentos sob sigilo.</div></footer>
+
+<script>
+/* ===== Configuração: endereço da função no Supabase (vazio = só regras e exemplo) ===== */
+const CONFIG = {
+  api: "https://aubxvojtwumithlghqwb.supabase.co/functions/v1/juria",
+  apikey: "sb_publishable_gA2WHqUXv3VOby_2C-M2Wg_qi9CF4G2"   // chave PUBLICÁVEL do Supabase (pública por natureza), nunca a do Gemini
+};
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm = s => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[“”«»"']/g, "").replace(/\s+/g, " ").trim().toLowerCase();
+
+const PERGUNTAS = [
+  ["aconteceu","O que aconteceu?"],["orgao","Por que o órgão entrou no caso?"],["motivacao","O que motivou a investigação?"],
+  ["objetivo","Qual era o objetivo?"],["envolvidos","Quem está envolvido?"],["objeto","O que está sendo investigado ou julgado?"],
+  ["lei","Onde está previsto na lei?"],["porque","Por que a medida foi autorizada ou negada?"],["tema","Qual é o tema jurídico?"],
+  ["entendimento","Qual é o entendimento do juiz?"],["proximos","O que acontece agora?"],["conclusao","Qual é a conclusão?"]
+];
+const FONTES = { documento: "No documento", lei: "Na lei", interpretacao: "Interpretação", nao_informado: "Não informado" };
+const SUGESTOES = ["Por que o juiz chegou a essa conclusão?", "Qual foi a participação da Polícia Federal?", "O que exatamente está sendo julgado?", "Isso significa que alguém foi condenado?"];
+
+/* ===== Regras sem IA ===== */
+function trechoAo(texto, i, len){ const a = Math.max(0, i - 60), b = Math.min(texto.length, i + len + 120); return (a ? "…" : "") + texto.slice(a, b).replace(/\s+/g, " ").trim() + (b < texto.length ? "…" : ""); }
+function regras(t){
+  const out = [];
+  const pr = /\b(ADPF|ADI|ADC|ADO|ARE|RE|RHC|HC|MS|Rcl|Pet|Inq|AP|MI|ACO)\s*(?:n[ºo°.]?\s*)?(\d{1,3}(?:\.\d{3})+|\d+)\b/i.exec(t);
+  const LONGO = [["ARGUIÇÃO DE DESCUMPRIMENTO DE PRECEITO FUNDAMENTAL","ADPF"],["AÇÃO DIRETA DE INCONSTITUCIONALIDADE POR OMISSÃO","ADO"],["AÇÃO DIRETA DE INCONSTITUCIONALIDADE","ADI"],["AÇÃO DECLARATÓRIA DE CONSTITUCIONALIDADE","ADC"],["RECURSO EXTRAORDINÁRIO COM AGRAVO","ARE"],["RECURSO EXTRAORDINÁRIO","RE"],["RECURSO ORDINÁRIO EM HABEAS CORPUS","RHC"],["HABEAS CORPUS","HC"],["MANDADO DE SEGURANÇA","MS"],["RECLAMAÇÃO","Rcl"],["AÇÃO PENAL","AP"],["INQUÉRITO","Inq"]];
+  const pl = new RegExp("(" + LONGO.map(x => x[0]).join("|") + ")\\s*(?:n[ºo°.]?\\s*)?(\\d{1,3}(?:\\.\\d{3})+|\\d+)", "i").exec(t);
+  const sig = (s, n) => s.toUpperCase().replace("RCL","Rcl").replace("PET","Pet").replace("INQ","Inq") + " " + n;
+  if (pl && (!pr || pl.index <= pr.index)) out.push(["Processo", sig(LONGO.find(x => norm(x[0]) === norm(pl[1]))[1], pl[2]) + " (" + pl[1].toLowerCase() + ")", trechoAo(t, pl.index, pl[0].length)]);
+  else if (pr) out.push(["Processo", sig(pr[1], pr[2]), trechoAo(t, pr.index, pr[0].length)]);
+  const rl = /RELATORA?\s*(?:\(A\))?\s*:?\s*(?:O\s+|A\s+)?(MIN(?:ISTRO|ISTRA|\.)?\s+[A-ZÀ-Ú][A-ZÀ-Úa-zà-ú.'\- ]{2,40}?)(?=\s*(?:\n|REQTE|RECTE|IMPTE|AGTE|PACTE|ADV|$|\.))/i.exec(t)
+        || /Relator(?:a)?(?:\(a\))?\s*,?\s*(?:o|a)?\s*(?:eminente\s+)?Min(?:istro|istra|\.)\s+([A-ZÀ-Ú][a-zà-ú]+(?:\s+(?:de\s+|da\s+|do\s+)?[A-ZÀ-Ú][a-zà-ú]+){0,3})/.exec(t);
+  if (rl) out.push(["Relator(a)", rl[1].replace(/\s+/g, " ").trim(), trechoAo(t, rl.index, rl[0].length)]);
+  const PAPEL = {REQTE:"Requerente (quem entrou)",REQDO:"Requerido (contra quem)",RECTE:"Recorrente (quem recorreu)",RECDO:"Recorrido",IMPTE:"Impetrante (quem entrou)",IMPDO:"Impetrado",AGTE:"Agravante",AGDO:"Agravado",INTDO:"Interessado",PACTE:"Paciente",AM:"Amigo da Corte (amicus curiae)"};
+  const rp = /^\s*(REQTE|REQDO|RECTE|RECDO|IMPTE|IMPDO|AGTE|AGDO|INTDO|PACTE|AM)\.?\s*(?:\([A-Z\/]+\)|CURIAE\.?)?\s*:?\s*(.+)$/gim; let m; const vistos = new Set();
+  while ((m = rp.exec(t)) && out.length < 14){ const k = m[1].toUpperCase(), v = m[2].trim().slice(0,140); if (!v || vistos.has(k+v)) continue; vistos.add(k+v); out.push([PAPEL[k]||k, v, trechoAo(t, m.index, m[0].length)]); }
+  const ar = /\b(art(?:igo)?s?\.?\s*\d+[ºo°]?(?:[^.;\n]{0,50}?)?\s(?:da|na|à)\s+(?:Constituição(?:\s+(?:Federal|da\s+República))?|CF(?:\/88)?|Carta\s+Magna))/gi; const arts = new Map();
+  while ((m = ar.exec(t)) && arts.size < 8){ const k = norm(m[1]); if (!arts.has(k)) arts.set(k, [m[1].replace(/\s+/g," "), trechoAo(t, m.index, m[0].length)]); }
+  arts.forEach(([v, tr]) => out.push(["Artigo da Constituição citado", v, tr]));
+  const RES = ["julgo procedente","julgo improcedente","julgo parcialmente procedente","nego seguimento","nego provimento","dou provimento","defiro a medida cautelar","defiro o pedido","indefiro","concedo a ordem","denego a ordem","referend","por unanimidade","por maioria","julgou procedente","julgou improcedente","negou provimento","deu provimento"];
+  const nt = norm(t); for (const r of RES){ const i = nt.indexOf(norm(r)); if (i >= 0){ out.push(["Indício do resultado", "“" + r + "”", trechoAo(t, Math.min(i, t.length-1), r.length)]); break; } }
+  return out;
+}
+
+/* ===== Conferência do trecho ===== */
+function confere(texto, trecho){
+  const segs = segmentos(trecho).map(norm).filter(Boolean); if (!segs.length) return "na";
+  const tx = norm(texto);
+  // cada pedaço precisa existir no documento (inteiro, ou ao menos os primeiros 80 caracteres dele)
+  return segs.every(sg => tx.includes(sg) || (sg.length > 30 && tx.includes(sg.slice(0, 80)))) ? "ok" : "bad";
+}
+
+/* ===== Exemplo pronto (fictício, para demonstração e pitch) ===== */
+const EXEMPLOS = [
+  { arquivo: "exemplos/adi-8050-mc.txt", processo: "ADI 8050", nome: "ADI 8.050 · energia e baterias", titulo: "ADI 8.050 MC/DF — Rel. Min. Cristiano Zanin — decisão de 30/11/2026", fonte: "https://portal.stf.jus.br/processos/detalhe.asp?incidente=7755427" },
+  { arquivo: "exemplos/adi-7591-mc.txt", processo: "ADI 7591", nome: "ADI 7591 · trabalho nos portos", titulo: "ADI 7591 MC/DF — Min. Alexandre de Moraes — decisão de 30/11/2026", fonte: "https://portal.stf.jus.br/processos/detalhe.asp?incidente=6834067" },
+  { arquivo: "exemplos/adpf-743.txt", processo: "ADPF 743", nome: "ADPF 743 · incêndios na Amazônia e no Pantanal", titulo: "ADPF 743/DF — Min. Flávio Dino — decisão de 01/12/2026", fonte: "https://portal.stf.jus.br/processos/detalhe.asp?incidente=6007933" },
+  { arquivo: "exemplos/adpf-1212-mc.txt", processo: "ADPF 1212", nome: "ADPF 1212 · loterias municipais", titulo: "ADPF 1212 MC/SP — Rel. Min. Nunes Marques — decisão de 03/12/2025", fonte: "https://portal.stf.jus.br/processos/detalhe.asp?incidente=7191271" },
+];
+
+/* ===== Tela ===== */
+let atual = null, textoAtual = "", ORIGEM = "";
+const txt = $("#txt");
+txt.addEventListener("input", e => { if (e.isTrusted) ORIGEM = ""; $("#cnt").textContent = txt.value.length.toLocaleString("pt-BR") + " caracteres"; });
+$("#abre-doc").onclick = () => { $("#autos").innerHTML = esc(textoAtual); abreDoc(); $("#autos").scrollTop = 0; };
+$("#fecha-doc").onclick = fechaDoc;
+$("#clr").onclick = () => { ORIGEM = ""; fechaDoc(); txt.value = ""; txt.dispatchEvent(new Event("input")); $("#mesa").hidden = true; msg(""); txt.focus(); };
+$("#qual").innerHTML = EXEMPLOS.map((e, i) => `<option value="${i}">${e.nome}</option>`).join("");
+{ const q = new URLSearchParams(location.search), i = EXEMPLOS.findIndex(e => e.processo === `${(q.get("sigla") || "").toUpperCase()} ${q.get("num")}`); if (i >= 0) $("#qual").value = i; }
+$("#ex").onclick = async () => {
+  if ($("#go").disabled) return;
+  const escolhido = EXEMPLOS[$("#qual").value];
+  try{ const r = await fetch(escolhido.arquivo); if (!r.ok) throw new Error("arquivo não encontrado"); txt.value = await r.text(); txt.dispatchEvent(new Event("input")); }
+  catch(e){ return msg("Não foi possível carregar a decisão de exemplo: " + esc(e.message), "erro"); }
+  ORIGEM = `Decisão real e pública do STF: ${escolhido.titulo}. <a href="${escolhido.fonte}" target="_blank" rel="noopener">Ver no portal do STF ↗</a>`;
+  entender();
+};
+$("#go").onclick = entender;
+function msg(t, cls){ $("#msg").innerHTML = t ? `<div class="msg ${cls||"info"}">${t}</div>` : ""; }
+
+async function entender(){
+  const t = txt.value.trim();
+  if (t.length < 300) return msg("Cole o texto completo do documento, com pelo menos alguns parágrafos.", "erro");
+  if (t.length > 150000) return msg("O documento passa de 150 mil caracteres. Envie as partes principais.", "erro");
+  mostrar(t, null, "");
+  if (!CONFIG.api){ msg("A inteligência artificial não está ligada neste site. A identificação do caso abaixo foi feita por regras. Use “Ver um exemplo” para ver a análise completa."); return; }
+  const bt = $("#go"); bt.disabled = true; bt.textContent = "Analisando…";
+  atual = {};
+  await carregaLeis();
+  await analisarPartes(t, ["analise", "juridico"]);
+  bt.disabled = false; bt.textContent = "Analisar o documento";
+}
+
+let pendentes = [];
+async function refazer(){ const b = $("#refaz"); if (b){ b.disabled = true; b.textContent = "Tentando…"; } await analisarPartes(textoAtual, pendentes); }
+async function analisarPartes(t, partes){
+  const normas = normasParaIA(t);
+  if (atual === null || typeof atual !== "object") atual = {};
+  pintar(atual, $("#modo").textContent, true);
+  const erros = [], modelos = new Set(); pendentes = [];
+  msg('<span class="gira" aria-hidden="true"></span>Lendo a decisão. As partes aparecem conforme ficam prontas (de 10 a 60 segundos).');
+  await Promise.all(partes.map(parte => chamarIA({ texto: t, parte, modo: modo(), normas }).then(d => {
+    if (textoAtual !== t) return;
+    if (d.modelo) modelos.add(d.modelo); delete d.modelo;
+    const antes = atual.consultadas || []; if (d.rag_status && d.rag_status !== "ok") atual.rag_falhou = true; delete d.rag_status;
+    Object.assign(atual, d); atual.consultadas = juntaConsultadas(antes, d.consultadas); pintar(atual, "Análise gerada por inteligência artificial (Google Gemini, " + [...modelos].join(", ") + "). Confira cada resposta no trecho indicado.", true);
+  }).catch(e => { erros.push(e.message); pendentes.push(parte); })));
+  if (textoAtual === t) pintar(atual, $("#modo").textContent, false);
+  const qual = pendentes.map(p => p === "analise" ? "análise e 12 perguntas" : "fundamentos legais e termos").join(" e ");
+  msg(erros.length ? esc([...new Set(erros)].join(" ")) + " Faltou: " + qual + '. <button class="btn sec" id="refaz" onclick="refazer()" style="margin-left:8px;padding:6px 12px">Tentar de novo</button>' : "", erros.length ? "erro" : "");
+}
+
+async function chamarIA(corpo){
+  const r = await fetch(CONFIG.api, { method:"POST", headers:{ "Content-Type":"application/json", ...(CONFIG.apikey ? { apikey: CONFIG.apikey, Authorization: "Bearer " + CONFIG.apikey } : {}) }, body: JSON.stringify(corpo) });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.mensagem || ("Erro " + r.status + "."));
+  return d;
+}
+
+function limpaTrecho(t){ return String(t || "").replace(/^…|…$/g, "").trim(); }
+// partes contínuas de um trecho (a IA às vezes junta pedaços com "..." ou "[...]")
+function segmentos(t){ return limpaTrecho(t).split(/\s*(?:\[\s*\.\.\.\s*\]|\(\s*\.\.\.\s*\)|\.\.\.|…)\s*/).map(x => x.trim()).filter(x => x.length > 8); }
+function regexDoTrecho(tr){
+  const seg = segmentos(tr)[0] || limpaTrecho(tr);
+  const palavras = norm(seg).split(" ").filter(w => /[a-z0-9]/.test(w)).slice(0, 14);
+  if (palavras.length < 2) return null;
+  const AM = {a:"aáàâãä",e:"eéèêë",i:"iíìîï",o:"oóòôõö",u:"uúùûü",c:"cç"};
+  const pal = w => [...w].map(ch => AM[ch] ? "[" + AM[ch] + "]" : ch.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("");
+  return new RegExp(palavras.map(pal).join("[\\s\"'“”«».,;:()\\-–—]+"), "i");
+}
+function abreDoc(){ $("#gaveta").hidden = false; document.body.classList.add("com-gaveta"); }
+function fechaDoc(){ $("#gaveta").hidden = true; document.body.classList.remove("com-gaveta"); }
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#gaveta").hidden) fechaDoc(); });
+function marcar(trecho){
+  abreDoc();
+  const box = $("#autos"); const t = textoAtual; const re = regexDoTrecho(trecho);
+  const m = re && re.exec(t);
+  if (!m){ box.innerHTML = esc(t); return false; }
+  box.innerHTML = esc(t.slice(0, m.index)) + '<mark id="hl">' + esc(m[0]) + "</mark>" + esc(t.slice(m.index + m[0].length));
+  const hl = $("#hl"); box.scrollTop = Math.max(0, hl.offsetTop - box.offsetTop - box.clientHeight / 3);
+  hl.scrollIntoView({ block: "center" });
+  return true;
+}
+function botaoVer(trecho){ return trecho ? `<button class="ver" data-t="${esc(limpaTrecho(trecho))}">Ver no texto</button>` : ""; }
+
+/* ===== Texto oficial das leis (Planalto, leis.json) ===== */
+let LEIS = null;
+async function carregaLeis(){ if (LEIS) return LEIS; try{ const r = await fetch("leis.json"); LEIS = (await r.json()).leis; }catch{ LEIS = {}; } return LEIS; }
+const modo = () => (document.querySelector('input[name="modo"]:checked') || {}).value || "detalhado";
+const AJUDA_MODO = { simples: "Explica como se ensinasse alguém sem formação jurídica.", detalhado: "Linguagem técnica e objetiva, com dispositivos legais.", investigacao: "Reconstrói a sequência: o que ocorreu, por que a autoridade entrou, o que pediu e o que foi autorizado." };
+document.querySelectorAll('input[name="modo"]').forEach(r => r.onchange = () => { $("#modo-ajuda").textContent = AJUDA_MODO[modo()]; });
+function qualLei(t){
+  const n = norm(t);
+  if (/\badct\b|disposicoes constitucionais transitorias/.test(n)) return "ADCT";
+  if (/9\.?868/.test(n)) return "L9868";
+  if (/9\.?882/.test(n)) return "L9882";
+  if (/c[oó]digo de processo penal|\bcpp\b/.test(n)) return "CPP";
+  if (/constitui|\bcf\b|c\.f\.|carta magna|\bcrfb/.test(n)) return "CF";
+  return null;
+}
+// separa um texto em referências: "CF, art. 22, XXIV" / "art. 103, inciso VIII, da Constituição" / "Lei 9.868/1999, art. 10, § 1º"
+function referencias(t, padrao){
+  const out = [], re = /art(?:igo)?s?\.?\s*(\d+)(?:\s*[º°o](?![a-z]))?(?:\s*-\s*([A-Z]))?((?:[,\s]*(?:inciso|inc\.)?\s*[IVXLC]+\b(?![a-z]))?(?:[,\s]*(?:§|par[aá]grafo)\s*(?:\d+|[uú]nico)[º°o]?)?(?:[,\s]*(?:al[ií]nea\s*)?["“]?[a-z]["”]?(?=[\s,.;)]|$))?)/gi;
+  let m; while ((m = re.exec(t))){
+    // a lei é a mais próxima: o que vem logo depois na mesma citação ("art. 22 da CF") ou logo antes ("CF, art. 22")
+    const depois = t.slice(m.index + m[0].length, m.index + m[0].length + 80).split(/[;\n]|\bart(?:igo)?s?\.?\s*\d/i)[0];
+    const antes = t.slice(Math.max(0, m.index - 40), m.index).split(/[;\n]/).pop();
+    const lei = qualLei(depois) || qualLei(antes) || padrao;
+    if (!lei) continue;
+    const resto = m[3] || "", inc = (/(?:^|[,\s])(?:inciso\s*|inc\.\s*)?([IVXLC]+)\b/i.exec(resto) || [])[1], par = (/(?:§|par[aá]grafo)\s*(\d+|[uú]nico)/i.exec(resto) || [])[1];
+    const alin = (/al[ií]nea\s*["“]?([a-z])\b/i.exec(resto) || /["“]([a-z])["”]/.exec(resto) || /,\s*([a-z])(?=[\s,.;)]|$)/.exec(resto) || [])[1];
+    out.push({ lei, art: m[1] + (m[2] ? "-" + m[2].toUpperCase() : ""), inc: inc && inc.toUpperCase(), par: par && (/^\d/.test(par) ? par : "único"), alin: alin && alin.toLowerCase() });
+  }
+  const vistos = new Set(); return out.filter(r => { const k = r.lei + r.art + r.inc + r.par; if (vistos.has(k)) return false; vistos.add(k); return true; });
+}
+function trechoOficial(ref){
+  const L = LEIS && LEIS[ref.lei], art = L && L.artigos[ref.art]; if (!art) return null;
+  const linhas = art.split("\n"); let foco = -1;
+  let alinea = null;
+  if (ref.inc){
+    foco = linhas.findIndex(l => new RegExp("^" + ref.inc + "\\s*[-–—]").test(l));
+    if (foco > 0 && ref.alin){ for (let k = foco + 1; k < linhas.length && !/^[IVXLC]+\s*[-–—]/.test(linhas[k]); k++) if (new RegExp("^" + ref.alin + "\\)").test(linhas[k])){ alinea = linhas[k]; break; } }
+  }
+  else if (ref.par === "único") foco = linhas.findIndex(l => /^Par[aá]grafo [uú]nico/i.test(l));
+  else if (ref.par) foco = linhas.findIndex(l => new RegExp("^§\\s*" + ref.par + "º?\\b").test(l));
+  const rotulo = ({ CF: "CF", ADCT: "ADCT", CPP: "CPP" }[ref.lei] || L.nome.split(" (")[0]) + ", art. " + ref.art + (ref.inc ? ", " + ref.inc : "") + (alinea ? ", alínea " + ref.alin : "") + (ref.par ? ", § " + ref.par : "");
+  return { rotulo, url: L.url, caput: linhas[0], foco: foco > 0 ? linhas[foco] + (alinea ? "\n" + alinea : "") : null, completo: art };
+}
+function blocoOficial(ref){
+  const o = trechoOficial(ref); if (!o) return "";
+  const corpo = o.foco ? esc(o.caput) + "\n…\n<b>" + esc(o.foco) + "</b>" : esc(o.caput.length > 600 ? o.caput.slice(0, 600) + "…" : o.caput);
+  const temMais = o.foco || o.completo.length > o.caput.length + 5;
+  return `<div class="oficial"><div class="of-cab">Texto oficial · ${esc(o.rotulo)}<a href="${esc(o.url)}" target="_blank" rel="noopener">Planalto ↗</a></div><div class="of-txt">${corpo}</div>${temMais ? `<details><summary>Ver artigo completo</summary><pre>${esc(o.completo)}</pre></details>` : ""}</div>`;
+}
+function oficiaisDe(t, padrao){ return referencias(t, padrao).map(blocoOficial).filter(Boolean).slice(0, 4).join(""); }
+// textos oficiais enviados à IA (base para "o que diz")
+function normasParaIA(texto){
+  return referencias(texto, null).map(r => { const o = trechoOficial(r); return o && { ref: o.rotulo, texto: (o.foco ? o.caput + "\n" + o.foco : o.completo).slice(0, 2500) }; }).filter(Boolean).slice(0, 12);
+}
+
+const ROT_ENQ = [["classe","Classe processual"],["controle","Tipo de controle"],["tipo_decisao","Natureza da decisão"],["efeitos","Efeitos"],["competencia","Competência do STF"]];
+function aba(id){
+  document.querySelectorAll('.abas [role="tab"]').forEach(t => { const on = t.id === "tab-" + id; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; });
+  document.querySelectorAll(".painel").forEach(pn => pn.hidden = pn.id !== "p-" + id);
+}
+document.querySelectorAll('.abas [role="tab"]').forEach((t, n, all) => {
+  t.onclick = () => aba(t.id.slice(4));
+  t.onkeydown = e => { const k = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!k) return; const nx = all[(n + k + all.length) % all.length]; nx.focus(); aba(nx.id.slice(4)); };
+});
+
+function paginaDe(trecho){
+  if (!trecho || !/\[P[áa]gina \d+\]/i.test(textoAtual)) return "";
+  const re = regexDoTrecho(trecho), m = re && re.exec(textoAtual); if (!m) return "";
+  const antes = textoAtual.slice(0, m.index).match(/\[P[áa]gina (\d+)\]/gi); return antes ? "pág. " + antes[antes.length - 1].match(/\d+/)[0] : "";
+}
+function seloFonte(f){ const k = FONTES[f] ? f : "interpretacao"; return `<span class="fonte f-${k}">${FONTES[k]}</span>`; }
+function juntaConsultadas(a, b){ const v = new Set(), out = []; for (const x of [...(a || []), ...(b || [])]) if (x && !v.has(x.ref)){ v.add(x.ref); out.push(x); } return out; }
+const NATUREZA = { pedido: ["PEDIDO", "Este documento é um pedido: ainda não é uma autorização ou decisão."], "decisão": ["DECISÃO", "Este documento decide algo: concede, nega ou determina."], decisao: ["DECISÃO", "Este documento decide algo: concede, nega ou determina."], ordem: ["ORDEM", "Este documento formaliza uma ordem a ser cumprida."], "manifestação": ["MANIFESTAÇÃO", "Este documento expõe uma posição; não decide."], manifestacao: ["MANIFESTAÇÃO", "Este documento expõe uma posição; não decide."] };
+
+function mostrar(texto, ia, modoTxt){
+  textoAtual = texto; atual = ia; $("#mesa").hidden = false; aba("perg"); fechaDoc();
+  $("#autos").innerHTML = esc(texto); $("#gaveta-info").innerHTML = ORIGEM || "Texto enviado por você.";
+  REGRAS_DOC = regras(texto); // usadas só para conferir a identificação feita pela IA
+  $("#qs").innerHTML = PERGUNTAS.map(([id, p], n) => `<button data-q="${id}">${n + 1}. ${esc(p)}</button>`).join("") + `<button data-q="todas">Abrir todas</button>`;
+  $("#qs").querySelectorAll("button").forEach(b => b.onclick = () => abrir(b.dataset.q));
+  $("#sugestoes").innerHTML = SUGESTOES.map(q => `<button type="button">${esc(q)}</button>`).join("");
+  $("#sugestoes").querySelectorAll("button").forEach(b => b.onclick = () => { $("#perg").value = b.textContent; perguntar(new Event("submit")); });
+  $("#livres").innerHTML = ""; $("#perg").value = "";
+  pintar(ia, modoTxt, false);
+  $("#mesa").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+}
+
+const ESPERA = '<p class="sub"><span class="gira" aria-hidden="true"></span>Analisando…</p>';
+let REGRAS_DOC = [];
+// confere um campo da IA com o que as regras acharam no texto; devolve aviso se divergir
+function divergencia(campo, valor){
+  const c = norm(campo), v = norm(valor), dig = t => String(t).replace(/\D/g, "");
+  const achar = rot => REGRAS_DOC.find(([k]) => norm(k).startsWith(rot));
+  if (/processo|procedimento|numero/.test(c)){ const r = achar("processo"); if (r && dig(r[1]) && !dig(valor).includes(dig(r[1]).slice(0, 4))) return r[1]; }
+  if (/relator|juiz/.test(c)){ const r = achar("relator"); if (r){ const sob = norm(r[1]).replace(/^min(istro|istra)?\.?\s*/, "").split(" ").pop(); if (sob && !v.includes(sob)) return r[1]; } }
+  return "";
+}
+const SEM_IA = '<p class="sub">Disponível depois da análise por inteligência artificial.</p>';
+function pintar(ia, modoTxt, carregando){
+  const texto = textoAtual, temA = !!(ia && ia.respostas), temJ = !!(ia && ia.enquadramento);
+  const disp = (ia && ia.dispositivos) || [], termos = (ia && ia.termos) || [], cons = (ia && ia.consultadas) || [];
+  $("#qt-perg").textContent = temA ? "(12)" : "";
+  $("#qt-fund").textContent = disp.length ? "(" + disp.length + ")" : "";
+  $("#qt-termos").textContent = termos.length ? "(" + termos.length + ")" : "";
+  $("#modo").textContent = modoTxt || "";
+  // painel do caso
+  const d = temA && ia.documento;
+  const porIdP = temA ? Object.fromEntries((ia.respostas || []).map(r => [r.id, r])) : {};
+  $("#b-painel").hidden = !temA && !carregando;
+  if (temA){
+    const nat = d && (NATUREZA[norm(d.natureza)] || NATUREZA[d.natureza]);
+    const meds = (ia.medidas || []).filter(m => m && m.medida);
+    // primeira frase, sem cortar em abreviações jurídicas (art., inc., nº, fls.…)
+    const resumoCurto = t => { t = String(t || ""); const m = /^(.{20,240}?(?<!\b(?:art|arts|inc|al|n|nº|fl|fls|p|pág|ss|min|dr|dra|sr|sra))[.;])(\s|$)/i.exec(t); return m ? m[1] : (t.length > 240 ? t.slice(0, 237) + "…" : t); };
+    const normas = (ia.dispositivos || []).slice().sort((a, b) => (b.citada_no_documento ? 1 : 0) - (a.citada_no_documento ? 1 : 0)).map(x => x.norma).filter((n, i, a) => a.findIndex(m => norm(m) === norm(n)) === i).slice(0, 4);
+    const leiTxt = normas.length ? "" : (porIdP.lei && porIdP.lei.fonte !== "nao_informado" ? porIdP.lei.resposta : "");
+    $("#painel").innerHTML = `
+      <div class="cartao"><span class="rot-c">Documento</span><strong>${esc(d ? d.tipo : "—")}</strong>${nat ? `<span class="nat nat-${esc(nat[0].toLowerCase())}">${nat[0]}</span>` : ""}</div>
+      <div class="cartao"><span class="rot-c">Quem produziu</span><strong>${esc(d && d.orgao || "Não informado")}</strong><span class="sub" style="margin:0">${esc(d && d.autoridade || "")}</span></div>
+      <div class="cartao largo"><span class="rot-c">Medidas e situação</span>${meds.length ? `<ul class="medidas">${meds.map(m => { const st = norm(m.status).replace(/[^a-z]/g, ""); const lab = { pedida: "Pedida", autorizada: "Autorizada", negada: "Negada", determinada: "Determinada", parcial: "Concedida em parte" }[st] || m.status; return `<li><span class="st-m st-${esc(st)}">${esc(lab)}</span><span>${esc(m.medida)}</span>${m.trecho && confere(texto, m.trecho) === "ok" ? botaoVer(m.trecho) : ""}</li>`; }).join("")}</ul>` : '<p class="sub" style="margin:0">Nenhuma medida identificada.</p>'}</div>
+      <div class="cartao"><span class="rot-c">Normas citadas</span>${normas.length ? `<ul class="normas-c">${normas.map(n => `<li>${esc(n)}</li>`).join("")}</ul>` : `<span>${esc(resumoCurto(leiTxt) || (temJ ? "O documento não informa esse ponto." : "Aguardando os fundamentos…"))}</span>`}</div>
+      <div class="cartao"><span class="rot-c">Próximo passo</span><span>${esc(resumoCurto(porIdP.proximos && porIdP.proximos.resposta) || "O documento não informa esse ponto.")}</span></div>`;
+  } else $("#painel").innerHTML = carregando ? ESPERA : "";
+  // identificação do caso (IA) + conferência com o texto
+  const idf = (ia && ia.identificacao) || [];
+  $("#ident").innerHTML = idf.length ? idf.filter(x => x && x.campo && x.valor).map(x => {
+    const st = x.trecho ? confere(texto, x.trecho) : "na", div = divergencia(x.campo, x.valor), pg = st === "ok" ? paginaDe(x.trecho) : "";
+    return `<dt>${esc(x.campo)}</dt><dd>${esc(x.valor)}${st === "ok" ? botaoVer(x.trecho) : ""}${pg ? ` <span class="sub" style="margin:0">${pg}</span>` : ""}${div ? `<span class="aviso-div">⚠ Confira: o texto indica “${esc(div)}”.</span>` : ""}${st === "bad" ? '<span class="aviso-div">⚠ Trecho não localizado no documento.</span>' : ""}</dd>`;
+  }).join("") : (carregando ? `<dt>Situação</dt><dd>${ESPERA}</dd>` : `<dt>Situação</dt><dd class="sub">Disponível depois da análise por inteligência artificial.</dd>`);
+  // documento (detalhe)
+  if (d){
+    const nat = NATUREZA[norm(d.natureza)] || NATUREZA[d.natureza] || null;
+    $("#doc").innerHTML = `<div class="doc-cab"><span class="tipo-doc">${esc(d.tipo)}</span>${nat ? `<span class="nat nat-${esc(nat[0].toLowerCase())}">${nat[0]}</span>` : ""}</div>
+      <dl class="ident"><dt>Órgão</dt><dd>${esc(d.orgao || "O documento não informa esse ponto.")}</dd><dt>Autoridade</dt><dd>${esc(d.autoridade || "O documento não informa esse ponto.")}</dd></dl>
+      <p class="sub" style="margin-top:10px">${esc(d.explicacao || "")}${nat ? " " + nat[1] : ""}</p>`;
+  } else $("#doc").innerHTML = carregando ? ESPERA : "";
+  $("#b-entender").hidden = !(temA && ia.precisa_entender); $("#entender").textContent = temA ? (ia.precisa_entender || "") : "";
+  $("#resumo").innerHTML = temA ? esc(ia.resumo || "") : (carregando ? ESPERA : "");
+  const cam = (temA && ia.caminho) || [];
+  $("#b-caminho").hidden = !cam.length;
+  $("#caminho").innerHTML = cam.map(c => `<li><span class="etapa">${esc(c.etapa)}</span><p>${esc(c.descricao)}</p>${c.trecho && confere(texto, c.trecho) === "ok" ? `<blockquote class="cit">“${esc(c.trecho)}”${botaoVer(c.trecho)}</blockquote>` : ""}</li>`).join("");
+  // 12 perguntas
+  if (temA){
+    const porId = Object.fromEntries((ia.respostas || []).map(r => [r.id, r]));
+    $("#ans").innerHTML = PERGUNTAS.map(([id, p], n) => {
+      const r = porId[id] || { resposta: "O documento não informa esse ponto.", trecho: "", fonte: "nao_informado" };
+      const st = r.trecho ? confere(texto, r.trecho) : "na", pg = st === "ok" ? paginaDe(r.trecho) : "";
+      const chk = { ok: "✔ trecho conferido", bad: "⚠ trecho não localizado", na: "" }[st];
+      return `<details class="q" id="q-${id}"><summary><span class="n">${n + 1}</span>${esc(p)}<span class="st ${st}">${seloFonte(r.fonte)} ${chk}${pg ? " · " + pg : ""}</span></summary><div class="corpo"><p>${esc(r.resposta)}</p>${r.trecho ? `<blockquote class="cit">“${esc(r.trecho)}”${st === "ok" ? botaoVer(r.trecho) : ""}</blockquote>` : ""}${st === "bad" ? '<p class="sub">Este trecho não foi encontrado no texto enviado. Confira diretamente no documento.</p>' : ""}${r.fonte === "lei" ? oficiaisDe(r.resposta, null) : ""}</div></details>`;
+    }).join("");
+    $("#quadro").innerHTML = `<h2 style="margin-top:22px">Quadro de fontes</h2><table class="quadro"><thead><tr><th>Informação</th><th>Fonte</th><th>Onde</th></tr></thead><tbody>${PERGUNTAS.map(([id, p]) => { const r = porId[id] || { fonte: "nao_informado" }; const st = r.trecho ? confere(texto, r.trecho) : "na"; return `<tr><td>${esc(p)}</td><td>${seloFonte(r.fonte)}</td><td>${st === "ok" ? (paginaDe(r.trecho) || "trecho conferido") : r.fonte === "nao_informado" ? "não identificado" : "—"}</td></tr>`; }).join("")}</tbody></table>`;
+  } else { $("#ans").innerHTML = carregando ? ESPERA : '<p class="sub">As respostas aparecem aqui depois da análise por inteligência artificial.</p>'; $("#quadro").innerHTML = ""; }
+  // enquadramento, fundamentos, termos, base consultada
+  $("#b-enq").hidden = !temJ;
+  if (temJ){ const e = ia.enquadramento; $("#enq").innerHTML = [["tema_juridico","Tema jurídico"],["natureza_decisao","Natureza"],["efeitos","Efeitos"],["competencia","Competência"]].filter(([k]) => e[k]).map(([k, l]) => `<dt>${l}</dt><dd>${esc(e[k])}</dd>`).join(""); }
+  if (temJ){
+    $("#fund").innerHTML = disp.length ? disp.map(x => {
+      const st = x.trecho ? confere(texto, x.trecho) : "na";
+      const lab = x.citada_no_documento ? ({ ok: "✔ citada no documento", bad: "⚠ trecho não localizado", na: "citada no documento" }[st]) : "encontrada na base de leis";
+      const of = oficiaisDe(x.norma, null);
+      const semBase = !of ? '<p class="aviso-div">Texto oficial desta norma ainda não está na base de leis do site — confira na fonte oficial.</p>' : "";
+      return `<article class="norma"><h3>${esc(x.norma)}<span class="tipo">${esc(x.tipo || "")}</span><span class="st ${x.citada_no_documento ? st : "na"}">${lab}</span></h3>
+        ${of}${semBase}
+        ${/n[aã]o verificado/i.test(x.o_que_diz || "") && of ? "" : `<p class="rot">O que diz<span class="geral">explicação</span></p><p>${esc(x.o_que_diz)}</p>`}
+        <p class="rot">Como se relaciona com o caso</p><p>${esc(x.papel_no_caso)}</p>
+        ${x.trecho && st === "ok" ? `<blockquote class="cit" style="margin-top:8px">“${esc(x.trecho)}”${botaoVer(x.trecho)}</blockquote>` : ""}</article>`;
+    }).join("") : '<p class="sub">Nenhuma norma identificada.</p>';
+    $("#termos").innerHTML = termos.length ? termos.map(x => `<div><dt>${esc(x.termo)}</dt><dd>${esc(x.explicacao)}</dd></div>`).join("") : '<p class="sub">Nenhum termo listado.</p>';
+  } else { $("#fund").innerHTML = carregando ? ESPERA : SEM_IA; $("#termos").innerHTML = carregando ? ESPERA : SEM_IA; }
+  const avisoRag = ia && ia.rag_falhou ? '<p class="aviso-div" style="margin:12px 0">⚠ A busca na base de leis não respondeu agora (limite do serviço gratuito do Google). A análise usou só os textos oficiais das normas citadas no documento.</p>' : "";
+  $("#rag").innerHTML = avisoRag + (cons.length ? `<details class="rag"><summary>Consultado na base de leis (${cons.length} trechos)</summary><ul>${cons.map(c => `<li>${esc(c.ref)}</li>`).join("")}</ul><p class="sub">Trechos recuperados automaticamente da base oficial (Planalto) e entregues à IA antes de responder.</p></details>` : "");
+}
+
+// "Ver no texto" em qualquer lugar da mesa
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("#mesa .ver"); if (!b) return; e.preventDefault(); if (!marcar(b.dataset.t)) b.textContent = "Trecho não localizado"; });
+
+// Pergunta livre
+async function perguntar(ev){
+  ev.preventDefault();
+  const q = $("#perg").value.trim(); if (!q) return $("#perg").focus();
+  if (!CONFIG.api) return addLivre(q, { resposta: "A inteligência artificial não está ligada neste site.", trecho: "", encontrado: false, base_legal: "" });
+  const bt = $("#pbt"); bt.disabled = true; bt.textContent = "Respondendo…";
+  const caixa = addLivre(q, null);
+  try{ await carregaLeis(); const d = await chamarIA({ texto: textoAtual, pergunta: q, modo: modo(), normas: normasParaIA(textoAtual + "\n" + q) }); preencheLivre(caixa, d); $("#perg").value = ""; }
+  catch(e){ preencheLivre(caixa, { resposta: e.message, trecho: "", encontrado: false, base_legal: "", erro: true }); }
+  finally{ bt.disabled = false; bt.textContent = "Perguntar"; }
+}
+function addLivre(q, d){
+  const el = document.createElement("article"); el.className = "livre";
+  el.innerHTML = `<p class="pq">${esc(q)}</p><div class="pr">${ESPERA}</div>`;
+  $("#livres").prepend(el); if (d) preencheLivre(el, d); return el;
+}
+function preencheLivre(el, d){
+  const st = d.erro ? "bad" : (d.trecho ? confere(textoAtual, d.trecho) : "na"), pg = st === "ok" ? paginaDe(d.trecho) : "";
+  const chk = d.erro ? "erro" : { ok: "✔ trecho conferido", bad: "⚠ trecho não localizado", na: "" }[st];
+  el.querySelector(".pr").innerHTML = `<p>${esc(d.resposta)}</p><p class="selos">${d.erro ? "" : seloFonte(d.fonte)} <span class="st ${st}">${chk}${pg ? " · " + pg : ""}</span></p>`
+    + (d.trecho ? `<blockquote class="cit">“${esc(d.trecho)}”${st === "ok" ? botaoVer(d.trecho) : ""}</blockquote>` : "")
+    + (d.base_legal ? `<p class="rot">Onde está na lei</p><p>${esc(d.base_legal)}</p>${oficiaisDe(d.base_legal, "CF")}` : "");
+}
+function abrir(id){
+  aba("perg");
+  if (id === "todas"){ document.querySelectorAll("#ans details").forEach(d => d.open = true); return; }
+  const d = $("#q-" + id); if (!d) return; d.open = true; d.scrollIntoView({ behavior: "smooth", block: "center" }); d.querySelector("summary").focus();
+  const v = d.querySelector(".ver"); if (v) marcar(v.dataset.t);
+}
+
+$("#cp").onclick = async () => {
+  if (!atual || !atual.respostas) return;
+  const porId = Object.fromEntries((atual.respostas || []).map(r => [r.id, r])), d = atual.documento || {};
+  const linhas = ["ANÁLISE DO DOCUMENTO — Júri Acadêmico", "", "Tipo: " + (d.tipo || "-") + " (" + (d.natureza || "-") + ")", "Órgão: " + (d.orgao || "-"), "Autoridade: " + (d.autoridade || "-"), "", "RESUMO DO CASO", atual.resumo || "", ""];
+  PERGUNTAS.forEach(([id, p], n) => { const r = porId[id] || {}; linhas.push((n + 1) + ". " + p, (r.resposta || "O documento não informa esse ponto.") + " [" + (FONTES[r.fonte] || "-") + (r.trecho && paginaDe(r.trecho) ? ", " + paginaDe(r.trecho) : "") + "]", ""); });
+  linhas.push("O QUE VOCÊ PRECISA ENTENDER", atual.precisa_entender || "");
+  try{ await navigator.clipboard.writeText(linhas.join("\n")); $("#cp").textContent = "Relatório copiado"; setTimeout(() => $("#cp").textContent = "Copiar relatório", 2000); }catch{ alert("Não foi possível copiar."); }
+};
+
+/* ===== PDF: extrai o texto de cada página com a marca [Página N] ===== */
+$("#pdf").onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  if (/\.txt$/i.test(f.name) || f.type === "text/plain"){ txt.value = await f.text(); txt.dispatchEvent(new Event("input")); return msg("Arquivo de texto carregado. Clique em “Analisar o documento”."); }
+  if (f.size > 25 * 1024 * 1024) return msg("PDF muito grande (máximo de 25 MB).", "erro");
+  msg('<span class="gira" aria-hidden="true"></span>Lendo o PDF…');
+  try{
+    const pdfjs = await import("https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs");
+    pdfjs.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs";
+    const doc = await pdfjs.getDocument({ data: await f.arrayBuffer() }).promise;
+    const partes = [];
+    for (let n = 1; n <= doc.numPages; n++){
+      const pg = await doc.getPage(n), c = await pg.getTextContent();
+      let linha = "", out = [];
+      for (const it of c.items){ linha += it.str; if (it.hasEOL){ out.push(linha.trim()); linha = ""; } else linha += " "; }
+      if (linha.trim()) out.push(linha.trim());
+      partes.push("[Página " + n + "]\n" + out.filter(Boolean).join("\n"));
+    }
+    const texto = partes.join("\n").replace(/[ \t]+/g, " ");
+    if (texto.replace(/\[Página \d+\]/g, "").trim().length < 200) return msg("Este PDF não tem texto selecionável (parece digitalizado). A leitura de imagem (OCR) ainda não está disponível: cole o texto manualmente.", "erro");
+    txt.value = texto; txt.dispatchEvent(new Event("input"));
+    msg("PDF lido: " + doc.numPages + " página(s). Clique em “Analisar o documento”. As respostas vão indicar a página.");
+  }catch(err){ msg("Não foi possível ler este PDF: " + esc(err.message || err), "erro"); }
+};
+
+/* ===== Busca no portal do STF (função buscar-stf, sem IA) ===== */
+$("#b-classe").innerHTML = $("#b-classe").textContent.trim().split(" ").map(c => `<option>${c}</option>`).join("");
+{ const q = new URLSearchParams(location.search), c = [...$("#b-classe").options].find(o => o.value.toUpperCase() === (q.get("sigla") || "").toUpperCase());
+  if (c && /^\d+$/.test(q.get("num") || "")){ c.selected = true; $("#b-num").value = q.get("num"); } }
+async function pedeSTF(corpo){
+  const r = await fetch(CONFIG.api.replace(/juria$/, "buscar-stf"), { method:"POST", headers:{ "Content-Type":"application/json", apikey: CONFIG.apikey }, body: JSON.stringify(corpo) });
+  if (!r.ok) throw new Error((await r.json().catch(() => ({}))).mensagem || "Erro " + r.status);
+  return r;
+}
+async function textoDoPDF(dados){
+  const pdfjs = await import("https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs");
+  pdfjs.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs";
+  const doc = await pdfjs.getDocument({ data: dados }).promise, partes = [];
+  for (let n = 1; n <= doc.numPages; n++){
+    const c = await (await doc.getPage(n)).getTextContent();
+    const linhas = c.items.map(i => i.str + (i.hasEOL ? "\n" : "")).join("").split("\n").map(l => l.replace(/\s+/g, " ").trim())
+      // tira o rodapé de autenticação e o número da página
+      .filter(l => l && !/^\d{1,3}$/.test(l) && !/Documento assinado digitalmente conforme|autenticarDocumento|sob o código|^http:\/\/www\.stf/.test(l));
+    partes.push("[Página " + n + "]\n" + linhas.join("\n"));
+  }
+  return partes.join("\n").replace(/(?<=\p{L})-\n(?=\p{L})/gu, "-");
+}
+$("#busca-stf").onsubmit = async ev => {
+  ev.preventDefault();
+  const caixa = $("#b-lista"), bt = $("#b-ir"); bt.disabled = true;
+  caixa.innerHTML = '<p class="sub"><span class="gira" aria-hidden="true"></span>Consultando o portal do STF…</p>';
+  try{
+    const d = await (await pedeSTF({ classe: $("#b-classe").value, numero: $("#b-num").value.trim() })).json();
+    const link = `<a href="${esc(d.link)}" target="_blank" rel="noopener">Ver no portal ↗</a>`;
+    caixa.innerHTML = d.pecas.length
+      ? `<p class="sub" style="margin:10px 0 0">${esc(d.processo)}: ${d.pecas.length} decisões e despachos, do mais recente ao mais antigo. ${link}</p><ul>${d.pecas.map((x, i) => `<li><span><b>${esc(x.data)}</b> · ${esc(x.tipo)}${x.descricao ? " · " + esc(x.descricao) : ""}</span><button type="button" class="btn sec" data-i="${i}">Analisar</button></li>`).join("")}</ul>`
+      : `<p class="sub">Não achei decisão publicada em ${esc(d.processo)}. ${link}</p>`;
+    caixa.querySelectorAll("button").forEach(b => b.onclick = async () => {
+      if ($("#go").disabled) return;
+      const x = d.pecas[b.dataset.i]; b.disabled = true; b.textContent = "Abrindo…";
+      try{
+        const texto = await textoDoPDF(await (await pedeSTF({ peca: x.id })).arrayBuffer());
+        if (texto.replace(/\[Página \d+\]/g, "").trim().length < 300) throw new Error("Este PDF não tem texto selecionável (parece digitalizado) ou é curto demais.");
+        txt.value = texto; txt.dispatchEvent(new Event("input"));
+        ORIGEM = `${esc(x.tipo)} de ${esc(x.data)}, ${esc(d.processo)}, obtida no portal do STF. ${link}`;
+        entender();
+      }catch(e){ msg(esc(e.message), "erro"); $("#msg").scrollIntoView({ block: "center" }); }
+      b.disabled = false; b.textContent = "Analisar";
+    });
+  }catch(e){ caixa.innerHTML = `<div class="msg erro">${esc(e.message)}</div>`; }
+  bt.disabled = false;
+};
+</script>
+<script>
+/* ===== Ligação com as fichas de processo do portal (index.html) ===== */
+(async () => {
+  let fichas;
+  const chave = (s, n) => s.toUpperCase() + " " + Number(String(n).replace(/\./g, ""));
+  try{
+    const h = await (await fetch("index.html")).text();
+    const d = new DOMParser().parseFromString(h, "text/html").getElementById("data");
+    fichas = new Set(JSON.parse(d.textContent).processos.filter(p => p.status !== "rascunho")
+      .map(p => { const m = String(p.numero).match(/^\s*([A-Za-z]+)\s*([\d.]+)/); return m ? chave(m[1], m[2]) : ""; }));
+  }catch{ return; }
+  const link = k => { const [s, n] = k.split(" "); return `<a target="_blank" rel="noopener" href="index.html#/processos?sigla=${encodeURIComponent(s)}&num=${n}">${s} ${n} ↗</a>`; };
+  const caixa = document.getElementById("do-portal");
+  const q = new URLSearchParams(location.search);
+  const pedido = /^[a-z]+$/i.test(q.get("sigla") || "") && /^\d+$/.test(q.get("num") || "") ? chave(q.get("sigla"), q.get("num")) : "";
+  const mostra = texto => {
+    // o primeiro processo citado no documento que tenha ficha no portal
+    const re = /\b(ADPF|ADI|ADC|ADO|ARE|RE|Pet|HC|RHC|Rcl|MS|Inq|AP|MI|ACO)\s+(\d{1,3}(?:\.\d{3})+|\d+)\b/gi;
+    const achado = [...texto.matchAll(re)].map(m => chave(m[1], m[2])).find(k => fichas.has(k));
+    caixa.innerHTML = achado ? `<div class="msg info">Este processo tem ficha no STF em Foco: ${link(achado)}</div>`
+      : pedido ? `<div class="msg info">Cole abaixo uma decisão do processo ${pedido}.${fichas.has(pedido) ? " Ficha: " + link(pedido) : ""}</div>` : "";
+  };
+  mostra("");
+  document.getElementById("clr").addEventListener("click", () => mostra(""));
+  new MutationObserver(() => mostra(document.getElementById("autos").textContent))
+    .observe(document.getElementById("autos"), { childList: true });
+})();
+</script>
+</body>
+</html>

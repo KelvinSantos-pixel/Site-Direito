@@ -1,6 +1,7 @@
 # CONTEXTO — STF em Foco (portal + JurIA)
 
 ## Produto unificado (02/12/2026)
+- 03/12: o nome "JurIA" deu lugar a "Júri Acadêmico" (pedido do Kelvin). A página é `entenda.html` (`juria.html` redireciona); a função no Supabase continua `juria` por ser interna.
 - Um produto, um repositório (`Site-Direito`). `entenda-a-decisao` só redireciona para `juria.html`.
 - `index.html`: portal; dados em `<script id="data">`; menu em `NAV`; o painel Administrar regrava só este arquivo.
 - `juria.html`: ferramenta. Menu copiado do `NAV` (mudou um, mudar o outro). Lê os processos do `index.html` para ligar às fichas.
