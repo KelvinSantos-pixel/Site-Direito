@@ -1,4 +1,4 @@
-# STF em Foco
+# Supremo Hoje
 
 Projeto acadêmico independente, sem vínculo institucional com o Supremo Tribunal Federal. Explica o STF em linguagem simples: ministros, processos, decisões, notícias, indicações, glossário e votação. Inclui a ferramenta **Entenda a decisão (Júri Acadêmico)**: cola-se uma decisão e a IA explica, mostrando o trecho de onde saiu cada resposta.
 

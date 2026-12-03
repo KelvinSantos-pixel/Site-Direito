@@ -1,4 +1,4 @@
-# 1. Produto — STF em Foco
+# 1. Produto — Supremo Hoje
 
 Um produto com duas partes: o **portal** (notícias, processos, ministros, indicações, glossário, votação) e a ferramenta **Entenda a decisão (Júri Acadêmico)**, descrita abaixo. A ficha de cada processo leva à ferramenta, e a análise leva de volta à ficha.
 
